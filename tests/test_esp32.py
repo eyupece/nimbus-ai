@@ -192,10 +192,12 @@ def test_esp32_ayar_dosyasi_ozel_karakterleri_kacirir(tmp_path, monkeypatch):
     monkeypatch.setattr(Y, "AYAR_DOSYASI", tmp_path / "ayarlar.h")
     monkeypatch.setenv("NIMBUS_ESP32_SES", "55")
     monkeypatch.setenv("NIMBUS_ESP32_AGIZ_ACIK", "abc")  # sayı değilse yok sayılır
+    monkeypatch.setenv("NIMBUS_ESP32_MIK_SAG", "1")
     Y.ayar_dosyasi_yaz('Ev "Ağı"', "şi\\fre", "anahtar123", "")
     h = (tmp_path / "ayarlar.h").read_text(encoding="utf-8")
     assert '#define WIFI_AD "Ev \\"Ağı\\""' in h
     assert '#define WIFI_SIFRE "şi\\\\fre"' in h
+    assert "#define MIK_SAG_KANAL" in h
     assert '#define SUNUCU_IP ""' in h and "#define SES_SEVIYESI 55" in h and "AGIZ_ACIK" not in h
 
 

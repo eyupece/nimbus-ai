@@ -96,10 +96,29 @@ static uint32_t jestBitis = 0;
 static float basSu = BAS_UYKU;
 
 // ---------- Servo (LEDC, 50 Hz) ----------
+// Servo durunca sinyali kesiyoruz: boşta uğuldamasın/titremesin, akım çekmesin, sesi mikrofona girmesin
+#define SERVO_BOSTA_MS 800
+static volatile float servoSon[2] = {-1, -1};
+static volatile uint32_t servoHareket[2] = {0, 0};
+static volatile bool servoAktif[2] = {false, false};
+
 static void servoYaz(int kanal, float derece) {
   derece = constrain(derece, 0.0f, 180.0f);
+  if (fabsf(derece - servoSon[kanal]) < 0.5f) return;  // değişmediyse dokunma (dinlenen servo dinlenmeye devam eder)
+  servoSon[kanal] = derece;
+  servoHareket[kanal] = millis();
+  servoAktif[kanal] = true;
   uint32_t mikrosaniye = 500 + (uint32_t)(derece / 180.0f * 1900.0f);  // MG90S: 0.5-2.4 ms
   ledcWrite(kanal, mikrosaniye * 16383 / 20000);
+}
+
+static void servolariDinlendir() {
+  for (int k = 0; k < 2; k++) {
+    if (servoAktif[k] && millis() - servoHareket[k] > SERVO_BOSTA_MS) {
+      ledcWrite(k, 0);  // darbe yok: servo olduğu yerde serbest kalır
+      servoAktif[k] = false;
+    }
+  }
 }
 
 static void servolariKur() {
@@ -468,6 +487,7 @@ void loop() {
   dokunmaKontrol();
   basGuncelle();
   isikGuncelle();
+  servolariDinlendir();
 
   // Bağlı değilken arada bir mikrofon seviyesini yaz (kablo kontrolü için)
   static uint32_t sonRapor = 0;

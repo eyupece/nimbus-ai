@@ -121,6 +121,8 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ağlar**'
 |---|---|
 | Ses yok | Amfi VIN 5V rayda mı? DIN GPIO 7'de mi? `.env`'e `NIMBUS_ESP32_SES=90` ekleyip yeniden yükle |
 | Nimbus duymuyor | Seri ekranda mikrofon seviyesi konuşunca yükseliyor mu? Yükselmiyorsa SCK/WS/SD kablolarını kontrol et; çok düşükse `.env`'e `NIMBUS_ESP32_MIK_KAYDIR=11` |
+| Mikrofon seviyesi hep ~0 (kablolar doğru) | INMP441 sesi diğer kanaldan veriyor olabilir: `.env`'e `NIMBUS_ESP32_MIK_SAG=1` ekleyip yeniden yükle |
+| LED halka yanmıyor ya da renkler karışık | 3.3V veri sinyali 5V halkada sınırda kalabilir: DIN kablosunu kısa tut; olmazsa halkayı 5V yerine ESP32'nin 3V3 pininden besle (biraz daha sönük ama kararlı) |
 | Servo titriyor / ESP32 yeniden başlıyor | Kondansatör takılı mı? GND'ler ortak mı? Servolar ESP32'den değil raydan mı besleniyor? |
 | Ağız ters yöne açılıyor | `.env`'e `NIMBUS_ESP32_AGIZ_KAPALI` ve `NIMBUS_ESP32_AGIZ_ACIK` açılarını yaz (örn. 90 ve 120), yeniden yükle |
 | Turuncu ışıkta kalıyor | Otel/etkinlik Wi-Fi'ı cihazları birbirinden yalıtıyor olabilir: telefon hotspot'u kullan. Ya da `.env`'e `NIMBUS_ESP32_SUNUCU=<dizüstü IP>` yaz (`./n --esp32` açılışta IP'yi yazar) |

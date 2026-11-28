@@ -184,6 +184,12 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
       Canlı ✓ 28.11: karşılama, hafıza (Eyüp'ü tanıdı), jestler ESP32'ye gitti, gecikme 1.0–1.7 sn (ortanca ~1.1, öncekiyle aynı)
 - [x] Derleme Eyüp'ün bilgisayarında ✓ (RAM %17, flash %14; derleyici kurulu)
 - [ ] Parçalar gelince: kurulum, kalibrasyon (ağız açıları, ses, mikrofon kazancı), gecikme ölçümü
+- [x] Sipariş öncesi inceleme (28.11): alternatif araştırması → "siparişi değiştirme"; yankı gidermeli lehimsiz kartlar
+      (ReSpeaker XVF3800, Waveshare ESP32-S3-AUDIO, BOX-3) TR'de stokta yok. Faz 2 sonunda sözü kesebilme gerekirse
+      XVF3800 + XIAO ya da ESP-SR AEC denenir. Kalabalık stant için öneri: dokun-konuş + yarım dubleks; yedek kardioid el mikrofonu.
+      Donanım kontrolünden: servo boştayken sinyal kesiliyor (uğultu/akım/mikrofona ses yok), INMP441 kanal seçeneği
+      `.env` ile (`NIMBUS_ESP32_MIK_SAG`), LED 3.3V veri riski için sorun giderme notu. 5V 2A sınırda: LED parlaklığı %31'de kalsın.
+- [ ] Sorgulayıcı ajan (yazılım/mimari/güvenlik) limit yüzünden çalışamadı, tekrar çalıştırılacak
 - [ ] Başa takma / kaldırma sensörü (dokunmatik ile başlandı)
 - [ ] Sesle söz kesme (ESP32): şu an yarım dubleks (Nimbus konuşurken mikrofon kapalı, yankı olmasın diye), kesmek için
       dokunma / 'k'. Parçalar gelince: 1) enerji tabanlı söz kesme (mikrofon, hoparlör yankısından belirgin yüksekse kes;

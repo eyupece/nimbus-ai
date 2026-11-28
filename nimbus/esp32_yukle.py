@@ -44,6 +44,8 @@ def ayar_dosyasi_yaz(wifi_ad: str, wifi_sifre: str, anahtar: str, sunucu: str) -
         f"#define ANAHTAR {c_metni(anahtar)}",
         f"#define SUNUCU_IP {c_metni(sunucu)}",
     ]
+    if os.getenv("NIMBUS_ESP32_MIK_SAG", "0") == "1":  # INMP441 sesi sağ kanaldan geliyorsa
+        satirlar.append("#define MIK_SAG_KANAL")
     for env, tanim in SAYISAL.items():
         deger = os.getenv(env, "").strip()
         if deger.lstrip("-").isdigit():
