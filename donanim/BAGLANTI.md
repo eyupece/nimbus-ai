@@ -112,6 +112,7 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ağlar**'
 
 | Halka | Anlamı |
 |---|---|
+| _Halka takılı değilse aynı renkleri kartın üstündeki küçük LED gösterir (dönen efektler tek renk olarak)._ | |
 | Sarı dönen nokta | Wi-Fi aranıyor (ad/şifre ya da 2.4 GHz kontrol et) |
 | Turuncu yanıp sönme | Wi-Fi var, Nimbus bulunamadı (dizüstünde `./n --esp32` çalışıyor mu, aynı ağda mı?) |
 | Yavaş mavi nefes | Uykuda |
@@ -129,4 +130,5 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ağlar**'
 | Servo titriyor / ESP32 yeniden başlıyor | Kondansatör takılı mı? GND'ler ortak mı? Servolar ESP32'den değil raydan mı besleniyor? |
 | Ağız ters yöne açılıyor | `.env`'e `NIMBUS_ESP32_AGIZ_KAPALI` ve `NIMBUS_ESP32_AGIZ_ACIK` açılarını yaz (örn. 90 ve 120), yeniden yükle |
 | Turuncu ışıkta kalıyor | Otel/etkinlik Wi-Fi'ı cihazları birbirinden yalıtıyor olabilir: telefon hotspot'u kullan. Ya da `.env`'e `NIMBUS_ESP32_SUNUCU=<dizüstü IP>` yaz (`./n --esp32` açılışta IP'yi yazar) |
+| Kartın üstündeki LED hiç yanmıyor | Bazı kartlarda LED GPIO38'de: `.env`'e `NIMBUS_ESP32_KART_LED=38` ekleyip yeniden yükle |
 | Yükleme başlamıyor | Kartta BOOT tuşuna basılı tut, RST'ye bas bırak, BOOT'u bırak, tekrar `./n esp32-yukle` |

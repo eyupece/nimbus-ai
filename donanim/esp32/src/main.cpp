@@ -33,6 +33,9 @@
 #define SERVO_BAS 18
 #define LED_PIN 8
 #define LED_SAYISI 12
+#ifndef KART_LED_PIN
+#define KART_LED_PIN 48  // kartın üstündeki RGB LED (DevKitC-1 v1.0 ve klonlar 48, v1.1: 38)
+#endif
 #define DOKUNMA_PIN 9
 
 // ---------- Varsayılan ayarlar (ayarlar.h ile değiştirilebilir) ----------
@@ -76,6 +79,7 @@
 static WebSocketsClient ws;
 static WiFiUDP udp;
 static Adafruit_NeoPixel halka(LED_SAYISI, LED_PIN, NEO_GRB + NEO_KHZ800);
+static Adafruit_NeoPixel kartLed(1, KART_LED_PIN, NEO_GRB + NEO_KHZ800);  // halka yokken de durum görünsün
 static RingbufHandle_t hopTampon;  // dizüstünden gelen ses -> hoparlör
 static RingbufHandle_t mikTampon;  // mikrofon -> dizüstü
 
@@ -404,6 +408,19 @@ static void isikGuncelle() {
     halka.fill(renk(150, 200, 255, k));
   }
   halka.show();
+  // Kartın üstündeki LED halkanın en parlak pikselini gösterir (halka takılı olmasa da durum görünür)
+  uint32_t enParlak = 0;
+  int enIyi = -1;
+  for (int i = 0; i < LED_SAYISI; i++) {
+    uint32_t c = halka.getPixelColor(i);
+    int toplam = ((c >> 16) & 0xFF) + ((c >> 8) & 0xFF) + (c & 0xFF);
+    if (toplam > enIyi) {
+      enIyi = toplam;
+      enParlak = c;
+    }
+  }
+  kartLed.setPixelColor(0, enParlak);
+  kartLed.show();
 }
 
 // ---------- Açılış testi: kabloları kontrol etmek için ----------
@@ -445,6 +462,8 @@ void setup() {
   pinMode(DOKUNMA_PIN, INPUT_PULLDOWN);
   halka.begin();
   halka.setBrightness(LED_PARLAKLIK);
+  kartLed.begin();
+  kartLed.setBrightness(LED_PARLAKLIK / 2);
   servolariKur();
 
   hopTampon = xRingbufferCreate(64 * 1024, RINGBUF_TYPE_BYTEBUF);  // ~1.3 sn ses

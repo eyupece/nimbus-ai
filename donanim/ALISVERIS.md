@@ -40,7 +40,8 @@ Listenin LED halka dışındaki her şeyi orada var.
 | **Toplam** | | **~1.789** | + kargo (2.500 TL altı ücretli) |
 
 **LED halka** Bigbang3d'de tükenmiş: [Robotistan WS2812 12'li halka](https://www.robotistan.com/neopixel-12li-halka) (90 TL, stokta)
-ayrı sipariş, ya da sonraya bırakılır (o zamana kadar kartın üstündeki tek RGB LED kullanılabilir).
+ayrı sipariş, ya da sonraya bırakılır. **Karar (28.11): sonraya** (tek başına kargo ücretli; Faz 3 siparişiyle alınacak,
+yanına 330 Ω direnç + 1N5819 diyot). O zamana kadar kartın üstündeki RGB LED aynı durum renklerini gösterir.
 
 ## Zorunlu parçalar
 
