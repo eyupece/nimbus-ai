@@ -44,6 +44,7 @@ def test_ses_ve_olaylar_iki_yonlu():
                 assert json.loads(gelen[1]) == {"tip": "jest", "ad": "gul"}
                 assert gelen[2] == b"\x05\x00" * 480
                 assert json.loads(gelen[3]) == {"tip": "sustur"}
+                assert gelen[0] == '{"tip":"durum","ad":"sohbet"}' and gelen[3] == '{"tip":"sustur"}'
 
                 await ws.send(json.dumps({"tip": "dokunma", "uzun": True}))
                 await asyncio.sleep(0.1)
@@ -268,3 +269,11 @@ def turn_bitti():
     from conftest import icerik
 
     return icerik(turn_complete=True)
+
+
+def test_esp32_olaylari_bosluksuz_json():
+    """ESP32 tarafı basit ayrıştırıcı kullanıyor: olaylar boşluksuz gitmeli."""
+    from nimbus.esp32 import olay_json as olay
+
+    assert olay(tip="durum", ad="uyku") == '{"tip":"durum","ad":"uyku"}'
+    assert olay(tip="sustur") == '{"tip":"sustur"}'

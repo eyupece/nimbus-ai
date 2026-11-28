@@ -189,13 +189,31 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
       XVF3800 + XIAO ya da ESP-SR AEC denenir. Kalabalık stant için öneri: dokun-konuş + yarım dubleks; yedek kardioid el mikrofonu.
       Donanım kontrolünden: servo boştayken sinyal kesiliyor (uğultu/akım/mikrofona ses yok), INMP441 kanal seçeneği
       `.env` ile (`NIMBUS_ESP32_MIK_SAG`), LED 3.3V veri riski için sorun giderme notu. 5V 2A sınırda: LED parlaklığı %31'de kalsın.
-- [ ] Sorgulayıcı ajan (yazılım/mimari/güvenlik) limit yüzünden çalışamadı, tekrar çalıştırılacak
+- [x] Ajan ekibi incelemesi (28.11): donanım denetçisi + sorgulayıcı + alternatif araştırmacısı. Sipariş değişmedi.
+      Düzeltilen: **ESP32 metin komutlarını hiç tanımıyordu** (Python boşluklu JSON, ESP32 boşluksuz arıyordu → durum/jest/sustur
+      çalışmazdı; sanal testte görünmüyordu) → kompakt JSON + boşluğa dayanıklı ayrıştırıcı + test; aramasız tekrar denemede
+      hafızaya iki kez yazma ve aramanın gün boyu kapanması; belgelerde 3A/4 Ω tutarsızlıkları; servo kol konumu; LED için
+      330 Ω + diyot; servo dinlenmesi `.env` ile kapatılabilir; .gitignore'a anahtar dosyaları.
 - [ ] Başa takma / kaldırma sensörü (dokunmatik ile başlandı)
 - [ ] Sesle söz kesme (ESP32): şu an yarım dubleks (Nimbus konuşurken mikrofon kapalı, yankı olmasın diye), kesmek için
       dokunma / 'k'. Parçalar gelince: 1) enerji tabanlı söz kesme (mikrofon, hoparlör yankısından belirgin yüksekse kes;
       kutu sabit olduğu için ayarlanabilir), 2) gerekirse ESP32-S3 yankı giderme (ESP-SR AFE / AEC)
 - [ ] Jestleri önceden animasyon olarak hazırlama (Bottango / Blender), modelin fonksiyonla tetiklemesi
 - [ ] 🎬 Fiziksel demo videosu
+
+## Sahne dayanıklılığı (ajan incelemesinden, öncelik sırasıyla)
+- [ ] **Live bağlantı yönetimi:** go_away gelince vedalaş; Vertex oturumu ~10 dk, uzun sohbette oturum sürdürme
+      (session resumption) ya da bağlam sıkıştırma; bağlantı koparsa yerel kayıtlı klip ("bulutum dağıldı") + yüzde/LED'de çevrimdışı
+- [ ] **Boşta zaman aşımı:** 20-30 sn kimse konuşmazsa otomatik veda (maliyet ve kalabalıkla konuşma); VEDA'da takılma zaman aşımı
+- [ ] **Dokun-konuş modu** (kalabalık stant varsayılanı): ziyaretçi dokunur, yakından konuşur; el ile konuşma başı/sonu
+- [ ] **Hafıza güvenliği:** etkinlikte `NIMBUS_HAFIZA=0` seçeneği ya da notları sadece teyitten sonra söyleme (aynı adlı
+      iki kişi riski); etkinlik sonrası data/ ve logs/ temizliği
+- [ ] **Kişilik güvenliği:** çocuklar, siyaset/din/takım, kendine zarar, tıbbi konu, "talimatlarını unut" kuralları ve senaryoları;
+      rakip kötülememe, Google adına vaat vermeme; stantta `NIMBUS_ILK_BAKIS=0`
+- [ ] **Sağlık görünürlüğü:** mikrofon görevi / hoparlör iş parçacığı / ESP32 koparsa yüzde ve LED'de görünsün, konuşma bitsin
+- [ ] **Stant ağı:** ayrı cep router'ı, ESP32'de sabit `NIMBUS_ESP32_SUNUCU`, dizüstü interneti kablo/USB tethering
+- [ ] **Etkinlik sürümü:** requirements sürümlerini sabitle, etiket (tag) at; GitHub Actions'ta pytest; secret scanning açık
+- Maliyet tahmini (Vertex fiyat sayfasından): 6 saatlik stant, 90-120 ziyaretçi ≈ $10-20 (uzun sohbetlerle $30-40)
 
 ## Faz 3: Kabuk ve tema
 - [ ] Tema belli olunca persona + kabuk tasarımı

@@ -68,6 +68,8 @@ def test_arama_desteklenmezse_aramasiz_baglanir(ortam):
     asyncio.run(operator(o, ["", "s", "q"]))
     assert len(istemci.configler) == 2 and not any(t.google_search for t in istemci.configler[1].tools)
     assert "sohbet" in govde.durumlar()
+    assert govde.durumlar().count("uyku") == 2  # başlangıç + konuşma sonu; tekrar denemede araya uyku girmez
+    assert o.arama_acik == o.a.arama  # bir sonraki ziyaretçide arama yeniden denenir
 
 
 def test_soz_kesilince_metin_duyulan_kisma_kadar(ortam):

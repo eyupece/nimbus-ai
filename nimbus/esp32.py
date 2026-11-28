@@ -32,6 +32,11 @@ DMA_SN = 0.04  # ESP32'nin I2S tamponu
 SESSIZLIK = b"\0\0" * (GIRIS_HIZI // 10)  # ESP32 yokken 100 ms sessizlik
 
 
+def olay_json(**alanlar) -> str:
+    """ESP32'ye giden metin olayı: boşluksuz JSON (ESP32 tarafı basit bir ayrıştırıcı kullanıyor)."""
+    return json.dumps(alanlar, separators=(",", ":"))
+
+
 def yerel_ipler() -> list[str]:
     """Bu bilgisayarın yerel ağ IPv4 adresleri (ESP32'ye elle yazmak gerekirse)."""
     ipler: set[str] = set()
@@ -97,7 +102,7 @@ class Esp32Akis:
     def temizle(self) -> None:
         """Söz kesildi: ESP32 tamponundaki sesi de at."""
         self._bitis = 0.0
-        self.kopru._koy(json.dumps({"tip": "sustur"}))
+        self.kopru._koy(olay_json(tip="sustur"))
 
     def close(self) -> None:
         pass
@@ -146,7 +151,7 @@ class Esp32Kopru:
             await eski.close()
         ip = baglanti.remote_address[0] if baglanti.remote_address else "?"
         try:
-            await baglanti.send(json.dumps({"tip": "durum", "ad": self._son_durum}))
+            await baglanti.send(olay_json(tip="durum", ad=self._son_durum))
             async for mesaj in baglanti:
                 if isinstance(mesaj, bytes):
                     if self._mikrofon.full():
@@ -229,11 +234,11 @@ class Esp32Kopru:
         pass  # ESP32 ağzı çaldığı sesten kendisi hesaplıyor
 
     def jest(self, ad: str) -> None:
-        self._koy(json.dumps({"tip": "jest", "ad": ad}))
+        self._koy(olay_json(tip="jest", ad=ad))
 
     def durum(self, ad: str) -> None:
         self._son_durum = ad
-        self._koy(json.dumps({"tip": "durum", "ad": ad}))
+        self._koy(olay_json(tip="durum", ad=ad))
 
     def altyazi(self, kim: str, metin: str, ad: str = "Nimbus") -> None:
         pass

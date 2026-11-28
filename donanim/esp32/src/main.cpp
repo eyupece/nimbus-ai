@@ -98,6 +98,9 @@ static float basSu = BAS_UYKU;
 // ---------- Servo (LEDC, 50 Hz) ----------
 // Servo durunca sinyali kesiyoruz: boşta uğuldamasın/titremesin, akım çekmesin, sesi mikrofona girmesin
 #define SERVO_BOSTA_MS 800
+#ifndef SERVO_DINLEN
+#define SERVO_DINLEN 1  // 0: servolar hep tutar (baş/çene yerçekimiyle sarkıyorsa)
+#endif
 static volatile float servoSon[2] = {-1, -1};
 static volatile uint32_t servoHareket[2] = {0, 0};
 static volatile bool servoAktif[2] = {false, false};
@@ -113,6 +116,7 @@ static void servoYaz(int kanal, float derece) {
 }
 
 static void servolariDinlendir() {
+  if (!SERVO_DINLEN) return;
   for (int k = 0; k < 2; k++) {
     if (servoAktif[k] && millis() - servoHareket[k] > SERVO_BOSTA_MS) {
       ledcWrite(k, 0);  // darbe yok: servo olduğu yerde serbest kalır
@@ -239,13 +243,18 @@ static void mikrofonGorevi(void*) {
 }
 
 // ---------- Olaylar ----------
-// {"tip":"jest","ad":"gul"} içinden "ad" alanını çıkarır (JSON kütüphanesine gerek yok)
+// {"tip":"jest","ad":"gul"} içinden "ad" alanını çıkarır (JSON kütüphanesine gerek yok).
+// Boşluklara dayanıklı: {"tip": "jest", "ad": "gul"} de çalışır.
 static bool alanAl(const char* json, const char* alan, char* cikti, size_t boy) {
   char aranan[24];
-  snprintf(aranan, sizeof(aranan), "\"%s\":\"", alan);
+  snprintf(aranan, sizeof(aranan), "\"%s\"", alan);
   const char* bas = strstr(json, aranan);
   if (!bas) return false;
   bas += strlen(aranan);
+  while (*bas == ' ' || *bas == '\t') bas++;
+  if (*bas++ != ':') return false;
+  while (*bas == ' ' || *bas == '\t') bas++;
+  if (*bas++ != '"') return false;
   const char* son = strchr(bas, '"');
   if (!son) return false;
   size_t uzunluk = min((size_t)(son - bas), boy - 1);

@@ -448,6 +448,7 @@ class Oturum:
     async def konusma(self) -> None:
         """Bir kişiyle baştan sona bir konuşma: bağlan, karşıla, sohbet et, vedalaş."""
         self.bitti = asyncio.Event()
+        aramasiz_tekrar = False
         self.tur_susturuldu = False
         self.dinleniyor = False
         self.aktif_kisi = None
@@ -483,18 +484,24 @@ class Oturum:
             if self.arama_acik and not self.live:
                 # Bazı model/bölge kombinasyonları aramayı desteklemeyebilir: aramasız tekrar dene
                 print(f"⚠️  Google araması ile bağlanılamadı ({str(hata)[:80]}); aramasız deneniyor.", flush=True)
-                self.arama_acik = False
-                self.live = None
-                return await self.konusma()
-            print(f"⚠️  Bağlantı kurulamadı: {hata}", flush=True)
+                aramasiz_tekrar = True
+            else:
+                print(f"⚠️  Bağlantı kurulamadı: {hata}", flush=True)
         finally:
             self.live = None
-            self.hoparlor.sustur()
-            self._nimbus_yaz()
-            if self.kamera:
-                self.kamera.kapat()  # uykuda kamera kapalı (ışığı söner)
-            self.durum_degistir(Durum.UYKU)
-            self._hafizaya_yaz()
+            if not aramasiz_tekrar:  # tekrar denenecekse uykuya geçme, hafızaya iki kez yazma
+                self.hoparlor.sustur()
+                self._nimbus_yaz()
+                if self.kamera:
+                    self.kamera.kapat()  # uykuda kamera kapalı (ışığı söner)
+                self.durum_degistir(Durum.UYKU)
+                self._hafizaya_yaz()
+        if aramasiz_tekrar:
+            self.arama_acik = False
+            try:
+                await self.konusma()
+            finally:
+                self.arama_acik = self.a.arama  # geçici bir ağ hatası aramayı gün boyu kapatmasın
 
     def _hafizaya_yaz(self) -> None:
         """Konuşma bittikten sonra arka planda: kişi hakkında notları çıkar ve kaydet."""

@@ -13,13 +13,16 @@
 - **Tüm GND'ler ortak.** ESP32'nin GND'si de breadboard'daki GND rayına bağlanmalı, yoksa servolar titrer, ses cızırdar.
 - **Geliştirirken** ESP32 USB ile dizüstüne takılı. Bu sırada 5V rayı ESP32'nin `5V` pinine **bağlama** (sadece GND ortak).
   Dizüstüsüz çalıştırmaya geçince USB'yi çıkar, raydaki 5V'i ESP32'nin `5V` pinine bağla.
+- **Önce adaptörü, sonra USB'yi tak.** Modüller beslemesizken ESP32'nin sinyalleri onları ters yönden beslemeye çalışır.
+- **Hoparlörün hiçbir ucu GND'ye gitmez**; iki kablo sadece amfinin klemensine.
+- Breadboard'un ikinci rayını **3V3 rayı** yap: mikrofon ve dokunmatik oradan beslenir.
 - USB kablosunu kartın **"COM" / "UART"** yazan girişine tak (diğeri "USB").
 
 ## Güç
 
 | Nereden | Nereye |
 |---|---|
-| 5V 3A adaptör → DC jak klemens **+** | Breadboard **+ (kırmızı) ray** |
+| 5V 2A adaptör → DC jak klemens **+** | Breadboard **+ (kırmızı) ray** |
 | DC jak klemens **−** | Breadboard **− (mavi) ray** |
 | 1000 µF kondansatör uzun bacak (+) | + ray |
 | 1000 µF kondansatör çizgili bacak (−) | − ray (ters takma: kondansatör patlayabilir) |
@@ -57,7 +60,7 @@ Mikrofon deliği (küçük delik) dışa, konuşan kişiye baksın; hoparlörden
 | Ağız / çene | − ray | + ray | GPIO **17** |
 | Baş eğme | − ray | + ray | GPIO **18** |
 
-Servo kollarını ilk açılış testinden **sonra** tak: ESP32 açılırken servoları orta konuma getirir, kolu o konumda tak.
+Servo kollarını ilk açılış testinden **sonra** tak. Açılışta ağız **kapalı** (90°), baş **uyku** konumunda (110°, hafif öne eğik) durur: kolları bu konumlara uygun tak. Baş ya da çene kendi ağırlığıyla sarkıyorsa `.env`'e `NIMBUS_ESP32_SERVO_DINLEN=0` ekleyip yeniden yükle (servolar boşta da tutar).
 
 ## Işık: 12'li NeoPixel halka
 
@@ -122,7 +125,7 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ağlar**'
 | Ses yok | Amfi VIN 5V rayda mı? DIN GPIO 7'de mi? `.env`'e `NIMBUS_ESP32_SES=90` ekleyip yeniden yükle |
 | Nimbus duymuyor | Seri ekranda mikrofon seviyesi konuşunca yükseliyor mu? Yükselmiyorsa SCK/WS/SD kablolarını kontrol et; çok düşükse `.env`'e `NIMBUS_ESP32_MIK_KAYDIR=11` |
 | Mikrofon seviyesi hep ~0 (kablolar doğru) | INMP441 sesi diğer kanaldan veriyor olabilir: `.env`'e `NIMBUS_ESP32_MIK_SAG=1` ekleyip yeniden yükle |
-| LED halka yanmıyor ya da renkler karışık | 3.3V veri sinyali 5V halkada sınırda kalabilir: DIN kablosunu kısa tut; olmazsa halkayı 5V yerine ESP32'nin 3V3 pininden besle (biraz daha sönük ama kararlı) |
+| LED halka yanmıyor ya da renkler karışık | 3.3V veri sinyali 5V halkada sınırda kalabilir: DIN hattına seri **330 Ω** direnç koy, halkanın 5V'unu raydan bir **1N5819 diyot** üzerinden ver (≈4.5V; çizgili uç halkaya). DIN kablosunu kısa tut |
 | Servo titriyor / ESP32 yeniden başlıyor | Kondansatör takılı mı? GND'ler ortak mı? Servolar ESP32'den değil raydan mı besleniyor? |
 | Ağız ters yöne açılıyor | `.env`'e `NIMBUS_ESP32_AGIZ_KAPALI` ve `NIMBUS_ESP32_AGIZ_ACIK` açılarını yaz (örn. 90 ve 120), yeniden yükle |
 | Turuncu ışıkta kalıyor | Otel/etkinlik Wi-Fi'ı cihazları birbirinden yalıtıyor olabilir: telefon hotspot'u kullan. Ya da `.env`'e `NIMBUS_ESP32_SUNUCU=<dizüstü IP>` yaz (`./n --esp32` açılışta IP'yi yazar) |
