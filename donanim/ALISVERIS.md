@@ -17,6 +17,31 @@ Nimbus'un beyni (Gemini Live, hafıza, kamera, bulut yüz) zaten dizüstünde Py
 
 Dükkâna götürülecek tek sayfalık liste: [`ELEKTRONIKCI.md`](ELEKTRONIKCI.md) · Bağlantı şeması: [`BAGLANTI.md`](BAGLANTI.md) · Yazılım: [`esp32/`](esp32/) (`./n esp32-yukle`)
 
+## Sepet: tek siteden (Bigbang3d, 28.11.2026 stok kontrolü)
+
+MAX98357A amfi Robolink, Direnc.net, Robotistan, Robo90 ve Robotronik'te yok ya da tükenmiş; Bigbang3d'de stokta.
+Listenin LED halka dışındaki her şeyi orada var.
+
+| Parça | Adet | Fiyat (TL) | Not |
+|---|---|---|---|
+| [ESP32 S3 DevKitC-1 N16R8](https://www.bigbang3d.com/urun/esp32-s3-devkitc-1-n16r8-wifi-ve-bluetooth-gelistirme-karti) | 1 | 561,00 | Görselde pinler lehimli, iki USB-C |
+| [INMP441 mikrofon](https://www.bigbang3d.com/urun/inmp441-mems-i2s-cok-yonlu-mikrofon-modulu) | 2 | 255,00 | |
+| [MAX98357A amfi](https://www.bigbang3d.com/urun/max98357a-i2s-3w-class-d-mono-ses-amplifikator-modulu) | 1 | 165,24 | |
+| [8 Ω 5W çift hoparlör (JST soketli)](https://www.bigbang3d.com/urun/8-ohm-5w-cift-hoparlor-jst-soketli-hoparlor) | 1 | 224,91 | 4 Ω yok; 8 Ω de çalışır (biraz daha kısık). Soket kesilip klemense takılır |
+| [MG90S servo](https://www.bigbang3d.com/urun/mg90s-servo-motor-180-metal-disli-servo-motor) | 2 | 221,34 | |
+| [TTP223 dokunmatik sensör modülü](https://www.bigbang3d.com/urun/ttp223-dokunmatik-sensor-modulu) | 1 | 19,38 | |
+| [830 noktalı lehimsiz breadboard](https://www.bigbang3d.com/urun/830-noktali-lehimsiz-breadboard-prototipleme-karti) | 1 | 58,65 | |
+| [40 adet jumper 20 cm](https://www.bigbang3d.com/urun/40-adet-jumper-kablo-20cm) **Dişi-Erkek** | 1 | 47,94 | Seçenekten seç |
+| [40 adet jumper 20 cm](https://www.bigbang3d.com/urun/40-adet-jumper-kablo-20cm) **Erkek-Erkek** | 1 | 47,94 | Seçenekten seç |
+| [1000 µF 16V kondansatör](https://www.bigbang3d.com/urun/1000uf-16v-kondansator) | 2 | 8,16 | |
+| [5V 2A priz tipi adaptör](https://www.bigbang3d.com/urun/5v-2a-priz-tipi-adaptor) | 1 | 140,76 | 3A yok; prototip için yeterli (geliştirirken ESP32 USB'den beslenir) |
+| [Klemensli barrel jak dişi](https://www.bigbang3d.com/urun/klemensli-barrel-jak-disi) | 1 | 27,54 | |
+| [1×40 erkek pin header](https://www.bigbang3d.com/urun/1x40-pin-2-54mm-tek-sira-erkek-pin-header) | 1 | 10,71 | Yedek |
+| **Toplam** | | **~1.789** | + kargo (2.500 TL altı ücretli) |
+
+**LED halka** Bigbang3d'de tükenmiş: [Robotistan WS2812 12'li halka](https://www.robotistan.com/neopixel-12li-halka) (90 TL, stokta)
+ayrı sipariş, ya da sonraya bırakılır (o zamana kadar kartın üstündeki tek RGB LED kullanılabilir).
+
 ## Zorunlu parçalar
 
 | Parça | Adet | Ne için | Yaklaşık fiyat (KDV dahil) | Örnek satıcı |
