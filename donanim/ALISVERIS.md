@@ -37,7 +37,14 @@ Listenin LED halka dışındaki her şeyi orada var.
 | [5V 2A priz tipi adaptör](https://www.bigbang3d.com/urun/5v-2a-priz-tipi-adaptor) | 1 | 140,76 | 3A yok; prototip için yeterli (geliştirirken ESP32 USB'den beslenir) |
 | [Klemensli barrel jak dişi](https://www.bigbang3d.com/urun/klemensli-barrel-jak-disi) | 1 | 27,54 | |
 | [1×40 erkek pin header](https://www.bigbang3d.com/urun/1x40-pin-2-54mm-tek-sira-erkek-pin-header) | 1 | 10,71 | Yedek |
-| **Toplam** | | **~1.789** | + kargo (2.500 TL altı ücretli) |
+| **Toplam (temel)** | | **~1.789** | |
+
+**Verilen sipariş (28.11):** kargo 259-319 TL çıkınca sepet yedeklerle ücretsiz kargo sınırının üstüne tamamlandı,
+**toplam 2.709,63 TL, kargo 0.** Eklenenler: Marxlow DT860D multimetre (227,46; kurulumda adaptör/hoparlör/kablo kontrolü),
+yedek MAX98357A (yurt içinde sadece burada stokta), 2× yedek MG90S (Faz 3'te kaş/göz kapağı için de), 1 yedek INMP441,
+2 yedek dokunmatik (TTP223 + TTP223B), ikinci breadboard, 40'lı dişi-dişi jumper (servo uzatma), 2 kondansatör,
+yedek pin header, LED halka için 1N5819 diyot + 4× 330 Ω direnç. Sitedeki "2.500 TL üzeri ücretsiz kargo" sınırı
+pratikte ~2.700 TL'de devreye girdi.
 
 **LED halka** Bigbang3d'de tükenmiş: [Robotistan WS2812 12'li halka](https://www.robotistan.com/neopixel-12li-halka) (90 TL, stokta)
 ayrı sipariş, ya da sonraya bırakılır. **Karar (28.11): sonraya** (tek başına kargo ücretli; Faz 3 siparişiyle alınacak,
