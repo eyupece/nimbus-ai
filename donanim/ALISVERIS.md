@@ -15,7 +15,7 @@ Nimbus'un beyni (Gemini Live, hafıza, kamera, bulut yüz) zaten dizüstünde Py
 - Raspberry Pi kapısı açık: ileride dizüstüsüz istersek beyin bir Pi'ye taşınır, ESP32 tarafı değişmez.
   (Pi 5 4GB tek başına ~3.800–5.000 TL + adaptör; mikrofon/amfi/servo yine gerekir.)
 
-Bağlantı şeması: [`BAGLANTI.md`](BAGLANTI.md) · Yazılım: [`esp32/`](esp32/) (`./n esp32-yukle`)
+Dükkâna götürülecek tek sayfalık liste: [`ELEKTRONIKCI.md`](ELEKTRONIKCI.md) · Bağlantı şeması: [`BAGLANTI.md`](BAGLANTI.md) · Yazılım: [`esp32/`](esp32/) (`./n esp32-yukle`)
 
 ## Zorunlu parçalar
 

@@ -173,7 +173,7 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 ## Faz 2: Donanım
 - [x] Mimari kararı: **ESP32-S3 ince istemci** (beyin dizüstünde; ileride Pi'ye taşınabilir, ESP32 değişmez) ✓ 28.11.2026
 - [ ] Alışveriş: [`donanim/ALISVERIS.md`](donanim/ALISVERIS.md) (zorunlu + LED halka + dokunmatik, ~1.700–2.300 TL); sipariş Eyüp'te
-- [ ] Lehim: mikrofon ve amfi pin başlıkları (Eyüp'ün tanıdığı)
+- [ ] Lehim: alışverişle aynı yerde, liste [`donanim/ELEKTRONIKCI.md`](donanim/ELEKTRONIKCI.md) (INMP441, MAX98357A, NeoPixel, TTP223)
 - [x] Bağlantı şeması: [`donanim/BAGLANTI.md`](donanim/BAGLANTI.md) + [`baglanti.svg`](donanim/baglanti.svg)
 - [x] ESP32 yazılımı: [`donanim/esp32/`](donanim/esp32/) (PlatformIO, Arduino core 2.0.17). Mikrofon → Wi-Fi → dizüstü,
       ses → hoparlör, ağız servosu çalınan sesten (ağ gecikmesinden bağımsız), baş servosu jestlerle, LED halka durum/jest,
