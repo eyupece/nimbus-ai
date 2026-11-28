@@ -20,6 +20,7 @@
 | ☐ | **1000 µF** elektrolitik kondansatör (10 V ya da üstü) | 2 | 16 V / 25 V da olur |
 | ☐ | **5 V 3 A adaptör**, ucu **5.5 × 2.1 mm** DC jak | 1 | 5 V olmalı (9 V / 12 V **değil**), en az 3 A |
 | ☐ | **DC jak dişi vidalı klemens** (5.5 × 2.1) | 1 | Adaptörün ucuna takılır, lehim gerekmez |
+| ☐ | **1×40 erkek pin header** (yedek) | 1 | ~10 TL. Bir modül pinsiz gelirse lehimde kullanılır |
 | ☐ | **USB-C veri kablosu** | 1 | Evde yoksa. Sadece şarj eden kablolar yükleme yapmaz; "data" destekli olsun |
 
 Tahmini toplam: **1.700–2.300 TL**
