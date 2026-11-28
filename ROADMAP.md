@@ -220,6 +220,9 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 - [ ] Ağız mekanizması, 3D baskı ya da hazır obje
 
 ## Faz 4: Sahne ve yayın
+- [ ] **Sahne düzeni (karar 28.11):** Eyüp sahne mikrofonuyla konuşur (salon hoparlörleri); Nimbus kendi mikrofonu (INMP441)
+      ile duyar ve kendi hoparlöründen konuşur; Nimbus'un önünde ayaklı ikinci bir mikrofon, Eyüp gerektiğinde açıp kapatır.
+      Yarım dubleks sayesinde salondan dönen kendi sesine cevap vermez. Provada: alkış/gürültü tepkisi, mikrofon kapalıyken duyulabilirlik
 - [ ] Gürültülü salon testi (yönlü mikrofon, yedek bas-konuş modu)
 - [ ] Yedekler: mobil hotspot, kayıtlı demo videosu
 - [x] Ücretli katman (Vertex AI kredisi) Faz 0'dan beri kullanılıyor
@@ -253,6 +256,7 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 | 28.11.2026 | Nimbus = GDG Cloud Konya ekip üyesi (`personas/gdg-konya.yaml`), genel kişilik de duruyor | Eyüp ana organizatör, marka kullanımında sorun yok; tema bağımsızlık bozulmasın diye ayrı persona + ayrı bilgi dosyası |
 | 28.11.2026 | Faz 2 mimarisi: ESP32-S3 ince istemci; LED halka + dokunmatik alınıyor, kameralı kart sonraya | Ucuz, hızlı, yazılımın çoğu hazır; ses yine objeden çıkar; ileride beyin Pi'ye taşınabilir |
 | 28.11.2026 | Gecikme: Live sunucu ayarları (sessizlik, el VAD, parça boyutu) varsayılanda kalır | Ölçüm: hiçbiri ~1 sn tabanını düşürmedi, el VAD kötüleştirdi |
+| 28.11.2026 | Sahnede Nimbus sesi kendi hoparlöründen, önüne ayaklı mikrofon; ayrı "sahne modu" yazılımı yok | Ek yazılım gerektirmez, yarım dubleks yankıyı önler, açıp kapatmak Eyüp'te |
 
 ## Fikir havuzu (ertelenenler)
 - **Karar modu senaryoları** (SORGU → KARAR): Nimbus 3-4 soru sorup kişi hakkında dramatik bir karar açıklar.
