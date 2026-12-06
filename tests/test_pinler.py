@@ -70,3 +70,11 @@ def test_python_surumleri_sabit():
         satir = satir.split("#", 1)[0].strip()
         if satir:
             assert "==" in satir, f"sabit sürüm değil: {satir}"
+
+
+def test_platformio_core_surumu_her_yerde_ayni():
+    from nimbus.esp32_yukle import PLATFORMIO_SURUMU
+
+    is_akisi = (KOK / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
+    assert f"platformio=={PLATFORMIO_SURUMU}" in is_akisi
+    assert f"PlatformIO Core **{PLATFORMIO_SURUMU}**" in KART.read_text(encoding="utf-8")

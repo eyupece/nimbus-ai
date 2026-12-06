@@ -33,6 +33,9 @@ SAYISAL = {
 }
 
 
+PLATFORMIO_SURUMU = "6.2.0"  # donanim/KART.md ve .github/workflows/test.yml ile aynı
+
+
 def c_metni(deger: str) -> str:
     return '"' + deger.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -58,7 +61,7 @@ def ayar_dosyasi_yaz(wifi_ad: str, wifi_sifre: str, anahtar: str, sunucu: str) -
 def platformio_hazirla() -> None:
     if importlib.util.find_spec("platformio") is None:
         print("📦 PlatformIO kuruluyor (bir kerelik)...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "platformio"])
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", f"platformio=={PLATFORMIO_SURUMU}"])
 
 
 def pio(*argumanlar: str) -> int:

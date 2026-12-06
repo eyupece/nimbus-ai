@@ -1,0 +1,41 @@
+# Her push ve PR'da: Python testleri + ESP32 yazılımının derlenmesi (yükleme yok).
+# Sürümler donanim/KART.md ile aynı tutulur.
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: PortAudio (PyAudio derlemesi için)
+        run: sudo apt-get update && sudo apt-get install -y portaudio19-dev
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  esp32:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('donanim/esp32/platformio.ini') }}
+      - run: pip install platformio==6.2.0
+      - name: Örnek ayar dosyası (gerçek Wi-Fi bilgisi yok)
+        run: cp donanim/esp32/include/ayarlar.ornek.h donanim/esp32/include/ayarlar.h
+      - run: pio run -d donanim/esp32

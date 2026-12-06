@@ -208,17 +208,19 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 
 ## Sahne dayanıklılığı (ajan incelemesinden, öncelik sırasıyla)
 - [~] **Live bağlantı yönetimi:** ✅ go_away gelince cümlesini bitirip vedalaşır; ✅ sohbet ortasında koparsa bir kez yeniden
-      bağlanır (kişiyi unutmaz). Kalan: oturum sürdürme (session resumption, Vertex'te gerçek bağlantıyla denenmeli),
-      internet tamamen yoksa yerel kayıtlı klip + yüzde/LED'de çevrimdışı
+      bağlanır (kişiyi unutmaz); ✅ internet yoksa kayıtlı klip (`./n klip`) + gri yüz + ESP32'de kırmızı nefes.
+      **Kalan (prova döneminde):** oturum sürdürme (session resumption), Vertex'te gerçek koparma testiyle
 - [x] **Boşta zaman aşımı:** 30 sn kimse konuşmazsa otomatik veda (`NIMBUS_BOSTA_SN`); veda 12 sn'de bitmezse yine uyur
-- [ ] **Dokun-konuş modu** (kalabalık stant varsayılanı): ziyaretçi dokunur, yakından konuşur; el ile konuşma başı/sonu
-- [ ] **Hafıza güvenliği:** etkinlikte `NIMBUS_HAFIZA=0` seçeneği ya da notları sadece teyitten sonra söyleme (aynı adlı
-      iki kişi riski); etkinlik sonrası data/ ve logs/ temizliği
+- [ ] **Dokun-konuş modu** (kalabalık stant varsayılanı): ziyaretçi dokunur, yakından konuşur; el ile konuşma başı/sonu.
+      **Donanım gelince:** dokunmatiğin gerçek tepkisi görülmeden ayarlanmayacak (CALISMA.md kural 2)
+- [x] **Hafıza güvenliği:** `NIMBUS_ETKINLIK=1` (ilk bakış kapalı, hafıza teyitli), `NIMBUS_HAFIZA=acik|teyit|kapali`;
+      teyitte onaylanmayan kişi hafızaya karışmaz; çocuğun okul/ev/yaşı not edilmez; `./n temizle`
 - [~] **Kişilik güvenliği:** ✅ kurallar kodda, her personada (`GUVENLIK_TALIMATI`); ✅ `senaryolar/guvenlik.yaml` (5 senaryo).
       Kalan: senaryoları gerçek modelle koşup geçirmek; stantta `NIMBUS_ILK_BAKIS=0` kararı
 - [ ] **Sağlık görünürlüğü:** mikrofon görevi / hoparlör iş parçacığı / ESP32 koparsa yüzde ve LED'de görünsün, konuşma bitsin
 - [ ] **Stant ağı:** ayrı cep router'ı, ESP32'de sabit `NIMBUS_ESP32_SUNUCU`, dizüstü interneti kablo/USB tethering
-- [~] **Etkinlik sürümü:** ✅ requirements ve PlatformIO sürümleri sabit (`donanim/KART.md`, test kontrol eder). Kalan: etiket (tag), GitHub Actions'ta pytest, secret scanning
+- [~] **Etkinlik sürümü:** ✅ requirements, PlatformIO Core ve kütüphane sürümleri sabit (`donanim/KART.md`, test kontrol eder);
+      ✅ GitHub Actions: her push'ta pytest + ESP32 derlemesi. Kalan: etkinlik öncesi etiket (`git tag`), GitHub'da secret scanning
 - Maliyet tahmini (Vertex fiyat sayfasından): 6 saatlik stant, 90-120 ziyaretçi ≈ $10-20 (uzun sohbetlerle $30-40)
 
 ## Faz 3: Kabuk ve tema

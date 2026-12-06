@@ -22,7 +22,7 @@ Durum sütunu: **✅ belgeyle doğrulandı** · **🔲 kart gelince doğrulanaca
 
 | Alan | Değer | Nerede |
 |---|---|---|
-| Araç | PlatformIO | `donanim/esp32/platformio.ini` |
+| Araç | PlatformIO Core **6.2.0** (`./n esp32-yukle` bu sürümü kurar) | `nimbus/esp32_yukle.py` |
 | Ortam adı | `[env:nimbus]` | aynı |
 | Platform | `espressif32@6.9.0` → Arduino-ESP32 çekirdeği **2.0.17** (ESP-IDF 4.4.x) | aynı |
 | Board tanımı | `esp32-s3-devkitc-1` + `memory_type = qio_opi`, `flash_size = 16MB`, `partitions = default_16MB.csv` | aynı (N16R8 için: flash QIO, PSRAM OPI) |

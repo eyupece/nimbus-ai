@@ -176,6 +176,7 @@ spike/          Faz 0 deneme scripti (arşiv)
 ## Testler
 
 Değişiklik yapmadan önce: [`CALISMA.md`](CALISMA.md) (sabit sürümler, kaynaklı pinler, sadece bozuk yeri düzelt).
+GitHub'a her push'ta testler ve ESP32 derlemesi otomatik koşar (`.github/workflows/test.yml`, Actions sekmesi).
 
 **Otomatik testler** (mikrofon ve internet gerekmez; sahte Gemini ile):
 
