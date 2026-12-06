@@ -184,6 +184,11 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
       Canlı ✓ 28.11: karşılama, hafıza (Eyüp'ü tanıdı), jestler ESP32'ye gitti, gecikme 1.0–1.7 sn (ortanca ~1.1, öncekiyle aynı)
 - [x] Derleme Eyüp'ün bilgisayarında ✓ (RAM %17, flash %14; derleyici kurulu)
 - [ ] Parçalar gelince: kurulum, kalibrasyon (ağız açıları, ses, mikrofon kazancı), gecikme ölçümü
+- [x] Son sepet ikinci ajan turuyla kontrol edildi (06.12): eşleştirici + kurulum provacısı → sipariş doğru, parça değişikliği yok.
+      Belgeler halkasız kuruluma göre yeniden yazıldı: adım adım kurulum (önce çıplak kartla yükleme, COM/CH343 sürücü,
+      multimetreyle 5V ve kutup kontrolü, ray etiketleme ve GND köprüsü, servo için 3'lü header, TTP223B), lehim listesine
+      hoparlör soketi ve kartın "RGB" köprüsü (iki USB-C'li klon kartlarda LED bu köprü kapanmadan yanmaz); açılış testinin
+      renk turu kart LED'inde de görünüyor.
 - [x] Sipariş öncesi inceleme (28.11): alternatif araştırması → "siparişi değiştirme"; yankı gidermeli lehimsiz kartlar
       (ReSpeaker XVF3800, Waveshare ESP32-S3-AUDIO, BOX-3) TR'de stokta yok. Faz 2 sonunda sözü kesebilme gerekirse
       XVF3800 + XIAO ya da ESP-SR AEC denenir. Kalabalık stant için öneri: dokun-konuş + yarım dubleks; yedek kardioid el mikrofonu.

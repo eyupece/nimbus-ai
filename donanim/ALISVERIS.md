@@ -42,7 +42,7 @@ Listenin LED halka dışındaki her şeyi orada var.
 **Verilen sipariş (28.11):** kargo 259-319 TL çıkınca sepet yedeklerle ücretsiz kargo sınırının üstüne tamamlandı,
 **toplam 2.709,63 TL, kargo 0.** Eklenenler: Marxlow DT860D multimetre (227,46; kurulumda adaptör/hoparlör/kablo kontrolü),
 yedek MAX98357A (yurt içinde sadece burada stokta), 2× yedek MG90S (Faz 3'te kaş/göz kapağı için de), 1 yedek INMP441,
-2 yedek dokunmatik (TTP223 + TTP223B), ikinci breadboard, 40'lı dişi-dişi jumper (servo uzatma), 2 kondansatör,
+2 yedek dokunmatik (TTP223 + TTP223B), ikinci breadboard (mikrofonu hoparlörden uzak kurmak için), 40'lı dişi-dişi jumper (ESP32'yi modüllere breadboard'suz bağlamak için, ör. kabuk içinde), 2 kondansatör,
 yedek pin header, LED halka için 1N5819 diyot + 4× 330 Ω direnç. Sitedeki "2.500 TL üzeri ücretsiz kargo" sınırı
 pratikte ~2.700 TL'de devreye girdi.
 

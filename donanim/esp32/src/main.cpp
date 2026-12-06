@@ -427,8 +427,11 @@ static void isikGuncelle() {
 static void acilisTesti() {
   Serial.println("Açılış testi: ışık, ağız, baş, ses");
   for (int i = 0; i < LED_SAYISI; i++) {
-    halka.setPixelColor(i, halka.ColorHSV(i * 65535 / LED_SAYISI, 255, 255));
+    uint32_t c = halka.ColorHSV(i * 65535 / LED_SAYISI, 255, 255);
+    halka.setPixelColor(i, c);
     halka.show();
+    kartLed.setPixelColor(0, c);  // halka yoksa renk turu kart LED'inde görünür
+    kartLed.show();
     delay(40);
   }
   servoYaz(SERVO_AGIZ_KANAL, AGIZ_ACIK);
@@ -451,6 +454,8 @@ static void acilisTesti() {
   }
   halka.clear();
   halka.show();
+  kartLed.clear();
+  kartLed.show();
 }
 
 // ---------- Kurulum ve döngü ----------
