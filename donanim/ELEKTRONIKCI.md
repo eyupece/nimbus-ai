@@ -18,7 +18,8 @@ Pin başlıklarının **kısa ucu modüle** lehimlenir, **uzun ucu aşağı** ba
 | **MAX98357A** (1 adet) | 7'li pin başlığı + 2'li hoparlör klemensi | Klemensin vida delikleri dışa baksın |
 | **Hoparlör** | Kutunun 4'lü JST soketini kes; **bir hoparlörün** iki telini 5 mm soy, kalayla | Hangi iki tel aynı hoparlöre ait: multimetre Ω kademesinde ~6–8 Ω gösteren çift. Diğer hoparlörün telleri yedek kalır (uçları bantla) |
 | **Dokunmatik** | TTP223B pinli geldiyse bir şey yapma, onu kullan. Pinsiz TTP223'e 3'lü başlık | A/B pedlerine **lehim yapma** |
-| **ESP32 kartı** | Kartın arkasında **"RGB"** yazan küçük lehim köprüsü (iki ped) varsa birleştir | Kartın üstündeki renkli durum ışığı bu köprü kapanmadan yanmaz. **"IN-OUT"** yazan köprüye dokunma |
+| **ESP32 kartı (pinler)** | Pin şeritleri **gevşek** geldiyse 2 × 22'li şerit | Kısa uç karta, uzun uç aşağı. Düz olsun diye şeritler breadboard'a takılıp kart üstüne oturtularak lehimlenir, sonra çıkarılır (kart breadboard'da durmayacak; kablolar dişi uçla pinlere takılır). Lehimli geldiyse atla |
+| **ESP32 kartı (köprü)** | Kartın arkasında **"RGB"** yazan küçük lehim köprüsü (iki ped) varsa birleştir | Kartın üstündeki renkli durum ışığı bu köprü kapanmadan yanmaz. **"IN-OUT"** yazan köprüye dokunma |
 
 Toplam ~15–20 dakikalık iş.
 
@@ -26,6 +27,7 @@ Toplam ~15–20 dakikalık iş.
 
 - ☐ Lehimler parlak ve düzgün; yan yana pinler birbirine değmiyor (özellikle INMP441)
 - ☐ Hoparlör telleri amfinin klemensine takılıp vidalanabiliyor
+- ☐ (Gevşek geldiyse) ESP32 pin şeritleri lehimlendi, pinler düz ve eğri değil
 - ☐ (Varsa) kartın "RGB" köprüsü kapandı
 - ☐ Adaptörün fişi klemensli jaka sıkı oturuyor (gevşekse ölçü farklıdır: 5.5×2.1 ile 5.5×2.5 karışmış olabilir, dükkâna sor)
 

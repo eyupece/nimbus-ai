@@ -1,6 +1,6 @@
 # Nimbus bedeni: kurulum ve bağlantı
 
-> Parçalar: [`ALISVERIS.md`](ALISVERIS.md) · Lehim: [`ELEKTRONIKCI.md`](ELEKTRONIKCI.md) · Pinler yazılımla aynı: [`esp32/src/main.cpp`](esp32/src/main.cpp)
+> Parçalar: [`ALISVERIS.md`](ALISVERIS.md) · Lehim: [`ELEKTRONIKCI.md`](ELEKTRONIKCI.md) · Kart, sürümler ve pinler: [`KART.md`](KART.md) (tek doğruluk kaynağı)
 > Şimdiki kurulum **LED halkasız**: durum ışığı kartın üstündeki küçük renkli LED. Halka Faz 3'te eklenecek (şemada gri).
 
 ![Bağlantı şeması](baglanti.svg)
@@ -28,7 +28,8 @@ Sırayı bozma: önce kartı tek başına yükle, sonra kablola. Her adımın so
    "USB-SERIAL CH343 (COMx)" ya da "CP210x (COMx)" görünmeli.
    - Hiçbir şey görünmüyorsa: kablo sadece şarj kablosu olabilir (başka kablo dene) ya da sürücü eksik (WCH **CH343SER** sürücüsünü kur).
 3. `./n esp32-yukle` → yüklenir, seri ekran açılır. Birden fazla COM varsa: `./n esp32-yukle --port COM5`.
-4. ✅ **kontrol:** seri ekranda `Wi-Fi bağlandı, IP: ...` görünür; kartın LED'i **sarı**dan **turuncu yanıp sönme**ye geçer.
+4. ✅ **kontrol:** seri ekranın başında `Kart: ESP32-S3 rev ..., flash 16 MB, PSRAM 8 MB` yazar (farklıysa dur: [`KART.md`](KART.md) bölüm 4).
+   Sonra `Wi-Fi bağlandı, IP: ...` görünür; kartın LED'i **sarı**dan **turuncu yanıp sönme**ye geçer.
    Seri ekranı Ctrl+C ile kapat, USB'yi çıkar.
 
 ## Adım 2: Raylar ve güç (multimetre ile)

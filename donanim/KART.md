@@ -1,0 +1,82 @@
+# Kart, ortam ve pin kimliği
+
+Bu dosya Nimbus gövdesinin **tek doğruluk kaynağıdır**. "ESP32" yazmak yetmez: hangi kart, hangi modül, hangi
+çekirdek, hangi kütüphane sürümü, hangi pin. Burada olmayan bir pin ya da sürüm koda yazılmaz; önce buraya
+kaynağıyla eklenir. `tests/test_pinler.py` koddaki pinleri bu tabloyla ve yasak pin listesiyle karşılaştırır.
+
+Durum sütunu: **✅ belgeyle doğrulandı** · **🔲 kart gelince doğrulanacak** (Adım 1'de seri ekrandan bakılır).
+
+## 1. Kart
+
+| Alan | Değer | Kaynak / durum |
+|---|---|---|
+| Satıcıdaki ad | ESP32 S3 DevKitC-1 N16R8 WiFi ve Bluetooth Geliştirme Kartı (Bigbang3d ürün kodu 56625706) | Sipariş 84648809 ✅ |
+| Gerçek kart | **İki USB-C'li siyah DevKitC-1 klonu** (YD-ESP32-S3 tipi): bir port USB-UART (CH343), bir port yerel USB; arkada "RGB" lehim köprüsü | Ürün fotoğrafları ✅ · üstündeki yazı 🔲 |
+| Modül | **ESP32-S3-WROOM-1-N16R8** (çip ESP32-S3R8) | Fotoğraftaki modül etiketi ✅ |
+| Flash / PSRAM | 16 MB **Quad** SPI flash / 8 MB **Octal** SPI PSRAM, 3.3 V | [WROOM-1 datasheet, Tablo 1-1](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html) ✅ · açılışta `Kart: ... flash 16 MB, PSRAM 8 MB` 🔲 |
+| USB-seri çip | CH343 (Windows sürücüsü: WCH CH343SER) | Klon kartlarda yaygın; Aygıt Yöneticisi'nde 🔲 |
+| Pin başlıkları | Bir fotoğrafta lehimli, diğerinde **yanında gevşek** (2 × 22'li sarı şerit) | Ürün fotoğrafları ✅ · gelince bak 🔲 (gevşekse elektronikçide lehimlet) |
+| Kart üstü RGB LED | GPIO**48** (DevKitC-1 v1.0 ve klonlar); resmi v1.1'de GPIO38 | [DevKitC-1 v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html), [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) ✅ · klonda 48 mi 🔲 (yanmazsa `.env`: `NIMBUS_ESP32_KART_LED=38`) |
+
+## 2. Derleme ortamı (sabit sürümler)
+
+| Alan | Değer | Nerede |
+|---|---|---|
+| Araç | PlatformIO | `donanim/esp32/platformio.ini` |
+| Ortam adı | `[env:nimbus]` | aynı |
+| Platform | `espressif32@6.9.0` → Arduino-ESP32 çekirdeği **2.0.17** (ESP-IDF 4.4.x) | aynı |
+| Board tanımı | `esp32-s3-devkitc-1` + `memory_type = qio_opi`, `flash_size = 16MB`, `partitions = default_16MB.csv` | aynı (N16R8 için: flash QIO, PSRAM OPI) |
+| Bayraklar | `-DBOARD_HAS_PSRAM -DARDUINO_USB_CDC_ON_BOOT=0` (seri çıktı CH343 COM portundan) | aynı |
+| Kütüphaneler | `links2004/WebSockets@2.6.1`, `adafruit/Adafruit NeoPixel@1.12.3` | aynı |
+| I2S sürücüsü | Eski (legacy) `driver/i2s.h` API'si, çekirdek 2.0.17 ile gelir | `src/main.cpp` |
+| Yükleme portu | CH343'lü USB-C (Windows'ta `COMx`) | `./n esp32-yukle --port COMx` |
+
+Dizüstü (Python) tarafı:
+
+| Alan | Değer |
+|---|---|
+| Python | 3.13.1 (Windows, `.venv`) |
+| Paketler | `requirements.txt` içinde `==` ile sabit (google-genai 3.6.1, PyAudio 0.2.14, python-dotenv 1.2.4, PyYAML 6.0.4, opencv-python-headless 5.1.0.95) |
+| Model | `gemini-3.8-live`, Vertex AI, proje `devfest-konya-2026`, bölge `eu` (`.env`) |
+
+Sürüm yükseltmek ayrı bir iştir: tek paket değiştirilir, testler + `./n esp32-yukle --sadece-derle` + kısa bir konuşma
+denenir, sonra bu tablo güncellenir.
+
+## 3. Pinler
+
+Kart üzerinde pinler "GPIO4" değil sadece **4** yazar.
+
+| GPIO | Bağlanan | Sinyal | Neden bu pin uygun |
+|---|---|---|---|
+| 4 | INMP441 | SCK (bit saati) | Serbest GPIO, I2S her pine yönlendirilebilir |
+| 5 | INMP441 | WS (kelime seçimi) | Serbest GPIO |
+| 6 | INMP441 | SD (veri, ESP32'ye giriş) | Serbest GPIO |
+| 15 | MAX98357A | BCLK | Serbest (32 kHz kristal pini; harici kristal kullanılmıyor) |
+| 16 | MAX98357A | LRC | Serbest (aynı) |
+| 7 | MAX98357A | DIN (ESP32'den çıkış) | Serbest GPIO |
+| 17 | MG90S ağız | PWM 50 Hz (LEDC kanal 0) | Serbest GPIO |
+| 18 | MG90S baş | PWM 50 Hz (LEDC kanal 1) | Serbest GPIO |
+| 9 | TTP223B | Dokunma girişi (dahili pull-down) | Serbest GPIO |
+| 8 | (Faz 3) LED halka | DIN, 330 Ω üzerinden | Serbest GPIO |
+| 48 | Kart üstü RGB LED | WS2812 verisi | Kartın kendi bağlantısı (bkz. 1) |
+
+INMP441 **L/R → GND** (sol kanal; ses gelmezse `NIMBUS_ESP32_MIK_SAG=1`). MAX98357A **SD ve GAIN boş** (9 dB,
+L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 rayı, GND'ler ortak.
+
+### Kullanılmayacak pinler (test bunları yasaklar)
+
+| GPIO | Neden | Kaynak |
+|---|---|---|
+| 0, 3, 45, 46 | Açılış (strapping) pinleri | [RIOT ESP32-S3 notları](https://doc.riot-os.org/group__cpu__esp32__esp32s3.html), ESP32-S3 datasheet |
+| 19, 20 | Yerel USB D− / D+ | DevKitC-1 pin tablosu |
+| 26–32 | Dahili flash/PSRAM SPI hattı | ESP32-S3 datasheet |
+| 33–37 | Octal PSRAM (N16R8'de kullanımda) | [DevKitC-1 v1.1 notu](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html): 35–37 dışarıya kullanılamaz |
+| 43, 44 | UART0 TX/RX (CH343 seri port) | DevKitC-1 pin tablosu |
+
+## 4. Kart gelince ilk 5 dakika (BAGLANTI.md Adım 1'in içinde)
+
+1. Kartın üstündeki yazıyı ve modül etiketini oku: `ESP32-S3-WROOM-1` ve `N16R8` görmelisin.
+2. Pin başlıkları lehimsiz geldiyse elektronikçide lehimlet (kısa uç karta, uzun uç aşağı).
+3. Yükledikten sonra seri ekranda: `Kart: ESP32-S3 rev ..., flash 16 MB, PSRAM 8 MB`. Farklıysa dur, bana yaz.
+4. Kart LED'i gökkuşağı yapmıyorsa: "RGB" köprüsü kapalı mı? Kapalıysa `NIMBUS_ESP32_KART_LED=38` dene.
+5. Bu tablodaki 🔲'leri ✅ yap ve commit'le.

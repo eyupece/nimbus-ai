@@ -463,6 +463,9 @@ void setup() {
   Serial.begin(115200);
   delay(200);
   Serial.printf("\nNimbus ESP32 gövdesi %s\n", SURUM);
+  // Kart kimliği (donanim/KART.md ile karşılaştır: ESP32-S3, flash 16 MB, PSRAM 8 MB beklenir)
+  Serial.printf("Kart: %s rev %d, flash %u MB, PSRAM %u MB\n", ESP.getChipModel(), ESP.getChipRevision(),
+                (unsigned)(ESP.getFlashChipSize() >> 20), (unsigned)(ESP.getPsramSize() >> 20));
 
   pinMode(DOKUNMA_PIN, INPUT_PULLDOWN);
   halka.begin();

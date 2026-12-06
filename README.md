@@ -113,9 +113,9 @@ Bluetooth kulaklığın mikrofonu kullanılınca ses "telefon modu"na düşer; s
 değerlendirirken dahili ya da kablolu mikrofon kullan.
 
 ### ESP32 bedeni (Faz 2)
-Nimbus'un fiziksel bedeni: ESP32-S3 + mikrofon + hoparlör + 2 servo (ağız, baş) + LED halka + dokunmatik.
+Nimbus'un fiziksel bedeni: ESP32-S3 + mikrofon + hoparlör + 2 servo (ağız, baş) + dokunmatik (LED halka Faz 3'te).
 Beyin dizüstünde kalır, ESP32 Wi-Fi ile bağlanır. Parçalar: [`donanim/ALISVERIS.md`](donanim/ALISVERIS.md),
-kablolama: [`donanim/BAGLANTI.md`](donanim/BAGLANTI.md).
+kablolama: [`donanim/BAGLANTI.md`](donanim/BAGLANTI.md), kart/sürüm/pin kimliği: [`donanim/KART.md`](donanim/KART.md).
 
 ```bash
 ./n esp32-yukle            # .env'deki Wi-Fi bilgileriyle ESP32'ye yazılımı yükle
@@ -156,6 +156,8 @@ spike/          Faz 0 deneme scripti (arşiv)
 ```
 
 ## Testler
+
+Değişiklik yapmadan önce: [`CALISMA.md`](CALISMA.md) (sabit sürümler, kaynaklı pinler, sadece bozuk yeri düzelt).
 
 **Otomatik testler** (mikrofon ve internet gerekmez; sahte Gemini ile):
 

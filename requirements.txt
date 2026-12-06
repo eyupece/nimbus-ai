@@ -1,5 +1,6 @@
-google-genai>=1.40
-pyaudio>=0.2.14
-python-dotenv>=1.0
-pyyaml>=6.0
-opencv-python-headless>=4.9  # görme (--kamera)
+# Sürümler sabit (donanim/KART.md). Yükseltme ayrı iş: tek paket, testler, kısa konuşma denemesi.
+google-genai==3.6.1
+pyaudio==0.2.14
+python-dotenv==1.2.4
+pyyaml==6.0.4
+opencv-python-headless==5.1.0.95  # görme (--kamera)
