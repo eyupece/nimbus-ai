@@ -14,7 +14,8 @@ import pyaudio
 from google import genai
 from google.genai import types
 
-from .araclar import ARACLAR, ARAMA, BAK, GORME_TALIMATI, SAHNE_ONEKI, SAHNE_TALIMATI, sessiz_yanit, yanit
+from .araclar import (ARACLAR, ARAMA, BAK, GORME_TALIMATI, GUVENLIK_TALIMATI, SAHNE_ONEKI, SAHNE_TALIMATI,
+                      sessiz_yanit, yanit)
 from .hafiza import Hafiza, anahtar, notlari_cikar
 from .ayarlar import Ayarlar
 from .eylem import EKRAN, SLAYT, SUNUM_TALIMATI, slayt_tusu
@@ -40,6 +41,15 @@ class KonusmaAlgilayici:
 
 # Sen susunca bu kadar sonra yüz "dinledim, düşünüyorum" der (model ~1 sn sonra cevap veriyor)
 DINLEDIM_SN = 0.35
+# Veda bu kadar sürede bitmezse (model veda cümlesini hiç göndermezse) yine de uykuya geç
+VEDA_ZAMAN_ASIMI_SN = 12.0
+
+BOSTA_VEDA = ("Bir süredir kimse konuşmuyor, karşındaki gitmiş olabilir. Kısacık, tatlı bir vedayla bulutlara geri dön; "
+              "uykuya_don fonksiyonunu çağırma.")
+SURE_VEDA = ("Bu konuşmanın süresi dolmak üzere. Karşındakine kısa ve esprili bir vedayla, istersen tekrar "
+             "dokunup seni uyandırabileceğini söyle; uykuya_don fonksiyonunu çağırma.")
+KOPUKLUK_MESAJI = ("Bağlantın bir anlığına koptu ve yeniden bağlandın; az önce ne konuşulduğunu hatırlamıyorsun. "
+                   "Bunu bulut esprisiyle tek cümlede söyle ve karşındakine ne dediğini sor.")
 
 MAVI, SARI, GRI, MOR, SIFIRLA = "\033[94m", "\033[93m", "\033[90m", "\033[95m", "\033[0m"
 
@@ -129,6 +139,9 @@ class Oturum:
         self.veda_sesi_geldi = False  # veda turunun sesi gelmeden bağlantıyı kapatma
         self.veda_istendi = False  # modele veda cümlesi söylemesi için sahne mesajı gitti mi
         self.komutlar: asyncio.Queue[str] = asyncio.Queue()
+        self.son_etkinlik = time.monotonic()  # kişi en son ne zaman konuştu (boşta zaman aşımı)
+        self.veda_baslangic: float | None = None
+        self.bekleyen_veda: str | None = None  # Nimbus konuşurken gelen veda isteği: tur bitince
 
         # Gecikme: mikrofonda son konuşma sesi -> Nimbus'un ilk ses parçası
         self.son_konusma_ani: float | None = None
@@ -160,7 +173,8 @@ class Oturum:
         return types.LiveConnectConfig(
             response_modalities=["AUDIO"],
             system_instruction="\n\n".join([
-                self.persona.sistem_talimati(), SAHNE_TALIMATI, HAFIZA_TALIMATI + self.hafiza.bilinen_isimler_metni(),
+                self.persona.sistem_talimati(), GUVENLIK_TALIMATI, SAHNE_TALIMATI,
+                HAFIZA_TALIMATI + self.hafiza.bilinen_isimler_metni(),
                 *([GORME_TALIMATI] if self.kamera else []), *([SUNUM_TALIMATI] if self.sunum else []),
                 zaman_bilgisi(self.a.konum),
             ]),
@@ -216,16 +230,17 @@ class Oturum:
                       "Görüntüde olmayan hiçbir şeyi söyleme; emin değilsen görüntüye hiç değinme.")
         return metin
 
-    async def veda_baslat(self, operatorden: bool) -> None:
+    async def veda_baslat(self, operatorden: bool, mesaj: str | None = None) -> None:
         if self.durum in (Durum.KARSILAMA, Durum.SOHBET):
             self.durum_degistir(Durum.VEDA)
+            self.veda_baslangic = time.monotonic()
             # Model kendisi vedalaştıysa ve bu turda konuştuysa veda sesi gelmiştir; konuşmadan çağırdıysa
             # tur bitince ona veda cümlesi söyletilir. Operatör istediyse yeni veda cümlesi beklenir.
             # (turn_complete=True ile giden mesaj, sürmekte olan cevabı keser.)
             self.veda_sesi_geldi = (not operatorden) and self.yanit_basladi
             self.veda_istendi = operatorden
             if operatorden:
-                await self.sahne_mesaji(self.persona.veda)
+                await self.sahne_mesaji(mesaj or self.persona.veda)
 
     async def konusmayi_bitir(self) -> None:
         """Veda sesi çalınıp bitince bağlantıyı kapat."""
@@ -233,6 +248,36 @@ class Oturum:
             await asyncio.sleep(0.05)
         if self.bitti:
             self.bitti.set()
+
+    async def bekci(self) -> None:
+        """Boşta zaman aşımı (kimse konuşmuyorsa vedalaş) ve takılan veda (yine de uykuya geç)."""
+        while True:
+            await asyncio.sleep(0.5)
+            simdi = time.monotonic()
+            sessiz = simdi - max(self.son_etkinlik, self.hoparlor.konusuyor_bitis)
+            if (self.durum == Durum.SOHBET and self.a.bosta_sn > 0 and not self.yanit_basladi
+                    and sessiz > self.a.bosta_sn):
+                print(f"{GRI}💤 {self.a.bosta_sn} sn kimse konuşmadı: vedalaşıyor{SIFIRLA}", flush=True)
+                self._kaydet("sistem", "boşta zaman aşımı")
+                await self.veda_baslat(operatorden=True, mesaj=BOSTA_VEDA)
+            elif (self.durum == Durum.VEDA and self.veda_baslangic is not None
+                  and simdi - max(self.veda_baslangic, self.hoparlor.konusuyor_bitis) > VEDA_ZAMAN_ASIMI_SN):
+                print(f"{GRI}⚠️  Veda tamamlanmadı; uykuya geçiliyor{SIFIRLA}", flush=True)
+                self._kaydet("sistem", "veda zaman aşımı")
+                self.hoparlor.sustur()
+                self.bitti.set()
+                return
+
+    async def sure_doluyor(self, kalan) -> None:
+        """Sunucu bağlantıyı yakında kapatacak (go_away): kopmadan önce vedalaş."""
+        print(f"{GRI}⏳ Sunucu bağlantıyı kapatacak (kalan: {kalan}); vedalaşıyor{SIFIRLA}", flush=True)
+        self._kaydet("sistem", "go_away", kalan=str(kalan))
+        if self.durum not in (Durum.KARSILAMA, Durum.SOHBET):
+            return
+        if self.yanit_basladi:
+            self.bekleyen_veda = SURE_VEDA  # cümlesini bitirsin
+        else:
+            await self.veda_baslat(operatorden=True, mesaj=SURE_VEDA)
 
     # ---------- Döngüler ----------
     async def dinle(self) -> None:
@@ -277,12 +322,15 @@ class Oturum:
             async for mesaj in live.receive():
                 if mesaj.tool_call:
                     await self.arac_cagrilari(live, mesaj.tool_call)
+                if mesaj.go_away:
+                    await self.sure_doluyor(mesaj.go_away.time_left)
 
                 icerik = mesaj.server_content
                 if icerik is None:
                     continue
 
                 if icerik.input_transcription and icerik.input_transcription.text:
+                    self.son_etkinlik = time.monotonic()
                     self.sen_tampon = birlestir(self.sen_tampon, icerik.input_transcription.text)
 
                 # Bir olayda birden fazla parça olabilir, hepsini işle
@@ -326,6 +374,10 @@ class Oturum:
                 if icerik.turn_complete:
                     self.tur_susturuldu = False
                     self._nimbus_yaz()
+                    if self.bekleyen_veda:
+                        mesaj, self.bekleyen_veda = self.bekleyen_veda, None
+                        await self.veda_baslat(operatorden=True, mesaj=mesaj)
+                        continue
                     if self.durum == Durum.KARSILAMA:
                         self.durum_degistir(Durum.SOHBET)
                     elif self.durum == Durum.VEDA and self.veda_sesi_geldi:
@@ -445,19 +497,27 @@ class Oturum:
         elif self.hoparlor and time.monotonic() < self.hoparlor.konusuyor_bitis:
             self.komutlar.put_nowait("k")
 
-    async def konusma(self) -> None:
-        """Bir kişiyle baştan sona bir konuşma: bağlan, karşıla, sohbet et, vedalaş."""
+    async def konusma(self, yeniden: bool = False) -> None:
+        """Bir kişiyle baştan sona bir konuşma: bağlan, karşıla, sohbet et, vedalaş.
+
+        yeniden=True: bağlantı konuşma ortasında koptu, aynı kişiyle yeni bağlantı (kişi ve konuşma metni korunur).
+        """
         self.bitti = asyncio.Event()
         aramasiz_tekrar = False
+        kopuk_tekrar = False
         self.tur_susturuldu = False
         self.dinleniyor = False
-        self.aktif_kisi = None
-        self.konusma_metni = []
-        self.durum_degistir(Durum.KARSILAMA)
+        self.son_etkinlik = time.monotonic()
+        self.veda_baslangic = None
+        self.bekleyen_veda = None
+        if not yeniden:
+            self.aktif_kisi = None
+            self.konusma_metni = []
+            self.durum_degistir(Durum.KARSILAMA)
         try:
             # Kamera açılması Windows'ta birkaç saniye sürebiliyor: bağlantı kurulurken paralel aç
             kamera_hazir = None
-            if self.kamera and self.a.ilk_bakis:
+            if self.kamera and self.a.ilk_bakis and not yeniden:
                 kamera_hazir = asyncio.create_task(asyncio.to_thread(self.kamera.ac))
             async with self.istemci.aio.live.connect(model=self.a.model, config=self.live_ayari()) as live:
                 self.live = live
@@ -468,10 +528,13 @@ class Oturum:
                             print(f"{GRI}📷 kamera {self.kamera.acilis_ms} ms'de açıldı{SIFIRLA}", flush=True)
                     except Exception as hata:
                         print(f"{GRI}⚠️  Kamera açılamadı: {hata}{SIFIRLA}", flush=True)
-                goruntu = self.a.ilk_bakis and await self.goruntu_gonder(live)
-                await self.sahne_mesaji(self.karsilama_mesaji(goruntu))
+                if yeniden:
+                    await self.sahne_mesaji(KOPUKLUK_MESAJI)
+                else:
+                    goruntu = self.a.ilk_bakis and await self.goruntu_gonder(live)
+                    await self.sahne_mesaji(self.karsilama_mesaji(goruntu))
                 gorevler = [asyncio.create_task(self.al(live)), asyncio.create_task(self.konusma_komutlari()),
-                            asyncio.create_task(self.canli_altyazi())]
+                            asyncio.create_task(self.canli_altyazi()), asyncio.create_task(self.bekci())]
                 bitis = asyncio.create_task(self.bitti.wait())
                 await asyncio.wait([bitis, *gorevler], return_when=asyncio.FIRST_COMPLETED)
                 for g in [bitis, *gorevler]:
@@ -480,6 +543,11 @@ class Oturum:
                 for sonuc in sonuclar:  # bir görev gerçek bir hatayla bittiyse göster
                     if isinstance(sonuc, Exception) and not isinstance(sonuc, asyncio.CancelledError):
                         print(f"⚠️  Bağlantı hatası: {sonuc}", flush=True)
+                        self._kaydet("sistem", "bağlantı hatası", hata=str(sonuc)[:200])
+                        # Sohbetin ortasında koptuysa bir kez yeniden bağlan (aynı kişi, yeni bağlantı)
+                        if (not yeniden and not self.cikis and not self.bitti.is_set()
+                                and self.durum in (Durum.KARSILAMA, Durum.SOHBET)):
+                            kopuk_tekrar = True
         except Exception as hata:
             if self.arama_acik and not self.live:
                 # Bazı model/bölge kombinasyonları aramayı desteklemeyebilir: aramasız tekrar dene
@@ -489,17 +557,23 @@ class Oturum:
                 print(f"⚠️  Bağlantı kurulamadı: {hata}", flush=True)
         finally:
             self.live = None
-            if not aramasiz_tekrar:  # tekrar denenecekse uykuya geçme, hafızaya iki kez yazma
+            if kopuk_tekrar:
+                self.hoparlor.sustur()
+                self._nimbus_yaz()
+            elif not aramasiz_tekrar:  # tekrar denenecekse uykuya geçme, hafızaya iki kez yazma
                 self.hoparlor.sustur()
                 self._nimbus_yaz()
                 if self.kamera:
                     self.kamera.kapat()  # uykuda kamera kapalı (ışığı söner)
                 self.durum_degistir(Durum.UYKU)
                 self._hafizaya_yaz()
-        if aramasiz_tekrar:
+        if kopuk_tekrar:
+            print(f"{GRI}🔌 Bağlantı koptu; yeniden bağlanıyor...{SIFIRLA}", flush=True)
+            await self.konusma(yeniden=True)
+        elif aramasiz_tekrar:
             self.arama_acik = False
             try:
-                await self.konusma()
+                await self.konusma(yeniden=yeniden)
             finally:
                 self.arama_acik = self.a.arama  # geçici bir ağ hatası aramayı gün boyu kapatmasın
 

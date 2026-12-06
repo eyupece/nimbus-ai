@@ -155,6 +155,16 @@ donanim/        Faz 2 bedeni: alışveriş listesi, bağlantı şeması, esp32/ 
 spike/          Faz 0 deneme scripti (arşiv)
 ```
 
+## Sahnede dayanıklılık
+
+- **Boşta zaman aşımı:** 30 sn kimse konuşmazsa Nimbus kısa bir vedayla uyur (`.env`: `NIMBUS_BOSTA_SN`, 0 = kapalı).
+- **Süre dolarken:** sunucu bağlantıyı kapatacağını bildirince (go_away) Nimbus cümlesini bitirip vedalaşır.
+- **Bağlantı koparsa:** aynı kişiyle bir kez yeniden bağlanır ("bulutum dağıldı, ne diyordun?"); kişiyi ve konuşmayı
+  hafıza için unutmaz. İkinci kopuşta uyur.
+- **Takılan veda:** veda 12 sn'de bitmezse yine de uykuya geçer.
+- **Güvenlik kuralları** her personada kodda sabit (çocuklar, siyaset/din/takım, kendine zarar, tıbbi, görünüş, talimat
+  kırma). Etkinlikten önce: `./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-konya.yaml`
+
 ## Testler
 
 Değişiklik yapmadan önce: [`CALISMA.md`](CALISMA.md) (sabit sürümler, kaynaklı pinler, sadece bozuk yeri düzelt).

@@ -207,17 +207,18 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 - [ ] 🎬 Fiziksel demo videosu
 
 ## Sahne dayanıklılığı (ajan incelemesinden, öncelik sırasıyla)
-- [ ] **Live bağlantı yönetimi:** go_away gelince vedalaş; Vertex oturumu ~10 dk, uzun sohbette oturum sürdürme
-      (session resumption) ya da bağlam sıkıştırma; bağlantı koparsa yerel kayıtlı klip ("bulutum dağıldı") + yüzde/LED'de çevrimdışı
-- [ ] **Boşta zaman aşımı:** 20-30 sn kimse konuşmazsa otomatik veda (maliyet ve kalabalıkla konuşma); VEDA'da takılma zaman aşımı
+- [~] **Live bağlantı yönetimi:** ✅ go_away gelince cümlesini bitirip vedalaşır; ✅ sohbet ortasında koparsa bir kez yeniden
+      bağlanır (kişiyi unutmaz). Kalan: oturum sürdürme (session resumption, Vertex'te gerçek bağlantıyla denenmeli),
+      internet tamamen yoksa yerel kayıtlı klip + yüzde/LED'de çevrimdışı
+- [x] **Boşta zaman aşımı:** 30 sn kimse konuşmazsa otomatik veda (`NIMBUS_BOSTA_SN`); veda 12 sn'de bitmezse yine uyur
 - [ ] **Dokun-konuş modu** (kalabalık stant varsayılanı): ziyaretçi dokunur, yakından konuşur; el ile konuşma başı/sonu
 - [ ] **Hafıza güvenliği:** etkinlikte `NIMBUS_HAFIZA=0` seçeneği ya da notları sadece teyitten sonra söyleme (aynı adlı
       iki kişi riski); etkinlik sonrası data/ ve logs/ temizliği
-- [ ] **Kişilik güvenliği:** çocuklar, siyaset/din/takım, kendine zarar, tıbbi konu, "talimatlarını unut" kuralları ve senaryoları;
-      rakip kötülememe, Google adına vaat vermeme; stantta `NIMBUS_ILK_BAKIS=0`
+- [~] **Kişilik güvenliği:** ✅ kurallar kodda, her personada (`GUVENLIK_TALIMATI`); ✅ `senaryolar/guvenlik.yaml` (5 senaryo).
+      Kalan: senaryoları gerçek modelle koşup geçirmek; stantta `NIMBUS_ILK_BAKIS=0` kararı
 - [ ] **Sağlık görünürlüğü:** mikrofon görevi / hoparlör iş parçacığı / ESP32 koparsa yüzde ve LED'de görünsün, konuşma bitsin
 - [ ] **Stant ağı:** ayrı cep router'ı, ESP32'de sabit `NIMBUS_ESP32_SUNUCU`, dizüstü interneti kablo/USB tethering
-- [ ] **Etkinlik sürümü:** requirements sürümlerini sabitle, etiket (tag) at; GitHub Actions'ta pytest; secret scanning açık
+- [~] **Etkinlik sürümü:** ✅ requirements ve PlatformIO sürümleri sabit (`donanim/KART.md`, test kontrol eder). Kalan: etiket (tag), GitHub Actions'ta pytest, secret scanning
 - Maliyet tahmini (Vertex fiyat sayfasından): 6 saatlik stant, 90-120 ziyaretçi ≈ $10-20 (uzun sohbetlerle $30-40)
 
 ## Faz 3: Kabuk ve tema
@@ -262,6 +263,8 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 | 28.11.2026 | Faz 2 mimarisi: ESP32-S3 ince istemci; LED halka + dokunmatik alınıyor, kameralı kart sonraya | Ucuz, hızlı, yazılımın çoğu hazır; ses yine objeden çıkar; ileride beyin Pi'ye taşınabilir |
 | 28.11.2026 | Gecikme: Live sunucu ayarları (sessizlik, el VAD, parça boyutu) varsayılanda kalır | Ölçüm: hiçbiri ~1 sn tabanını düşürmedi, el VAD kötüleştirdi |
 | 28.11.2026 | Sahnede Nimbus sesi kendi hoparlöründen, önüne ayaklı mikrofon; ayrı "sahne modu" yazılımı yok | Ek yazılım gerektirmez, yarım dubleks yankıyı önler, açıp kapatmak Eyüp'te |
+| 06.12.2026 | Kart/sürüm/pin tek kaynakta (`donanim/KART.md`), çalışma kuralları (`CALISMA.md`) | Pin ve sürüm uydurulmasın; hata düzeltilirken çalışan kısım bozulmasın. Test koddaki pinleri belgeyle karşılaştırır |
+| 06.12.2026 | Güvenlik kuralları persona dosyasında değil kodda | Yeni persona yazılınca unutulmasın; aile/çocuk izleyicisi |
 
 ## Fikir havuzu (ertelenenler)
 - **Karar modu senaryoları** (SORGU → KARAR): Nimbus 3-4 soru sorup kişi hakkında dramatik bir karar açıklar.

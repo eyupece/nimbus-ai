@@ -113,6 +113,8 @@ class SahteLive:
     async def receive(self):
         while True:
             m = await self.kuyruk.get()
+            if isinstance(m, Exception):  # bağlantı kopması
+                raise m
             yield m
             if m.server_content and m.server_content.turn_complete:
                 return

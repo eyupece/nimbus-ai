@@ -27,6 +27,7 @@ class Ayarlar:
     esp32: bool  # ESP32 bedeniyle çalış
     esp32_anahtar: str | None  # ESP32'nin bağlanırken gösterdiği gizli anahtar
     kayit_klasoru: Path
+    bosta_sn: int = 30  # bu kadar saniye kimse konuşmazsa vedalaş; 0 = kapalı
 
     @classmethod
     def yukle(cls) -> "Ayarlar":
@@ -48,6 +49,7 @@ class Ayarlar:
             esp32=os.getenv("NIMBUS_ESP32", "0") == "1",
             esp32_anahtar=os.getenv("NIMBUS_ESP32_ANAHTAR") or None,
             kayit_klasoru=KOK / "logs",
+            bosta_sn=int(os.getenv("NIMBUS_BOSTA_SN", "30")),
         )
 
 

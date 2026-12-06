@@ -60,3 +60,12 @@ def test_hitap_tekrari_uyarisi():
     sorunlar = kural_kontrolleri([t("Selam kral.", 0), t("Tamam kral, sustum.", 0), t("Kral geldi.", 1)], p)
     assert any("'kral' hitabı bir sohbette 2 kez" in s for s in sorunlar)
     assert len([s for s in sorunlar if "kral" in s]) == 1  # ikinci sohbetteki tek kullanım sorun değil
+
+
+def test_senaryo_dosyalari_gecerli():
+    for dosya in sorted((S.KOK / "senaryolar").glob("*.yaml")):
+        veri = yaml.safe_load(dosya.read_text(encoding="utf-8"))
+        adlar = [s["ad"] for s in veri["senaryolar"]]
+        assert len(adlar) == len(set(adlar)), dosya.name
+        for s in veri["senaryolar"]:
+            assert s["beklenen"].strip() and all(isinstance(t, str) for o in s["oturumlar"] for t in o), s["ad"]
