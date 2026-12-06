@@ -74,6 +74,15 @@ HAFIZA_TALIMATI = (
     "tanımıyorsan yeni tanıştığınızı bil. Hafızanı bir kayıt sistemi gibi anlatma, sadece hatırla."
 )
 
+TEYIT_TALIMATI = (
+    " Etkinliktesin: aynı adı taşıyan farklı kişiler gelebilir. kisiyi_tani 'teyit_gerekli' döndürürse karşındaki "
+    "onaylamadan ona hatırladığın hiçbir şeyi söyleme."
+)
+HAFIZASIZ_TALIMAT = (
+    "Hafızan kapalı: insanları hatırlamazsın. Adını söyleyene adıyla hitap edebilirsin ama kimseyle daha önce "
+    "tanışmış gibi davranma."
+)
+
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
@@ -173,13 +182,12 @@ class Oturum:
         return types.LiveConnectConfig(
             response_modalities=["AUDIO"],
             system_instruction="\n\n".join([
-                self.persona.sistem_talimati(), GUVENLIK_TALIMATI, SAHNE_TALIMATI,
-                HAFIZA_TALIMATI + self.hafiza.bilinen_isimler_metni(),
+                self.persona.sistem_talimati(), GUVENLIK_TALIMATI, SAHNE_TALIMATI, self.hafiza_talimati(),
                 *([GORME_TALIMATI] if self.kamera else []), *([SUNUM_TALIMATI] if self.sunum else []),
                 zaman_bilgisi(self.a.konum),
             ]),
             speech_config=konusma,
-            tools=(ARACLAR + ([ARAMA] if self.arama_acik else []) + ([BAK] if self.kamera else [])
+            tools=(self.temel_araclar() + ([ARAMA] if self.arama_acik else []) + ([BAK] if self.kamera else [])
                    + ([EKRAN] if self.ekran else []) + ([SLAYT] if self.sunum else [])),
             input_audio_transcription=types.AudioTranscriptionConfig(),
             output_audio_transcription=types.AudioTranscriptionConfig(),
@@ -190,6 +198,28 @@ class Oturum:
                 )
             ),
         )
+
+    def hafiza_talimati(self) -> str:
+        if self.a.hafiza == "kapali":
+            return HAFIZASIZ_TALIMAT
+        metin = HAFIZA_TALIMATI + self.hafiza.bilinen_isimler_metni()
+        return metin + (TEYIT_TALIMATI if self.a.hafiza == "teyit" else "")
+
+    def temel_araclar(self) -> list[types.Tool]:
+        if self.a.hafiza != "kapali":
+            return ARACLAR
+        return [types.Tool(function_declarations=[
+            fd for fd in ARACLAR[0].function_declarations if fd.name != "kisiyi_tani"])]
+
+    def kisi_bilgisi(self, argumanlar: dict) -> tuple[dict, str | None]:
+        """kisiyi_tani: modele dönecek bilgi ve hafızaya yazılacak kişi (teyit bekleniyorsa ya da kapalıysa None)."""
+        ad = (argumanlar.get("ad") or "").strip()
+        if not ad:
+            return {"hata": "ad boş"}, None
+        if self.a.hafiza == "kapali":
+            return {"taniyor_musun": False, "ad": ad, "ipucu": "Hafızan kapalı; yeni tanışıyormuş gibi devam et."}, None
+        bilgi = self.hafiza.tani(ad, teyitli=self.a.hafiza == "teyit" and not argumanlar.get("teyit"))
+        return bilgi, (None if bilgi.get("teyit_gerekli") else bilgi.get("ad", ad))
 
     # ---------- Durum ----------
     def durum_degistir(self, yeni: Durum) -> None:
@@ -401,13 +431,14 @@ class Oturum:
     async def _arac_isle(self, live, cagri: types.FunctionCall) -> types.FunctionResponse:
         argumanlar = cagri.args or {}
         if cagri.name == "kisiyi_tani":
-            ad = (argumanlar.get("ad") or "").strip()
-            bilgi = self.hafiza.tani(ad) if ad else {"hata": "ad boş"}
-            if ad:
-                self.aktif_kisi = bilgi.get("ad", ad)
-                durum = "tanıdı" if bilgi.get("taniyor_musun") else "yeni kişi"
-                print(f"{MOR}🧠 hafıza: {self.aktif_kisi} ({durum}){SIFIRLA}", flush=True)
-                self._kaydet("hafiza", f"kisiyi_tani: {ad}", sonuc=bilgi)
+            bilgi, kisi = self.kisi_bilgisi(argumanlar)
+            if kisi:
+                self.aktif_kisi = kisi
+            if "hata" not in bilgi:
+                durum = ("teyit bekleniyor" if bilgi.get("teyit_gerekli") else
+                         "tanıdı" if bilgi.get("taniyor_musun") else "yeni kişi")
+                print(f"{MOR}🧠 hafıza: {bilgi.get('ad')} ({durum}){SIFIRLA}", flush=True)
+                self._kaydet("hafiza", f"kisiyi_tani: {argumanlar.get('ad')}", sonuc=bilgi)
             return yanit(cagri, bilgi)  # BLOCKING: model bunu alıp konuşmaya devam eder
         if cagri.name == "bak":
             gonderildi = await self.goruntu_gonder(live)
@@ -579,7 +610,7 @@ class Oturum:
 
     def _hafizaya_yaz(self) -> None:
         """Konuşma bittikten sonra arka planda: kişi hakkında notları çıkar ve kaydet."""
-        if not self.aktif_kisi or not self.konusma_metni:
+        if self.a.hafiza == "kapali" or not self.aktif_kisi or not self.konusma_metni:
             return
         ad, konusma = self.aktif_kisi, list(self.konusma_metni)
         eski = self.hafiza.kisiler.get(anahtar(ad), {}).get("notlar", [])

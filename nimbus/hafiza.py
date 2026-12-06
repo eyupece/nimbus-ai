@@ -49,10 +49,22 @@ class Hafiza:
         gecici.replace(self.dosya)  # yarım yazılmış dosya kalmasın
 
     # ---------- Konuşma sırasında ----------
-    def tani(self, ad: str) -> dict:
-        """Modele dönecek bilgi: tanıyor muyuz, ne biliyoruz, benzer isimler."""
+    def tani(self, ad: str, teyitli: bool = False) -> dict:
+        """Modele dönecek bilgi: tanıyor muyuz, ne biliyoruz, benzer isimler.
+
+        teyitli=True (etkinlik modu): tanıdık bir isimde notları hemen verme; önce kişinin onaylamasını iste
+        (aynı adı taşıyan iki kişi karışmasın).
+        """
         k = anahtar(ad)
         kisi = self.kisiler.get(k)
+        if kisi and teyitli:
+            return {
+                "ad": kisi["ad"], "teyit_gerekli": True,
+                "ipucu": ("Bu adla biriyle daha önce tanışmış olabilirsin ama aynı adı taşıyan başka biri de olabilir. "
+                          "Hatırladığın hiçbir şeyi söylemeden önce kısaca sor (örneğin 'Daha önce tanışmıştık galiba?'). "
+                          "Evet derse kisiyi_tani'yi teyit=true ile tekrar çağır; hayır derse yeni tanışıyormuş gibi "
+                          "devam et."),
+            }
         if kisi:
             gun = (datetime.now() - datetime.fromisoformat(kisi["son_gorulme"])).days
             return {
@@ -75,6 +87,8 @@ class Hafiza:
             sonuc["benzer_isimler"] = adlar
             sonuc["ipucu"] = (f"İsim yanlış duyulmuş olabilir; tanıdığın biri olabilir: {', '.join(adlar)}. "
                               f"Kısaca sor (örneğin 'Sen {adlar[0]} değil misin?'); evet derse kisiyi_tani'yi o adla tekrar çağır.")
+            if teyitli:
+                sonuc["ipucu"] += " (Evet derse teyit=true ile çağır.)"
         return sonuc
 
     def bilinen_isimler_metni(self, en_fazla: int = 40) -> str:

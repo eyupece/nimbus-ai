@@ -27,7 +27,11 @@ ARACLAR = [
                 ),
                 parameters=types.Schema(
                     type=types.Type.OBJECT,
-                    properties={"ad": types.Schema(type=types.Type.STRING, description="Kişinin söylediği adı")},
+                    properties={
+                        "ad": types.Schema(type=types.Type.STRING, description="Kişinin söylediği adı"),
+                        "teyit": types.Schema(type=types.Type.BOOLEAN,
+                                              description="Sadece kişi daha önce tanıştığınızı onayladıysa true"),
+                    },
                     required=["ad"],
                 ),
                 # BLOCKING: model sonucu alıp tek seferde konuşur. NON_BLOCKING + WHEN_IDLE denendi:

@@ -7,6 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 KOK = Path(__file__).resolve().parent.parent
+HAFIZA_MODLARI = ("acik", "teyit", "kapali")
 
 
 @dataclass
@@ -28,10 +29,17 @@ class Ayarlar:
     esp32_anahtar: str | None  # ESP32'nin bağlanırken gösterdiği gizli anahtar
     kayit_klasoru: Path
     bosta_sn: int = 30  # bu kadar saniye kimse konuşmazsa vedalaş; 0 = kapalı
+    etkinlik: bool = False  # stant/etkinlik modu: ilk bakış kapalı, hafıza teyitli (varsayılanları değiştirir)
+    hafiza: str = "acik"  # acik | teyit (hatırladığını söylemeden önce sorar) | kapali
 
     @classmethod
     def yukle(cls) -> "Ayarlar":
         load_dotenv(KOK / ".env")
+        etkinlik = os.getenv("NIMBUS_ETKINLIK", "0") == "1"
+        hafiza = os.getenv("NIMBUS_HAFIZA", "teyit" if etkinlik else "acik").strip().lower()
+        if hafiza not in HAFIZA_MODLARI:
+            print(f"⚠️  NIMBUS_HAFIZA={hafiza} tanınmadı ({'/'.join(HAFIZA_MODLARI)}); 'teyit' kullanılıyor.")
+            hafiza = "teyit"
         return cls(
             arka_uc=os.getenv("NIMBUS_BACKEND", "vertex").lower(),
             model=os.getenv("NIMBUS_MODEL", "gemini-3.8-live"),
@@ -44,12 +52,14 @@ class Ayarlar:
             arama=os.getenv("NIMBUS_ARAMA", "1") != "0",
             konum=os.getenv("NIMBUS_KONUM") or None,
             kamera=int(os.environ["NIMBUS_KAMERA"]) if os.getenv("NIMBUS_KAMERA", "").strip().isdigit() else None,
-            ilk_bakis=os.getenv("NIMBUS_ILK_BAKIS", "1") != "0",
+            ilk_bakis=os.getenv("NIMBUS_ILK_BAKIS", "0" if etkinlik else "1") != "0",
             persona=KOK / os.getenv("NIMBUS_PERSONA", "personas/nimbus.yaml"),
             esp32=os.getenv("NIMBUS_ESP32", "0") == "1",
             esp32_anahtar=os.getenv("NIMBUS_ESP32_ANAHTAR") or None,
             kayit_klasoru=KOK / "logs",
             bosta_sn=int(os.getenv("NIMBUS_BOSTA_SN", "30")),
+            etkinlik=etkinlik,
+            hafiza=hafiza,
         )
 
 

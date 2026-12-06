@@ -105,6 +105,11 @@ python -m nimbus --hafiza          # kimleri hatırlıyor
 python -m nimbus --unut Eyüp       # bir kişiyi tamamen unut
 ```
 
+**Etkinlikte** (`.env`: `NIMBUS_ETKINLIK=1`): Nimbus uyanınca kameradan bakmaz ve hafıza **teyitli** çalışır.
+Tanıdık bir isim duyunca hatırladıklarını söylemeden önce "daha önce tanışmıştık galiba?" diye sorar; onaylanmazsa
+o konuşmayı hafızaya yazmaz (aynı adlı iki ziyaretçi karışmaz). Hafızayı tamamen kapatmak için `NIMBUS_HAFIZA=kapali`.
+Etkinlik bitince ziyaretçi verisini (hafıza, konuşma kayıtları) silmek için: `./n temizle`.
+
 Mikrofonu her seferinde yazmamak için `.env` dosyasına `NIMBUS_MIKROFON=5` ekle.
 Çıkışta (`Ctrl+C`) gecikme özeti yazılır; konuşma kaydı `logs/` klasörüne düşer (git'e girmez).
 

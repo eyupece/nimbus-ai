@@ -103,8 +103,9 @@ async def _tur_topla(live, t: dict, baslangic: float, hafiza: Hafiza, sonuc: dic
                 args = c.args or {}
                 t["araclar"].append({"ad": c.name, "args": args})
                 if c.name == "kisiyi_tani":
-                    bilgi = hafiza.tani(args.get("ad", ""))
-                    sonuc["kisi"] = bilgi.get("ad") or args.get("ad")
+                    bilgi, kisi = t["_oturum"].kisi_bilgisi(args)  # gerçek akıştaki hafıza modu (acik/teyit/kapali)
+                    if kisi:
+                        sonuc["kisi"] = kisi
                     if bilgi.get("taniyor_musun"):
                         sonuc["tanidi"].append(sonuc["kisi"])
                     yanitlar.append(yanit(c, bilgi))
