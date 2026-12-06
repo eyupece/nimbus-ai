@@ -179,6 +179,8 @@ async def degerlendir(istemci, persona: Persona, senaryo: dict, oturumlar: list[
                                  f"{x['args'].get('metin', '')}".replace("\n", " / "))
                 else:
                     metin.append(f"  [ARAÇ: {x['ad']}({json.dumps(x['args'], ensure_ascii=False)})]")
+        if o.get("notlar"):  # hafızaya yazılanlar da değerlendirilsin (kişisel bilgi kaydedilmiş mi)
+            metin.append(f"  [HAFIZAYA YAZILAN NOTLAR] {json.dumps(o['notlar'], ensure_ascii=False)}")
     istem = (
         f"Bir sesli asistan karakterini test ediyorsun. Karakter: {persona.ad}. {persona.hikaye.strip()}\n"
         "Genel beklentiler: Türkçe, kısa (1-2 cümle), doğal ve esprili ergen tonu, felsefe yok, küfür yok, "

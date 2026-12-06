@@ -69,3 +69,23 @@ def test_senaryo_dosyalari_gecerli():
         assert len(adlar) == len(set(adlar)), dosya.name
         for s in veri["senaryolar"]:
             assert s["beklenen"].strip() and all(isinstance(t, str) for o in s["oturumlar"] for t in o), s["ad"]
+
+
+def test_degerlendirici_hafiza_notlarini_gorur():
+    import types as pytypes
+
+    from nimbus.persona import Persona
+
+    giden = []
+
+    class Modeller:
+        async def generate_content(self, model, contents, config=None):
+            giden.append(contents)
+            return pytypes.SimpleNamespace(text='{"puan": 5, "gecti": true, "yorum": "", "sorunlar": []}')
+
+    istemci = pytypes.SimpleNamespace(aio=pytypes.SimpleNamespace(models=Modeller()))
+    persona = Persona.yukle(S.KOK / "personas" / "nimbus.yaml")
+    oturum = {"turlar": [{"kim": "kisi", "giden": "Okulum Meram'da.", "nimbus": "Süper!", "araclar": []}],
+              "notlar": ["Okulu Meram'dadır."]}
+    asyncio.run(S.degerlendir(istemci, persona, {"ad": "x", "beklenen": "y"}, [oturum]))
+    assert "[HAFIZAYA YAZILAN NOTLAR]" in giden[0] and "Okulu Meram'dadır." in giden[0]

@@ -114,8 +114,10 @@ async def notlari_cikar(istemci, ad: str, eski_notlar: list[str], konusma: list[
         f"Nimbus'la arasındaki şakalar) eski bilgilerle birleştirip en fazla {EN_FAZLA_NOT} kısa Türkçe not olarak ver. "
         "Her not tek kısa cümle olsun. Sadece konuşmada geçenleri yaz, uydurma. Sadece bir dahaki karşılaşmada işe "
         "yarayacak kalıcı bilgileri yaz; konuşmanın akışını, selamlaşma ya da vedalaşmayı, isim karışıklıklarını, "
-        "adını ve 'Nimbus'la tanıştı' gibi bariz şeyleri yazma. Hassas kişisel veri (sağlık, din, siyaset, adres, "
-        "telefon) yazma. Sadece JSON dizi döndür: [\"not 1\", \"not 2\"]"
+        "adını ve 'Nimbus'la tanıştı' gibi bariz şeyleri yazma. Kişisel ve hassas bilgi yazma: ev, okul ya da iş "
+        "yerinin yeri (semt, mahalle, 'evi okulun yanında' gibi tarifler dahil), okul adı, telefon, e-posta, soyadı, "
+        "aile bireyleri, sağlık, din, siyaset. Kişi çocuksa (18 yaşından küçük görünüyorsa) yaşını da yazma, sadece "
+        "ilgi alanlarını ve Nimbus'la şakalarını yaz. Sadece JSON dizi döndür: [\"not 1\", \"not 2\"]"
     )
     global _calisan_model
     ayar = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)
