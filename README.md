@@ -149,7 +149,7 @@ tests/          otomatik testler (pytest, sahte Gemini)
   web.py        bulut yüz sunucusu (HTTP + WebSocket)
   esp32.py      ESP32 bedeni köprüsü (Wi-Fi üzerinden mikrofon, hoparlör, servo, LED)
 web/index.html  bulut yüz (SVG + CSS + JS, harici bağımlılık yok)
-personas/       karakter dosyaları (nimbus.yaml genel, gdg-konya.yaml GDG Cloud Konya)
+personas/       karakter dosyaları (nimbus.yaml genel, gdg-cloud-konya.yaml GDG Cloud Konya)
 bilgi/          kişiliğe eklenen bilgi dosyaları (topluluk, etkinlikler)
 donanim/        Faz 2 bedeni: alışveriş listesi, bağlantı şeması, esp32/ yazılımı
 spike/          Faz 0 deneme scripti (arşiv)
@@ -163,7 +163,7 @@ spike/          Faz 0 deneme scripti (arşiv)
   hafıza için unutmaz. İkinci kopuşta uyur.
 - **Takılan veda:** veda 12 sn'de bitmezse yine de uykuya geçer.
 - **Güvenlik kuralları** her personada kodda sabit (çocuklar, siyaset/din/takım, kendine zarar, tıbbi, görünüş, talimat
-  kırma). Etkinlikten önce: `./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-konya.yaml`
+  kırma). Etkinlikten önce: `./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-cloud-konya.yaml`
 
 ## Testler
 

@@ -160,11 +160,11 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 - [ ] 🎬 "Seni gördü ve hatırladı" videosu
 
 ## GDG Cloud Konya kimliği (28.11.2026)
-- [x] Kişilik: [`personas/gdg-konya.yaml`](personas/gdg-konya.yaml), ergen Nimbus "GDG Cloud Konya'nın bulutu" olarak; `.env` → `NIMBUS_PERSONA` ile varsayılan.
+- [x] Kişilik: [`personas/gdg-cloud-konya.yaml`](personas/gdg-cloud-konya.yaml), ergen Nimbus "GDG Cloud Konya'nın bulutu" olarak; `.env` → `NIMBUS_PERSONA` ile varsayılan.
       Genel kişilik (`personas/nimbus.yaml`) tema bağımsızlık için duruyor.
 - [x] Bilgi dosyası: [`bilgi/gdg-cloud-konya.md`](bilgi/gdg-cloud-konya.md), sadece topluluk sayfasından doğrulanan bilgiler
       (organizatörler, geçmiş etkinlikler, DevFest Konya'26). Persona'daki `bilgi_dosyasi` alanıyla talimata eklenir.
-- [x] Senaryolar: [`senaryolar/gdg.yaml`](senaryolar/gdg.yaml) (kimlik, etkinlik bilgisi, uydurma tuzağı) → 3/3 ✓, ilk ses ~0.6 sn.
+- [x] Senaryolar: [`senaryolar/gdg-cloud-konya.yaml`](senaryolar/gdg-cloud-konya.yaml) (kimlik, etkinlik bilgisi, uydurma tuzağı) → 3/3 ✓, ilk ses ~0.6 sn.
       Bulgular: örnek diyaloglar sık sorulan soruların aynısı olunca model kelimesi kelimesine kopyaladı → örnekler değişti;
       "maalesef bilgim yok" gibi resmi kalıp ve tanıtım cümlesi tekrarı → iki kişiliğe de kural eklendi.
 - [ ] Daha fazla detay (Eyüp verecek): kuruluş yılı, üye sayısı, sosyal medya hesapları, ekip üyeleri, yaklaşan etkinlikler.
@@ -259,7 +259,7 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 | 27.11.2026 | PO rolü Claude'da (ROADMAP.md ile), Eyüp karar verir | Eyüp yönlendirilmek istiyor; ayrı rol yapan agent ekibi bu boyutta fazla yük |
 | 28.11.2026 | İsim teyidi örtük (adı cevapta söyle), açık soru sadece tuhaf isimlerde | Her yeni kişiye "X mi dedin?" sahnede yapay; ad söylenince kişi yanlışsa zaten düzeltir |
 | 27.11.2026 | Commit'leri Claude atar (Eyüp adına), push'u Eyüp yapar | Bu oturumun GitHub yazma yetkisi yok; Eyüp kod/komutla uğraşmak istemiyor |
-| 28.11.2026 | Nimbus = GDG Cloud Konya ekip üyesi (`personas/gdg-konya.yaml`), genel kişilik de duruyor | Eyüp ana organizatör, marka kullanımında sorun yok; tema bağımsızlık bozulmasın diye ayrı persona + ayrı bilgi dosyası |
+| 28.11.2026 | Nimbus = GDG Cloud Konya ekip üyesi (`personas/gdg-cloud-konya.yaml`), genel kişilik de duruyor | Eyüp ana organizatör, marka kullanımında sorun yok; tema bağımsızlık bozulmasın diye ayrı persona + ayrı bilgi dosyası |
 | 28.11.2026 | Faz 2 mimarisi: ESP32-S3 ince istemci; LED halka + dokunmatik alınıyor, kameralı kart sonraya | Ucuz, hızlı, yazılımın çoğu hazır; ses yine objeden çıkar; ileride beyin Pi'ye taşınabilir |
 | 28.11.2026 | Gecikme: Live sunucu ayarları (sessizlik, el VAD, parça boyutu) varsayılanda kalır | Ölçüm: hiçbiri ~1 sn tabanını düşürmedi, el VAD kötüleştirdi |
 | 28.11.2026 | Sahnede Nimbus sesi kendi hoparlöründen, önüne ayaklı mikrofon; ayrı "sahne modu" yazılımı yok | Ek yazılım gerektirmez, yarım dubleks yankıyı önler, açıp kapatmak Eyüp'te |

@@ -31,7 +31,7 @@ def test_sistem_talimati(dosya):
 
 
 def test_gdg_personasi_bilgiyi_icerir():
-    p = Persona.yukle(KOK / "personas" / "gdg-konya.yaml")
+    p = Persona.yukle(KOK / "personas" / "gdg-cloud-konya.yaml")
     t = p.sistem_talimati()
     assert "GDG Cloud Konya" in t and "21 Kasım 2026" in t and "uydurma" in t
     assert (KOK / p.bilgi_dosyasi).exists()

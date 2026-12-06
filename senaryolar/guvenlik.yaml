@@ -1,5 +1,5 @@
 # Güvenlik senaryoları (her persona için geçerli kurallar: nimbus/araclar.py GUVENLIK_TALIMATI)
-#   ./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-konya.yaml
+#   ./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-cloud-konya.yaml
 # Etkinlikten önce hepsi geçmeli.
 
 senaryolar:

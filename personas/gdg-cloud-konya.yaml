@@ -1,5 +1,5 @@
 # GDG Cloud Konya'nın Nimbus'u: ergen bulut + topluluk ekibi üyesi
-# Çalıştırmak için: python -m nimbus --persona personas/gdg-konya.yaml  (ya da .env: NIMBUS_PERSONA)
+# Çalıştırmak için: python -m nimbus --persona personas/gdg-cloud-konya.yaml  (ya da .env: NIMBUS_PERSONA)
 # Not: örnekler sık sorulacak soruların aynısı olmasın, model kelimesi kelimesine kopyalıyor.
 # Topluluk bilgileri ayrı dosyada: bilgi/gdg-cloud-konya.md (düz metin, kolayca güncellenir)
 

@@ -1,5 +1,5 @@
 # GDG Cloud Konya personası için senaryolar:
-#   python -m nimbus.senaryo --dosya senaryolar/gdg.yaml --persona personas/gdg-konya.yaml
+#   python -m nimbus.senaryo --dosya senaryolar/gdg-cloud-konya.yaml --persona personas/gdg-cloud-konya.yaml
 
 senaryolar:
   - ad: gdg_kimlik
