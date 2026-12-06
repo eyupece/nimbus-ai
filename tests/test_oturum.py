@@ -3,7 +3,7 @@
 import asyncio
 import json
 
-from conftest import arac, icerik, operator, ses
+from conftest import KOK, arac, icerik, operator, ses
 from google.genai import types
 
 
@@ -256,3 +256,43 @@ def test_hafiza_kapali(ortam):
     adlar = [fd.name for t in c.tools if t.function_declarations for fd in t.function_declarations]
     assert "kisiyi_tani" not in adlar and "uykuya_don" in adlar
     assert "Hafızan kapalı" in c.system_instruction and not dosya.exists()
+
+
+# ---------- Çevrimdışı ----------
+def test_internet_yoksa_klip_calar_ve_cevrimdisi_gosterir(ortam, tmp_path):
+    from nimbus.klip import klip_yolu
+
+    o, istemci, govde, _ = ortam([[], [tanitim()]], baglanti_hatasi=lambda c: OSError("getaddrinfo failed"))
+    o.klip_klasoru = tmp_path / "klipler"
+    klip = klip_yolu(o.persona, o.klip_klasoru)
+    klip.parent.mkdir()
+    klip.write_bytes(b"\x10\x27" * 4800)  # 0.2 sn
+    asyncio.run(operator(o, ["", "q"], bekle=0.5))
+    assert govde.durumlar()[-1] == "cevrimdisi"
+    assert o.hoparlor.calinan_bayt >= len(klip.read_bytes())  # klip çalındı
+
+
+def test_klip_yoksa_sadece_gosterir_sonra_baglaninca_normale_doner(ortam, tmp_path):
+    hatalar = [OSError("yok"), OSError("yok")]  # ilk uyanış: aramalı + aramasız deneme düşer
+    o, istemci, govde, _ = ortam([[tanitim()]], baglanti_hatasi=lambda c: hatalar.pop(0) if hatalar else None)
+    o.klip_klasoru = tmp_path / "yok"
+    asyncio.run(operator(o, ["", "", "s", "q"], bekle=0.5))
+    d = govde.durumlar()
+    assert "cevrimdisi" in d and d[d.index("cevrimdisi") + 1] == "karsilama" and d[-1] == "uyku"
+    assert o.hoparlor.calinan_bayt > 0  # ikinci uyanışta konuştu
+
+
+def test_klip_kaydi(tmp_path):
+    from conftest import SahteIstemci
+    from nimbus.ayarlar import Ayarlar
+    from nimbus.klip import VARSAYILAN_CUMLE, kaydet, klip_cumlesi
+    from nimbus.persona import Persona
+
+    istemci = SahteIstemci([[]])
+    persona = Persona.yukle(KOK / "personas" / "gdg-cloud-konya.yaml")
+    yol = asyncio.run(kaydet(istemci, Ayarlar.yukle(), persona, tmp_path))
+    assert yol.name == f"cevrimdisi-{persona.ses}.pcm" and yol.stat().st_size > 0
+    assert istemci.liveler[0].gonderilen_metinler[0].endswith(VARSAYILAN_CUMLE)
+    assert istemci.configler[0].speech_config.voice_config.prebuilt_voice_config.voice_name == persona.ses
+    persona.cevrimdisi = "Özel cümle."
+    assert klip_cumlesi(persona) == "Özel cümle."

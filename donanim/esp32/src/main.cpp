@@ -363,7 +363,8 @@ static void basGuncelle() {
   static uint32_t son = 0;
   if (millis() - son < 20) return;
   son = millis();
-  float hedef = strcmp(durumAd, "uyku") == 0 ? BAS_UYKU : BAS_ORTA;
+  bool uyuyor = strcmp(durumAd, "uyku") == 0 || strcmp(durumAd, "cevrimdisi") == 0;
+  float hedef = uyuyor ? BAS_UYKU : BAS_ORTA;
   if (jestVar("kas_kaldir") || jestVar("dusun")) hedef = BAS_ORTA + 15;
   else if (jestVar("dinledim")) hedef = BAS_ORTA + 8;  // hafif "hımm" eğilmesi
   else if (jestVar("saskin")) hedef = BAS_ORTA - 12;
@@ -401,6 +402,8 @@ static void isikGuncelle() {
   } else if (jestVar("dusun") || jestVar("kas_kaldir") || jestVar("dinledim")) {
     halka.clear();
     for (int i = 0; i < 3; i++) halka.setPixelColor((t / 70 + i) % LED_SAYISI, renk(60, 140, 255, 1 - i * 0.3f));
+  } else if (strcmp(durumAd, "cevrimdisi") == 0) {  // internet yok (dizüstü buluta bağlanamadı): yavaş kırmızı nefes
+    halka.fill(renk(255, 0, 0, 0.05f + 0.35f * nefes));
   } else if (strcmp(durumAd, "uyku") == 0) {  // uyku: yavaş mavi nefes
     halka.fill(renk(40, 70, 255, 0.05f + 0.25f * nefes));
   } else {  // uyanık: konuşurken sesle parlar

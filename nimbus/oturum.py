@@ -151,6 +151,7 @@ class Oturum:
         self.son_etkinlik = time.monotonic()  # kişi en son ne zaman konuştu (boşta zaman aşımı)
         self.veda_baslangic: float | None = None
         self.bekleyen_veda: str | None = None  # Nimbus konuşurken gelen veda isteği: tur bitince
+        self.klip_klasoru = None  # None: data/klipler (testler değiştirir)
 
         # Gecikme: mikrofonda son konuşma sesi -> Nimbus'un ilk ses parçası
         self.son_konusma_ani: float | None = None
@@ -536,6 +537,7 @@ class Oturum:
         self.bitti = asyncio.Event()
         aramasiz_tekrar = False
         kopuk_tekrar = False
+        cevrimdisi = False
         self.tur_susturuldu = False
         self.dinleniyor = False
         self.son_etkinlik = time.monotonic()
@@ -586,6 +588,7 @@ class Oturum:
                 aramasiz_tekrar = True
             else:
                 print(f"⚠️  Bağlantı kurulamadı: {hata}", flush=True)
+                cevrimdisi = True
         finally:
             self.live = None
             if kopuk_tekrar:
@@ -598,6 +601,8 @@ class Oturum:
                     self.kamera.kapat()  # uykuda kamera kapalı (ışığı söner)
                 self.durum_degistir(Durum.UYKU)
                 self._hafizaya_yaz()
+                if cevrimdisi:
+                    self.cevrimdisi_bildir()
         if kopuk_tekrar:
             print(f"{GRI}🔌 Bağlantı koptu; yeniden bağlanıyor...{SIFIRLA}", flush=True)
             await self.konusma(yeniden=True)
@@ -607,6 +612,18 @@ class Oturum:
                 await self.konusma(yeniden=yeniden)
             finally:
                 self.arama_acik = self.a.arama  # geçici bir ağ hatası aramayı gün boyu kapatmasın
+
+    def cevrimdisi_bildir(self) -> None:
+        """Buluta bağlanılamadı: kayıtlı klibi çal, yüz/LED'de çevrimdışı göster (bir sonraki uyanışa kadar)."""
+        from .klip import klip_yolu
+
+        self.govde.durum("cevrimdisi")
+        self._kaydet("sistem", "çevrimdışı")
+        klip = klip_yolu(self.persona, self.klip_klasoru)
+        if klip.exists():
+            self.hoparlor.cal(klip.read_bytes())
+        else:
+            print(f"{GRI}   (İnternet giderse Nimbus'un kendi sesiyle söylemesi için bir kez: ./n klip){SIFIRLA}", flush=True)
 
     def _hafizaya_yaz(self) -> None:
         """Konuşma bittikten sonra arka planda: kişi hakkında notları çıkar ve kaydet."""

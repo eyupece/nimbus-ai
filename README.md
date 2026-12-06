@@ -167,6 +167,9 @@ spike/          Faz 0 deneme scripti (arşiv)
 - **Bağlantı koparsa:** aynı kişiyle bir kez yeniden bağlanır ("bulutum dağıldı, ne diyordun?"); kişiyi ve konuşmayı
   hafıza için unutmaz. İkinci kopuşta uyur.
 - **Takılan veda:** veda 12 sn'de bitmezse yine de uykuya geçer.
+- **İnternet yoksa:** Nimbus kendi sesiyle kayıtlı bir cümle söyler ("bulutum dağıldı...") ve bulut yüz gri,
+  ESP32 ışığı yavaş kırmızı nefes olur; bir sonraki dokunuşta tekrar dener. Klibi **etkinlikten önce, internet varken
+  bir kez** kaydet: `./n klip` (dinlemek için `./n klip --dinle`). Cümleyi değiştirmek için personaya `cevrimdisi:` ekle.
 - **Güvenlik kuralları** her personada kodda sabit (çocuklar, siyaset/din/takım, kendine zarar, tıbbi, görünüş, talimat
   kırma). Etkinlikten önce: `./n senaryo --dosya senaryolar/guvenlik.yaml --persona personas/gdg-cloud-konya.yaml`
 

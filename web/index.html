@@ -123,6 +123,10 @@
   #baglanti { position: fixed; bottom: 12px; right: 16px; font-size: 12px; opacity: .45; }
   #baglanti.kopuk { color: #ff8a8a; opacity: .9; }
   #durum-etiketi { position: fixed; bottom: 12px; left: 16px; font-size: 12px; opacity: .45; letter-spacing: .08em; }
+  body.cevrimdisi { --gok-alt: #1d1d24; }
+  body.cevrimdisi #bulut-grubu > :not(.uyku-z) { filter: grayscale(1) brightness(.6); }
+  body.cevrimdisi .uyku-z { display: none; }
+  body.cevrimdisi #durum-etiketi { color: #ff8a8a; opacity: .9; }
 </style>
 </head>
 <body class="uyku">
@@ -231,9 +235,13 @@ function agizAyarla(aciklik) {
 let durum = "uyku";
 const JEST_SINIFLARI = ["goz_kirp", "gozleri_kis", "saskin", "dusun", "gul", "kizgin", "kas_kaldir", "bak"];
 function durumAyarla(ad) {
+  // Çevrimdışı (internet yok): görünüş uyku gibi ama gri; etiket bunu söyler
+  const cevrimdisi = ad === "cevrimdisi";
+  if (cevrimdisi) ad = "uyku";
   durum = ad;
   govde.classList.toggle("uyku", ad === "uyku");
-  durumEtiketi.textContent = ad.toUpperCase();
+  govde.classList.toggle("cevrimdisi", cevrimdisi);
+  durumEtiketi.textContent = cevrimdisi ? "ÇEVRİMDIŞI · İNTERNET YOK" : ad.toUpperCase();
   if (ad === "uyku") { dinledimBitir(); agizAyarla(0); altyaziGoster(null); kart && kart.classList.remove("gorunur"); }
 }
 

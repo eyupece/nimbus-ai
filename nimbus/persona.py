@@ -27,6 +27,7 @@ class Persona:
     ornekler: list[dict] = field(default_factory=list)  # [{"kisi": "...", "nimbus": "..."}]
     karsilama: str = ""
     veda: str = ""
+    cevrimdisi: str = ""  # internet yokken çalınacak kayıtlı cümle (./n klip); boşsa varsayılan cümle
     bilgi_dosyasi: str = ""  # proje köküne göre; içeriği talimata "bildiklerin" olarak eklenir
 
     @classmethod

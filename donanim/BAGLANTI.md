@@ -123,6 +123,7 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ve Ortak 
 | Beyaz, konuşurken parlıyor | Sohbet |
 | Mavi (cevap öncesi) | Seni duydu, düşünüyor |
 | Sarı / kırmızı / mor | Gülüyor / sitem ediyor / şaşırdı |
+| Yavaş kırmızı nefes | Çevrimdışı: dizüstünün interneti yok, Nimbus buluta bağlanamadı (kayıtlı klibi çalar). Bir sonraki dokunuşta tekrar dener |
 
 ## Sorun giderme
 
