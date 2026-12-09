@@ -65,7 +65,11 @@ def platformio_hazirla() -> None:
 
 
 def pio(*argumanlar: str) -> int:
-    return subprocess.call([sys.executable, "-m", "platformio", *argumanlar])
+    try:
+        return subprocess.call([sys.executable, "-m", "platformio", *argumanlar])
+    except KeyboardInterrupt:  # seri ekranı Ctrl+C ile kapatmak normal; uzun hata dökümü gösterme
+        print("\n👋 Seri ekran kapatıldı.")
+        return 0
 
 
 def main() -> None:
