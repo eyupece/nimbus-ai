@@ -12,7 +12,7 @@ Durum sütunu: **✅ belgeyle doğrulandı** · **🔲 kart gelince doğrulanaca
 |---|---|---|
 | Satıcıdaki ad | ESP32 S3 DevKitC-1 N16R8 WiFi ve Bluetooth Geliştirme Kartı (Bigbang3d ürün kodu 56625706) | Sipariş 84648809 ✅ |
 | Gerçek kart | **İki USB-C'li siyah DevKitC-1 klonu** (YD-ESP32-S3 tipi): bir port USB-UART (CH343), bir port yerel USB; arkada "RGB" lehim köprüsü | Ürün fotoğrafları ✅ · üstündeki yazı 🔲 |
-| Modül | **ESP32-S3-WROOM-1-N16R8** (çip ESP32-S3R8) | Fotoğraftaki modül etiketi ✅ |
+| Modül | Gelen kartta etiket **`ESP32-S3-N16R8`** (Espressif logosu yok): WROOM-1 ile aynı ayak dizilimli klon modül, çip ESP32-S3R8 (R8, R8V değil → 3.3 V) | Gelen kartın fotoğrafı (09.12.2026) ✅ · ürün fotoğrafında Espressif WROOM-1 görünüyordu; asıl doğrulama açılış satırı 🔲 |
 | Flash / PSRAM | 16 MB **Quad** SPI flash / 8 MB **Octal** SPI PSRAM, 3.3 V | [WROOM-1 datasheet, Tablo 1-1](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html) ✅ · açılışta `Kart: ... flash 16 MB, PSRAM 8 MB` 🔲 |
 | USB-seri çip | CH343 (Windows sürücüsü: WCH CH343SER) | Klon kartlarda yaygın; Aygıt Yöneticisi'nde 🔲 |
 | Pin başlıkları | Bir fotoğrafta lehimli, diğerinde **yanında gevşek** (2 × 22'li sarı şerit) | Ürün fotoğrafları ✅ · gelince bak 🔲 (gevşekse elektronikçide lehimlet) |
@@ -75,7 +75,7 @@ L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 ray
 
 ## 4. Kart gelince ilk 5 dakika (BAGLANTI.md Adım 1'in içinde)
 
-1. Kartın üstündeki yazıyı ve modül etiketini oku: `ESP32-S3-WROOM-1` ve `N16R8` görmelisin.
+1. ✅ (09.12) Modül etiketi `ESP32-S3-N16R8` (klon modül, Espressif logosu yok). `N16R8` görüldü.
 2. Pin başlıkları lehimsiz geldiyse elektronikçide lehimlet (kısa uç karta, uzun uç aşağı).
 3. Yükledikten sonra seri ekranda: `Kart: ESP32-S3 rev ..., flash 16 MB, PSRAM 8 MB`. Farklıysa dur, bana yaz.
 4. Kart LED'i gökkuşağı yapmıyorsa: "RGB" köprüsü kapalı mı? Kapalıysa `NIMBUS_ESP32_KART_LED=38` dene.
