@@ -11,7 +11,7 @@ Durum sütunu: **✅ belgeyle doğrulandı** · **🔲 kart gelince doğrulanaca
 | Alan | Değer | Kaynak / durum |
 |---|---|---|
 | Satıcıdaki ad | ESP32 S3 DevKitC-1 N16R8 WiFi ve Bluetooth Geliştirme Kartı (Bigbang3d ürün kodu 56625706) | Sipariş 84648809 ✅ |
-| Gerçek kart | **İki USB-C'li siyah DevKitC-1 klonu** (YD-ESP32-S3 tipi): bir port USB-UART (CH343), bir port yerel USB; arkada "RGB" lehim köprüsü | Ürün fotoğrafları ✅ · üstündeki yazı 🔲 |
+| Gerçek kart | **YD-ESP32-S3** (arka yüzde `YD-ESP32-23`, `2022-V1.3`; VCC-GND Studio tasarımı DevKitC-1 klonu). İki USB-C: **COM** (USB-UART, CH343) ve **USB** (yerel USB). Arkada `USB-OTG` köprüsü var (dokunma); arkada "RGB" köprüsü **yok**, ön yüzde LED'in yanında "RGB" yazısı var | Gelen kartın iki yüzünün fotoğrafı (09.12.2026) ✅ |
 | Modül | Gelen kartta etiket **`ESP32-S3-N16R8`** (Espressif logosu yok): WROOM-1 ile aynı ayak dizilimli klon modül, çip ESP32-S3R8 (R8, R8V değil → 3.3 V) | Gelen kartın fotoğrafı (09.12.2026) ✅ · ürün fotoğrafında Espressif WROOM-1 görünüyordu; asıl doğrulama açılış satırı 🔲 |
 | Flash / PSRAM | 16 MB **Quad** SPI flash / 8 MB **Octal** SPI PSRAM, 3.3 V | [WROOM-1 datasheet, Tablo 1-1](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html) ✅ · açılışta `Kart: ... flash 16 MB, PSRAM 8 MB` 🔲 |
 | USB-seri çip | CH343 (Windows sürücüsü: WCH CH343SER) | Klon kartlarda yaygın; Aygıt Yöneticisi'nde 🔲 |
@@ -60,6 +60,8 @@ Kart üzerinde pinler "GPIO4" değil sadece **4** yazar.
 | 8 | (Faz 3) LED halka | DIN, 330 Ω üzerinden | Serbest GPIO |
 | 48 | Kart üstü RGB LED | WS2812 verisi | Kartın kendi bağlantısı (bkz. 1) |
 
+**Gelen kartta (YD-ESP32-S3) kullandığımız pinlerin hepsi aynı kenarda**, şu sırayla: `3V3 3V3 RST 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V GND`. Dikkat: **8 ile 9 arasında 3 ve 46 var** (açılış pinleri, bunlara kablo takılmaz); dokunmatiği 9'a takarken bu ikisini atla.
+
 INMP441 **L/R → GND** (sol kanal; ses gelmezse `NIMBUS_ESP32_MIK_SAG=1`). MAX98357A **SD ve GAIN boş** (9 dB,
 L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 rayı, GND'ler ortak.
 
@@ -78,5 +80,5 @@ L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 ray
 1. ✅ (09.12) Modül etiketi `ESP32-S3-N16R8` (klon modül, Espressif logosu yok). `N16R8` görüldü.
 2. Pin başlıkları lehimsiz geldiyse elektronikçide lehimlet (kısa uç karta, uzun uç aşağı).
 3. Yükledikten sonra seri ekranda: `Kart: ESP32-S3 rev ..., flash 16 MB, PSRAM 8 MB`. Farklıysa dur, bana yaz.
-4. Kart LED'i gökkuşağı yapmıyorsa: "RGB" köprüsü kapalı mı? Kapalıysa `NIMBUS_ESP32_KART_LED=38` dene.
+4. Kart LED'i gökkuşağı yapmıyorsa: ön yüzde LED'in yanındaki "RGB" pedleri birleşik mi? Değilse elektronikçide birleştirilir; birleşikse `NIMBUS_ESP32_KART_LED=38` dene.
 5. Bu tablodaki 🔲'leri ✅ yap ve commit'le.

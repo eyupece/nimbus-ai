@@ -13,7 +13,8 @@ Sırayı bozma: önce kartı tek başına yükle, sonra kablola. Her adımın so
 - **3V3 ile 5V'u karıştırma.** Mikrofon ve dokunmatik **3V3**'e; amfi ve servolar **5V**'a. 5V'u 3V3 tarafına vermek ESP32'yi ve mikrofonu yakar.
 - **USB'yi kartın "COM" yazan girişine tak** (diğeri "USB"). Seri ekran sadece COM girişinden çalışır.
 - **Kartın `5V` pinine şimdilik hiçbir şey bağlama.** Geliştirirken kart USB'den beslenir. (Dizüstüsüz kullanıma geçince değişecek; o zaman USB'yi asla aynı anda takma.)
-- Kart üzerinde pinler "GPIO4" değil sadece **4** diye yazar.
+- Kart üzerinde pinler "GPIO4" değil sadece **4** diye yazar. Kullandığımız pinlerin hepsi kartın **aynı kenarında**:
+  `3V3 3V3 RST 4 5 6 7 15 16 17 18 8 3 46 9 … 5V GND`. **8 ile 9 arasındaki 3 ve 46'ya hiçbir şey takma.**
 - **Hoparlörün hiçbir teli GND'ye gitmez**; iki tel sadece amfinin klemensine.
 
 ## Adım 1: Çıplak kartla ilk yükleme (kablo bağlamadan)
@@ -100,7 +101,7 @@ Dokununca: uykudaysa uyanır, konuşuyorsa susar; **1,2 sn basılı tut**: vedal
 
 ## Adım 7: Işık
 
-Kablo yok: kartın üstündeki renkli LED durum gösterir (kartın arkasındaki "RGB" köprüsü kapalı olmalı, bkz. ELEKTRONIKCI.md).
+Kablo yok: kartın üstündeki renkli LED durum gösterir (yanmıyorsa ön yüzde LED'in yanındaki "RGB" pedleri birleştirilmeli, bkz. ELEKTRONIKCI.md).
 _LED halka (Faz 3): 5V → 1N5819 diyot → halka 5V; GND → −; DIN → 330 Ω → ESP32 8._
 
 ## Adım 8: İlk çalıştırma
@@ -140,6 +141,6 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ve Ortak 
 | Mikrofon seviyesi hep ~0 (kablolar doğru) | INMP441 diğer kanaldan veriyor: `NIMBUS_ESP32_MIK_SAG=1` |
 | Servo titriyor / ESP32 yeniden başlıyor | Kondansatör takılı mı, iki GND rayı birleşik mi, servolar üst (5V) raydan mı besleniyor? Yük altında rayda ≥4.75 V ölçülmeli |
 | Ağız ters yöne açılıyor | `NIMBUS_ESP32_AGIZ_KAPALI` ve `NIMBUS_ESP32_AGIZ_ACIK` (örn. 90 ve 120) |
-| Kart LED'i hiç yanmıyor | Kartın arkasındaki "RGB" köprüsü açık (lehimle kapat). Kartta köprü yoksa `NIMBUS_ESP32_KART_LED=38` dene |
+| Kart LED'i hiç yanmıyor | Ön yüzde LED'in yanındaki "RGB" pedleri açık (lehimle birleştir). Birleşikse `NIMBUS_ESP32_KART_LED=38` dene |
 
 `.env`'deki `NIMBUS_ESP32_...` ayarları değişince her seferinde `./n esp32-yukle` ile yeniden yükle.

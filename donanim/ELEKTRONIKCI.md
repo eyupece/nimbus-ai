@@ -19,7 +19,7 @@ Pin başlıklarının **kısa ucu modüle** lehimlenir, **uzun ucu aşağı** ba
 | **Hoparlör** | Kutunun 4'lü JST soketini kes; **bir hoparlörün** iki telini 5 mm soy, kalayla | Hangi iki tel aynı hoparlöre ait: multimetre Ω kademesinde ~6–8 Ω gösteren çift. Diğer hoparlörün telleri yedek kalır (uçları bantla) |
 | **Dokunmatik** | TTP223B pinli geldiyse bir şey yapma, onu kullan. Pinsiz TTP223'e 3'lü başlık | A/B pedlerine **lehim yapma** |
 | **ESP32 kartı (pinler)** | Pin şeritleri **gevşek** geldiyse 2 × 22'li şerit | Kısa uç karta, uzun uç aşağı. Düz olsun diye şeritler breadboard'a takılıp kart üstüne oturtularak lehimlenir, sonra çıkarılır (kart breadboard'da durmayacak; kablolar dişi uçla pinlere takılır). Lehimli geldiyse atla |
-| **ESP32 kartı (köprü)** | Kartın arkasında **"RGB"** yazan küçük lehim köprüsü (iki ped) varsa birleştir | Kartın üstündeki renkli durum ışığı bu köprü kapanmadan yanmaz. **"IN-OUT"** yazan köprüye dokunma |
+| **ESP32 kartı (köprü)** | **Sadece ilk yüklemede kart LED'i yanmadıysa:** ön yüzde LED'in yanında **"RGB"** yazan iki küçük pedi lehimle birleştir | LED yandıysa atla. Arkadaki **"USB-OTG"** yazan köprüye dokunma |
 
 Toplam ~15–20 dakikalık iş.
 
