@@ -16,7 +16,7 @@ Durum sütunu: **✅ belgeyle doğrulandı** · **🔲 kart gelince doğrulanaca
 | Flash / PSRAM | 16 MB **Quad** SPI flash / 8 MB **Octal** SPI PSRAM, 3.3 V | [WROOM-1 datasheet, Tablo 1-1](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html) ✅ · ilk açılış (09.12.2026): `flash 16 MB, PSRAM 7 MB` (yuvarlama hatası; kullanılabilir PSRAM ~7.99 MB, yazılım düzeltildi) ✅ · çip revizyonu v0.2 (esptool) |
 | USB-seri çip | CH343 (Windows sürücüsü: WCH CH343SER) | Klon kartlarda yaygın; Aygıt Yöneticisi'nde 🔲 |
 | Pin başlıkları | **Fabrikada lehimli geldi** (sarı plastik alt yüzde, uzun uçlar aşağı) | Gelen kart (09.12.2026) ✅ |
-| Kart üstü RGB LED | GPIO**48** (DevKitC-1 v1.0 ve klonlar); resmi v1.1'de GPIO38 | [DevKitC-1 v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html), [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) ✅ · klonda 48 mi 🔲 (yanmazsa `.env`: `NIMBUS_ESP32_KART_LED=38`) |
+| Kart üstü RGB LED | GPIO**48**; gelen kartta "RGB" pedi fabrikada bağlı | İlk açılışta (09.12.2026) sarı → turuncu yanıp sönme görüldü ✅ |
 
 ## 2. Derleme ortamı (sabit sürümler)
 
@@ -80,5 +80,5 @@ L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 ray
 1. ✅ (09.12) Modül etiketi `ESP32-S3-N16R8` (klon modül, Espressif logosu yok). `N16R8` görüldü.
 2. ✅ (09.12) Pin başlıkları lehimli geldi; ESP32 için elektronikçide pin lehimi gerekmiyor.
 3. ✅ (09.12) Seri ekranda `Kart: ESP32-S3 rev 0, flash 16 MB, PSRAM 7 MB` (7 = yuvarlama; sonraki sürüm 8 yazar). Wi-Fi bağlandı.
-4. Kart LED'i gökkuşağı yapmıyorsa: ön yüzde LED'in yanındaki "RGB" pedleri birleşik mi? Değilse elektronikçide birleştirilir; birleşikse `NIMBUS_ESP32_KART_LED=38` dene.
+4. ✅ (09.12) Kart LED'i GPIO48'de yanıyor; "RGB" pedi lehimi gerekmiyor.
 5. Bu tablodaki 🔲'leri ✅ yap ve commit'le.
