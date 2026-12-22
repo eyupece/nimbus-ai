@@ -62,6 +62,8 @@ Mikrofon deliği dışa baksın; hoparlörden olabildiğince uzak dursun (ikinci
 
 ## Adım 4: Amfi (MAX98357A) + hoparlör → üst ray (5V)
 
+Gelen amfide pin şeridi **dik açılı** (yana bakar) ve lehimli: breadboard'a takılmaz, iğnelere **delikli uçlu** kablolar geçirilir.
+
 | MAX98357A | Nereye |
 |---|---|
 | VIN | üst **+** (5V) |
