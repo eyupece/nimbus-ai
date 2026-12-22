@@ -13,6 +13,11 @@ ağız çenenin olduğu yerde. Model: [`nimbus_kabuk_v0b.scad`](nimbus_kabuk_v0b
 
 (Önizlemedeki gri ton ışıklandırmadan; baskı beyaz.)
 
+**Renk seçenekleri (B kaidesi):** dört renkli şerit, kaidedeki sığ bir oluğa yapıştırılan **dört ayrı ince parça** olarak
+basılır; çok renkli baskı gerekmez, her parça tek renk.
+
+![Renkler](onizleme-renkler.png)
+
 <details><summary>İlk taslak v0 (beğenilmedi, mekanik yerleşim notları için duruyor)</summary>
 
 ![Önden](onizleme-on.png)
@@ -26,6 +31,8 @@ ağız çenenin olduğu yerde. Model: [`nimbus_kabuk_v0b.scad`](nimbus_kabuk_v0b
 | Boyut | İlk sürüm **masa üstü, ~22 cm**. DevFest için (bir yıl var) gerekirse büyük sürüm sonra |
 | Ağız | **Açılıp kapanan çene** (alt dudak, çene servosu) |
 | Baskı | Kendi yazıcı yok → **baskı hizmeti** (STL gönderilecek) |
+| Taban | **B: yumuşak kaide**, elektronik kaidede (parçaları zorlamasın) |
+| Renk | GDG/Google renkleri (#4285F4 mavi, #EA4335 kırmızı, #FBBC04 sarı, #34A853 yeşil). Bulut beyaz. Kaide için üç seçenek aşağıda. Logo çizilmedi, sadece renkler |
 
 ## Yerleşim
 

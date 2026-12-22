@@ -62,9 +62,32 @@ module kaide_A() {
   color("#4a5a7b") translate([0, 0, 12]) scale([1, 0.5, 1]) cylinder(r1=102, r2=96, h=5);
 }
 
-module kaide_B() {  // yumuşak çakıl taşı
-  color("#3a4a6b") hull() for (x = [-78, 78]) translate([x, 0, 0])
-    scale([1, 0.8, 0.7]) intersection() { sphere(r=56); translate([-100, -100, 0]) cube(200); }
+// GDG / Google renkleri
+MAVI = "#4285F4"; KIRMIZI = "#EA4335"; SARI = "#FBBC04"; YESIL = "#34A853"; KOYU = "#3C4043";
+kaide_renk = "koyu";   // koyu | beyaz | mavi
+serit = true;          // önde dört renkli şerit (ayrı basılan ince parçalar: çok renkli baskı gerekmez)
+
+KB_R = 56; KB_X = 78; KB_OLCEK = [1, 0.8, 0.7];
+module kaide_B_govde() {
+  hull() for (x = [-KB_X, KB_X]) translate([x, 0, 0])
+    scale(KB_OLCEK) intersection() { sphere(r=KB_R); translate([-100, -100, 0]) cube(200); }
+}
+// kaidenin z yüksekliğindeki kesiti (stadyum)
+module kaide_kesit(z) {
+  rx = KB_R * sqrt(1 - pow(z / (KB_OLCEK[2]*KB_R), 2));
+  hull() for (x = [-KB_X, KB_X]) translate([x, 0]) scale([1, KB_OLCEK[1]]) circle(r=rx);
+}
+module kaide_B() {
+  renk = kaide_renk == "beyaz" ? "#f5f7ff" : kaide_renk == "mavi" ? MAVI : KOYU;
+  color(renk) kaide_B_govde();
+  if (serit) {
+    Z = 10; H = 9;
+    renkler = [MAVI, KIRMIZI, SARI, YESIL];
+    for (i = [0:3]) color(renkler[i]) translate([0, 0, Z]) linear_extrude(height=H) intersection() {
+      difference() { offset(delta=2.4) kaide_kesit(Z + H); kaide_kesit(Z + H); }
+      translate([-(KB_X + KB_R) + i * (KB_X + KB_R) / 2, -200]) square([(KB_X + KB_R) / 2 - 2, 200]);
+    }
+  }
 }
 
 if (secenek == "A") { kaide_A(); translate([0, 0, 17]) bulut(); }
