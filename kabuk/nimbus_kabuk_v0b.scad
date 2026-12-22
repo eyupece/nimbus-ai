@@ -1,0 +1,71 @@
+// Nimbus kabuğu, görünüş taslağı v0b: tarayıcıdaki bulut yüzün aynısı (web/index.html SVG'si).
+// Sadece görünüş içindir (içi dolu); mekanik v1'de. Seçenek: -D 'secenek="A"' ya da "B".
+//   A: bulut alçak yuvarlak bir taban üstünde, elektronik bulutun içinde
+//   B: bulut yumuşak "çakıl taşı" bir kaidenin üstünde, elektronik kaidede, boyun görünmez
+
+secenek = "B";
+$fn = 96;
+
+S = 220 / 625;              // SVG'de bulut 625 birim genişlik -> 220 mm
+B = 46;                     // her bulut kabarcığının yarı kalınlığı (mm)
+YUZ = 34;                   // ön/arka yüz bu derinlikte hafif kubbe gibi düzleşir (yüz pürüzsüz olsun)
+RK = 420; ZK = 60;          // yüz kubbesinin yarıçapı ve merkez yüksekliği
+
+// SVG'deki daireler [cx, cy, r] (y aşağı): web/index.html ile aynı
+DAIRELER = [[230,300,120], [360,215,150], [510,250,125], [600,330,95], [150,360,80]];
+ALT = [[220,370,70], [540,370,70]];   // alttaki yuvarlak dikdörtgen = iki uç arası hull
+
+function px(x) = (x - 382.5) * S;
+function pz(y) = (440 - y) * S;
+
+module kabarcik(d) translate([px(d[0]), 0, pz(d[1])]) scale([d[2]*S, B, d[2]*S]) sphere(r=1);
+
+module govde() {
+  intersection() {
+    union() { for (d = DAIRELER) kabarcik(d); hull() for (d = ALT) kabarcik(d); }
+    translate([0, RK - YUZ, ZK]) sphere(r=RK, $fn=240);     // ön yüz kubbesi
+    translate([0, -(RK - YUZ), ZK]) sphere(r=RK, $fn=240);  // arka yüz kubbesi
+  }
+}
+
+// Ön yüzey: y = f(x, z) (en öndeki kabarcık); desenler bu yüzeye yaslanır
+function on_y(d, x, z) = let(u = (x - px(d[0])) / (d[2]*S), v = (z - pz(d[1])) / (d[2]*S), q = 1 - u*u - v*v)
+  q > 0 ? -B * sqrt(q) : 0;
+function alt_y(x, z) = let(xc = max(px(ALT[0][0]), min(px(ALT[1][0]), x)))   // iki uç arası: silindir gibi
+  on_y([xc / S + 382.5, ALT[0][1], ALT[0][2]], x, z);
+function kubbe(x, z) = (RK - YUZ) - sqrt(RK*RK - x*x - (z - ZK)*(z - ZK));
+function f(x, z) = max(min(concat([for (d = DAIRELER) on_y(d, x, z)], [alt_y(x, z)])), kubbe(x, z));
+
+module desen(xs, ys, rx, rz, renk) {
+  x = px(xs); z = pz(ys); y = f(x, z); e = 0.5;
+  fx = (f(x + e, z) - f(x - e, z)) / (2*e);
+  fz = (f(x, z + e) - f(x, z - e)) / (2*e);
+  yaw = atan2(fx, 1);
+  pitch = atan2(fz, sqrt(1 + fx*fx));
+  color(renk) translate([x, y, z]) rotate([0, 0, yaw]) rotate([-pitch, 0, 0])
+    scale([rx*S, 1.2, rz*S]) sphere(r=1, $fn=48);
+}
+
+module yuz() {
+  for (x = [300, 460]) {
+    desen(x, 290, 30, 38, "#232842");          // göz
+    desen(x + 10, 278, 10, 10, "white");       // parlama
+  }
+  for (x = [255, 505]) desen(x, 350, 30, 16, "#f4b6c2");   // yanak
+  desen(380, 372, 36, 13, "#232842");          // ağız: çene burada açılıp kapanır
+}
+
+module bulut() { color("#f5f7ff") govde(); yuz(); }
+
+module kaide_A() {
+  color("#3a4a6b") scale([1, 0.5, 1]) cylinder(r=108, h=12);
+  color("#4a5a7b") translate([0, 0, 12]) scale([1, 0.5, 1]) cylinder(r1=102, r2=96, h=5);
+}
+
+module kaide_B() {  // yumuşak çakıl taşı
+  color("#3a4a6b") hull() for (x = [-78, 78]) translate([x, 0, 0])
+    scale([1, 0.8, 0.7]) intersection() { sphere(r=56); translate([-100, -100, 0]) cube(200); }
+}
+
+if (secenek == "A") { kaide_A(); translate([0, 0, 17]) bulut(); }
+else { kaide_B(); translate([0, 0, 30]) bulut(); }

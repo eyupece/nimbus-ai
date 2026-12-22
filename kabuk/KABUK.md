@@ -3,7 +3,21 @@
 > Durum (22.12.2026): **konsept.** Ölçüler doğrulanmadı, baskıya gönderilmeyecek. Önce aşağıdaki ölçüler cetvelle
 > alınır, sonra v1 çizilir. Model: [`nimbus_kabuk.scad`](nimbus_kabuk.scad) (OpenSCAD, parametrik).
 
+**Görünüş v0b (22.12):** ilk taslak (topak küreler, ince boyun, delik gözler) beğenilmedi. Yeni görünüş tarayıcıdaki bulut
+yüzün birebir aynısı (`web/index.html` SVG'si): aynı daireler, düz ve pürüzsüz ön yüz, oval gözler, pembe yanaklar,
+ağız çenenin olduğu yerde. Model: [`nimbus_kabuk_v0b.scad`](nimbus_kabuk_v0b.scad) (sadece görünüş; iç mekanik v1'de).
+
+| A: alçak taban, elektronik bulutun içinde | B: yumuşak kaide, elektronik kaidede |
+|---|---|
+| ![A](onizleme-v0b-A.png) | ![B](onizleme-v0b-B.png) |
+
+(Önizlemedeki gri ton ışıklandırmadan; baskı beyaz.)
+
+<details><summary>İlk taslak v0 (beğenilmedi, mekanik yerleşim notları için duruyor)</summary>
+
 ![Önden](onizleme-on.png)
+
+</details>
 
 ## Kararlar (22.12.2026)
 
