@@ -15,8 +15,8 @@ Pin başlıklarının **kısa ucu modüle** lehimlenir, **uzun ucu aşağı** ba
 | Parça | Ne yapılacak | Dikkat |
 |---|---|---|
 | **INMP441** (1 adet) | 6'lı pin başlığı | Mikrofon deliğinin olduğu yüz **dışa/yukarı** baksın, pinler diğer yüze. Pedler küçük: pinler arasında **köprü olmasın** |
-| **MAX98357A** (1 adet) | 7'li pin başlığı + 2'li hoparlör klemensi | Klemensin vida delikleri dışa baksın |
-| **Hoparlör** | Kutunun 4'lü JST soketini kes; **bir hoparlörün** iki telini 5 mm soy, kalayla | Hangi iki tel aynı hoparlöre ait: multimetre Ω kademesinde ~6–8 Ω gösteren çift. Diğer hoparlörün telleri yedek kalır (uçları bantla) |
+| **MAX98357A** (1 adet) | 7'li pin başlığı + 2'li **yeşil** hoparlör klemensi (ikisi de karta takılı değil, poşette ayrı geldi) | Klemensin vida delikleri dışa baksın |
+| **Hoparlör** | Beyaz 4'lü soketten **bir kırmızı-siyah yapışık çifti** kes, iki telin ucunu 5 mm soy, kalayla | Yapışık kırmızı-siyah çift = bir hoparlör (kırmızı +, siyah −). Diğer çift soketiyle yedek kalsın |
 | **Dokunmatik** | TTP223B pinli geldiyse bir şey yapma, onu kullan. Pinsiz TTP223'e 3'lü başlık | A/B pedlerine **lehim yapma** |
 
 Toplam ~15–20 dakikalık iş.
