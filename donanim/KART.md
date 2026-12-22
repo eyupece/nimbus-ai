@@ -63,7 +63,7 @@ Kart üzerinde pinler "GPIO4" değil sadece **4** yazar.
 **Gelen kartta (YD-ESP32-S3) kullandığımız pinlerin hepsi aynı kenarda**, şu sırayla: `3V3 3V3 RST 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V GND`. Dikkat: **8 ile 9 arasında 3 ve 46 var** (açılış pinleri, bunlara kablo takılmaz); dokunmatiği 9'a takarken bu ikisini atla.
 
 INMP441 **L/R → GND** (sol kanal; ses gelmezse `NIMBUS_ESP32_MIK_SAG=1`). MAX98357A **SD ve GAIN boş** (9 dB,
-L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 rayı, GND'ler ortak.
+L+R ortalaması; gelen kartın arkasında da `Vin 2.5–5.5V, Default 9dB Gain, (L+R)/2 out` yazıyor ✅ 22.12). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 rayı, GND'ler ortak.
 
 ### Kullanılmayacak pinler (test bunları yasaklar)
 
