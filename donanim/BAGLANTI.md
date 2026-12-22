@@ -44,7 +44,7 @@ Breadboard'un iki ray çifti var. Bantla etiketle:
 3. **Klemensli jak:** iki erkek-erkek kablonun birer ucunu **+** vidasına, iki tanesini **−** vidasına sıkıca vidala; diğer uçları üst **+** ve üst **−** raya tak (her hatta iki kablo, akım için).
 4. **Kondansatör (1000 µF):** uzun bacak **+** raya, çizgili (kısa) bacak **−** raya. Ters takma. Bir tanesini servoların yanına, istersen ikincisini amfinin yanına.
 5. Adaptörü jaka tak, prize tak. Multimetreyi **DC V (20 V)** kademesine al: kırmızı uç üst +, siyah uç üst −.
-   ✅ **kontrol: +4.9 ile +5.3 V arası.** Ekranda eksi (–) görürsen kutup ters: **hiçbir şey bağlama**, kabloları yer değiştir.
+   ✅ **kontrol: +4.9 ile +5.5 V arası** (boştayken adaptör biraz yüksek gösterir, ilk ölçüm 09.12: 5.35 V; üst sınır amfinin VIN'i 5.5 V, MG90S 4.8–6 V). Ekranda eksi (–) görürsen kutup ters: **hiçbir şey bağlama**, kabloları yer değiştir.
 6. Adaptörü çek. ESP32'nin **GND** pinini dişi-erkek ile **alt − raya**, **3V3** pinini **alt + raya** bağla.
 
 ## Adım 3: Mikrofon (INMP441) → alt ray (3V3)
