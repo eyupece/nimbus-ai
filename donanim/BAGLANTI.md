@@ -136,7 +136,7 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ve Ortak 
 | `Failed to connect` / yükleme başlamıyor | Kartta BOOT'a basılı tut, RST'ye bas-bırak, BOOT'u bırak, tekrar `./n esp32-yukle` |
 | Seri ekran boş | Kablo "USB" girişinde: "COM" girişine tak |
 | `Wi-Fi bağlandı` hiç gelmiyor | Ad/şifre yanlış ya da ağ 5 GHz; `.env`'i düzelt, yeniden yükle |
-| Turuncuda kalıyor | Güvenlik duvarı izni (Adım 8) ya da etkinlik Wi-Fi'ı cihazları yalıtıyor: telefon hotspot'u kullan ya da `.env`'e `NIMBUS_ESP32_SUNUCU=<dizüstü IP>` (`./n --esp32` açılışta yazar) |
+| Turuncuda kalıyor | Önce seri ekranda `Nimbus: <dizüstü IP>:8766` var mı bak (yoksa ikisi aynı ağda değil; telefon hotspot'u en kolayı, dizüstünü de ona bağla). Varsa **Windows güvenlik duvarı**: telefondan `http://<dizüstü IP>:8766/esp32` açılmıyorsa engelli demektir. Yönetici PowerShell'de (22.12.2026'da böyle çözüldü ✅): `New-NetFirewallRule -DisplayName "Nimbus ESP32" -Direction Inbound -Protocol TCP -LocalPort 8766 -Action Allow -Profile Any` ve Python'u engelleyen eski kurallar için `Get-NetFirewallRule -Action Block -Direction Inbound | Where-Object { ($_ | Get-NetFirewallApplicationFilter).Program -like "*python*" } | Disable-NetFirewallRule`. Son çare: `.env`'e `NIMBUS_ESP32_SUNUCU=<dizüstü IP>` yazıp yeniden yükle |
 | Ses yok | Amfi VIN üst + rayda mı, DIN 7'de mi? `NIMBUS_ESP32_SES=90`; hâlâ kısıksa amfinin GAIN pinini − raya bağla (+3 dB) |
 | Nimbus duymuyor | Seri ekranda mikrofon seviyesi konuşunca yükseliyor mu? Değilse SCK/WS/SD kabloları; çok düşükse `NIMBUS_ESP32_MIK_KAYDIR=11` |
 | Mikrofon seviyesi hep ~0 (kablolar doğru) | INMP441 diğer kanaldan veriyor: `NIMBUS_ESP32_MIK_SAG=1` |
