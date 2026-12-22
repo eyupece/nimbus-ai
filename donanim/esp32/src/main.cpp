@@ -345,10 +345,14 @@ static void dokunmaKontrol() {
     basAni = millis();
   } else if (simdi && basili && !uzunGitti && millis() - basAni >= UZUN_DOKUNMA_MS) {
     uzunGitti = true;
+    Serial.println("dokunma: uzun");
     if (bagli) ws.sendTXT("{\"tip\":\"dokunma\",\"uzun\":true}");
   } else if (!simdi && basili) {
     basili = false;
-    if (!uzunGitti && millis() - basAni > 40 && bagli) ws.sendTXT("{\"tip\":\"dokunma\",\"uzun\":false}");
+    if (!uzunGitti && millis() - basAni > 40) {
+      Serial.println("dokunma: kısa");  // dizüstüne bağlı olmasa da seri ekranda görünsün (kurulum testi)
+      if (bagli) ws.sendTXT("{\"tip\":\"dokunma\",\"uzun\":false}");
+    }
   }
 }
 
