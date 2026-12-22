@@ -76,8 +76,9 @@ Klemense takmadan önce multimetre **Ω (200)** kademesinde hoparlör tellerini 
 
 ## Adım 5: Servolar (MG90S) → üst ray (5V)
 
-Servonun ucu 3 delikli dişi soket (kahverengi = GND, kırmızı = 5V, turuncu = sinyal). Breadboard'a takmak için
-pin header şeridinden **3'lük parça kır**, breadboard'a üç ayrı sıraya tak, servoyu üstüne geçir. Sonra:
+Servonun ucu 3 delikli dişi soket (kahverengi = GND, kırmızı = 5V, turuncu ya da sarı = sinyal). En kolayı
+(22.12.2026'da böyle denendi ✅): jumper kabloların **iğneli uçlarını doğrudan soketin deliklerine** it, diğer uçları
+aşağıdaki yerlere. (İstersen pin header şeridinden 3'lük parça kırıp breadboard'a takarak da olur.)
 
 | Servo | Kahverengi sıra | Kırmızı sıra | Turuncu sıra |
 |---|---|---|---|
