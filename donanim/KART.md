@@ -79,6 +79,8 @@ L+R ortalaması). Güç: amfi ve servolar 5 V rayı, mikrofon ve dokunma 3V3 ray
 
 1. ✅ (09.12) Modül etiketi `ESP32-S3-N16R8` (klon modül, Espressif logosu yok). `N16R8` görüldü.
 2. ✅ (09.12) Pin başlıkları lehimli geldi; ESP32 için elektronikçide pin lehimi gerekmiyor.
-3. ✅ (09.12) Seri ekranda `Kart: ESP32-S3 rev 0, flash 16 MB, PSRAM 7 MB` (7 = yuvarlama; sonraki sürüm 8 yazar). Wi-Fi bağlandı.
+3. ✅ (09.12) Seri ekranda `Kart: ESP32-S3 rev 0, flash 16 MB, PSRAM 8 MB` (22.12, yuvarlama düzeltmesinden sonra). Wi-Fi bağlandı.
+
+**Kurulum durumu (22.12.2026):** Adım 1 ✅ · Adım 2 (5V 5.3 V, 3V3 3.29 V) ✅ · Adım 5 iki servo ✅ · Adım 6 TTP223B (kısa/uzun dokunma) ✅. Kalan: mikrofon, amfi, hoparlör (elektronikçi).
 4. ✅ (09.12) Kart LED'i GPIO48'de yanıyor; "RGB" pedi lehimi gerekmiyor.
 5. Bu tablodaki 🔲'leri ✅ yap ve commit'le.
