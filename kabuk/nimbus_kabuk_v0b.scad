@@ -12,19 +12,21 @@ YUZ = 34;                   // ön/arka yüz bu derinlikte hafif kubbe gibi düz
 RK = 420; ZK = 60;          // yüz kubbesinin yarıçapı ve merkez yüksekliği
 
 // SVG'deki daireler [cx, cy, r] (y aşağı): web/index.html ile aynı
-DAIRELER = [[230,300,120], [360,215,150], [510,250,125], [600,330,95], [150,360,80]];
+DAIRELER = [[230,300,120], [360,215,150], [510,250,125], [600,330,95], [150,360,80],
+            [320,325,75], [385,325,75], [455,325,75]];   // son üçü dış çizgiyi değiştirmez; gözlerin arasındaki çukuru doldurur
 ALT = [[220,370,70], [540,370,70]];   // alttaki yuvarlak dikdörtgen = iki uç arası hull
 
 function px(x) = (x - 382.5) * S;
 function pz(y) = (440 - y) * S;
 
-module kabarcik(d) translate([px(d[0]), 0, pz(d[1])]) scale([d[2]*S, B, d[2]*S]) sphere(r=1);
+// t > 0: içe doğru t mm küçülmüş gövde (kabuğun iç yüzü için)
+module kabarcik(d, t=0) translate([px(d[0]), 0, pz(d[1])]) scale([d[2]*S - t, B - t, d[2]*S - t]) sphere(r=1);
 
-module govde() {
+module govde(t=0) {
   intersection() {
-    union() { for (d = DAIRELER) kabarcik(d); hull() for (d = ALT) kabarcik(d); }
-    translate([0, RK - YUZ, ZK]) sphere(r=RK, $fn=240);     // ön yüz kubbesi
-    translate([0, -(RK - YUZ), ZK]) sphere(r=RK, $fn=240);  // arka yüz kubbesi
+    union() { for (d = DAIRELER) kabarcik(d, t); hull() for (d = ALT) kabarcik(d, t); }
+    translate([0, RK - YUZ, ZK]) sphere(r=RK - t, $fn=240);     // ön yüz kubbesi
+    translate([0, -(RK - YUZ), ZK]) sphere(r=RK - t, $fn=240);  // arka yüz kubbesi
   }
 }
 
