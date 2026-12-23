@@ -91,4 +91,4 @@ module kaide_B() {
 }
 
 if (secenek == "A") { kaide_A(); translate([0, 0, 17]) bulut(); }
-else { kaide_B(); translate([0, 0, 30]) bulut(); }
+else if (secenek == "B") { kaide_B(); translate([0, 0, 30]) bulut(); }

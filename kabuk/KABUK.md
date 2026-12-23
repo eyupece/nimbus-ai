@@ -72,6 +72,15 @@ Bulut dengeli asılmazsa (ön ağır) servo sürekli zorlanır: v1'de ağırlık
   içine erişim de kolaylaşır).
 - Hizmete STL + bu tablo gönderilir; fiyat ve süre için iki üç yerden teklif alınır.
 
+## Mini Nimbus (baskıya hazır görünüş denemesi)
+
+[`mini_nimbus.stl`](mini_nimbus.stl): 100 × 31 × 57 mm, içi dolu, altı düz. Tek renk beyaz PLA; göz, yanak ve ağız
+0,5–1 mm kabarık, sonradan boyanır (gözler ve ağız koyu lacivert, yanaklar pembe). Kabaca %15 doluluk ve 0,2 mm katmanla
+~45–50 g, birkaç saatlik baskı. Bulutun yan kabarıklıkları için tablaya değen **destek** açılmalı.
+Amaç: büyük baskıdan önce görünüşü elde görmek. Kaynak: [`mini_nimbus.scad`](mini_nimbus.scad).
+
+![Mini](onizleme-mini.png)
+
 ## Sıradaki adımlar
 
 1. Ölçüler (yukarıdaki tablo) → taslak güncellenir.
