@@ -224,7 +224,7 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 - Maliyet tahmini (Vertex fiyat sayfasından): 6 saatlik stant, 90-120 ziyaretçi ≈ $10-20 (uzun sohbetlerle $30-40)
 
 ## Faz 3: Kabuk ve tema
-- [~] **Kabuk prototipi v1 (23.12):** masa üstü ~22 cm bulut, açılıp kapanan çene, beyaz kaide + dört renkli şerit; bütün parçalar çizildi, çarpışma hesapla kontrol edildi: [`kabuk/KABUK.md`](kabuk/KABUK.md). Sırada: cetvelle parça ölçüleri, deneme baskısı (çene + servo yatağı)
+- [~] **Kabuk prototipi v1 (23.12):** masa üstü ~22 cm bulut, açılıp kapanan çene, beyaz kaide + dört renkli şerit; bütün parçalar çizildi, çarpışma hesapla kontrol edildi: [`kabuk/KABUK.md`](kabuk/KABUK.md). Parça ölçüleri satıcı sayfalarından alındı. Sırada: deneme baskısı (çene + servo yatağı)
 - [ ] Tema belli olunca persona + kabuk tasarımı
 - [ ] Ağız mekanizması, 3D baskı ya da hazır obje
 

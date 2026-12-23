@@ -26,21 +26,36 @@ TABAN_K = 3;             // bulut tabanı kalınlığı
 VIDA_KILAVUZ = 2.5;      // M3 vida için kılavuz delik (plastiğe kendi yolunu açar)
 VIDA_GECIS = 3.4;        // M3 geçiş deliği
 
-// ---------- Satın alınan parçalar (🔲 = doğrulanacak) ----------
-SRV = [22.8, 12.2, 22.7];   // MG90S gövde: uzun kenar, kısa kenar, yükseklik (mil yüzüne kadar) 🔲
-SRV_KULAK_ARALIK = 27.8;    // kulak vida delikleri arası 🔲
-SRV_KULAK_YUKSEK = 16.0;    // gövdenin dibinden kulakların alt yüzüne 🔲
+// ---------- Satın alınan parçalar (✅ kaynaklı, 🔲 = deneme baskısında doğrulanacak; kaynaklar KABUK.md'de) ----------
+SRV = [22.8, 12.4, 22.7];   // MG90S gövde: uzun kenar, kısa kenar, yükseklik (kule hariç) ✅
+SRV_KULAK_ARALIK = 27.8;    // kulak vida delikleri arası (kaynaklar 27,5-28) 🔲
+SRV_KULAK_YUKSEK = 18.5;    // gövdenin dibinden kulakların alt yüzüne ✅ (SG90'da 16, MG90S'te 18,3-18,5)
+SRV_KULAK_BOY = 32.5;       // kulaklarla uzunluk ✅
+SRV_KULE = 6;               // gövdenin üstündeki dişli kulesi ✅
 SRV_MIL_KAY = 5.9;          // mil ekseninin gövdenin kısa ucuna uzaklığı 🔲
-KOL_DELIK = [0, 14];        // servo kolunda (tek kollu) vida delikleri: mil merkezinden uzaklıklar 🔲
-BB = [165.1, 54.6, 8.5];    // 830'luk breadboard 🔲
-ESP = [69, 28, 13];         // YD-ESP32-S3 🔲
-HOP = [70, 32, 28];         // tek hoparlör 🔲
-JAK_CAP = 12;               // klemensli jak gövde çapı 🔲
+KOL_YUZ = 10.5;             // kol takılıyken gövdenin üstünden kolun DIŞ yüzüne 🔲
+BB = [165, 55, 10];         // 830'luk breadboard ✅ (yükseklik paylı)
+ESP = [64, 28, 13];         // YD-ESP32-S3: 63,5 x 28 ✅ (yükseklik pinlerle, 🔲)
+HOP = [100, 45, 21];        // tek hoparlör ✅
+JAK = [14.8, 38.4];         // klemensli jak: en geniş yeri, boyu ✅
+JAK_CAP = 12;               // jakın yuvarlak ucu (yaklaşık 10-11) bu delikten geçer, gövdesi geçmez
+
+// Servo (kontrol ve önizleme): başlangıç noktası gövde üstünde mil ekseni; mil -x'e, gövde +z'ye uzanır.
+// kol = servo kolunun yönü (derece, 0: +z)
+module servo(kol=0) {
+  translate([0, -SRV[1]/2, -SRV_MIL_KAY]) cube([SRV[2], SRV[1], SRV[0]]);
+  translate([SRV[2] - SRV_KULAK_YUKSEK - 2.5, -SRV[1]/2, SRV[0]/2 - SRV_MIL_KAY - SRV_KULAK_BOY/2]) cube([2.5, SRV[1], SRV_KULAK_BOY]);
+  translate([-SRV_KULE, 0, 0]) rotate([0, 90, 0]) cylinder(d=11.8, h=SRV_KULE + 0.1);
+  translate([-SRV_KULE, 0, 6.5]) rotate([0, 90, 0]) cylinder(d=6, h=SRV_KULE + 0.1);
+  translate([-KOL_YUZ, 0, 0]) rotate([0, 90, 0]) cylinder(d=7, h=KOL_YUZ - SRV_KULE);
+  rotate([kol, 0, 0]) translate([-KOL_YUZ, -2.5, 0]) cube([1.6, 5, 17]);
+}
 
 // ---------- Ağız ve çene ----------
 AGIZ_X = 0; AGIZ_Z = pz(372); AGIZ_R = [19, 7.5];   // ağız elipsi (yarıçaplar, mm): web yüzündekinden biraz büyük
 CENE_MIL = [-12, 40];       // çene servosu mili: [y, z] (ağzın arkası-üstü); mil ekseni X yönünde
-CENE_SERVO_X = 6;           // mil ucunun x konumu; servo gövdesi +x'e uzanır
+CENE_X = 5;                 // çene kolunun servo koluna değen yüzü (x)
+CENE_SERVO_X = CENE_X + KOL_YUZ;   // servo gövdesinin üst yüzü; gövde +x'e uzanır
 
 // ---------- Baş mafsalı ----------
 // Bulut, tabanının altındaki iki kulakla kaideye bağlanır: biri baş servosunun koluna, diğeri M3 pime.
@@ -48,11 +63,13 @@ CENE_SERVO_X = 6;           // mil ucunun x konumu; servo gövdesi +x'e uzanır
 MAFSAL_Z = -17;             // eksen yüksekliği (bulut koordinatı)
 KULAK_SERVO_X = 12;         // servo tarafı kulak (x)
 KULAK_PIM_X = -30;          // pim tarafı kulak (x)
+BAS_SERVO_X = KULAK_SERVO_X + 1.5 + KOL_YUZ;   // baş servosu gövdesinin üst yüzü
 
 // ---------- Kaide ----------
 KB_YUKSEK = 50;             // kaide yüksekliği
 SERIT_Z = 6;                // dört renk şeridin alt kenarı
-KB_DERIN_OLCEK = 1.0;       // breadboard + hoparlör yan yana sığsın
+KB_DERIN_OLCEK = 1.06;      // breadboard (55) + hoparlör (45) arka arkaya sığsın
+JAK_X = 101; JAK_Z = 10.5;  // jak sağ arkada, breadboard'un yanında
 BULUT_Z0 = KB_YUKSEK + 2;   // montajda bulut koordinatının kaide koordinatındaki yeri (alt boşluk ~10 mm)
 
 // Vida noktaları [x, z]: alttaki ikisi bulut tabanını iki yarımın arasında sıkıştırır
@@ -128,7 +145,7 @@ module bulut_taban() {
     for (v = [0:1]) let(p = VIDALAR[v]) translate([p[0], 0, p[1]]) rotate([90, 0, 0]) cylinder(d=VIDA_GECIS, h=20, center=true);
     translate([KULAK_PIM_X, 0, MAFSAL_Z]) rotate([0, 90, 0]) cylinder(d=VIDA_GECIS, h=10, center=true);
     translate([KULAK_SERVO_X, 0, MAFSAL_Z]) rotate([0, 90, 0]) { cylinder(d=7, h=10, center=true);   // mil başı
-      for (r = KOL_DELIK) if (r > 0) for (a = [90, 270]) rotate([0, 0, a]) translate([r, 0, 0]) cylinder(d=1.8, h=10, center=true); }
+      hull() for (r = [8, 16]) translate([-r, 0, 0]) cylinder(d=2, h=10, center=true); }   // servo kolu yukarı bakar: hangi delik denk gelirse
     translate([-21, -60, Z_KES - 1]) cube([42, 41.5, 9]);   // çene açılınca aşağı iner
     translate([-20, 6, Z_KES - 1]) cylinder(d=14, h=10);   // kablo geçişi (çene servosu, mikrofon, dokunmatik)
   }
@@ -143,18 +160,25 @@ module cene_servo_yatagi() {
     for (dz = [-1, 1]) translate([px0 - 1, CENE_MIL[0], CENE_MIL[1] - SRV_MIL_KAY + SRV[0]/2 + dz*SRV_KULAK_ARALIK/2]) rotate([0, 90, 0]) cylinder(d=2, h=5);
   }
 }
-module cene_servo() %translate([CENE_SERVO_X, CENE_MIL[0] - SRV[1]/2, CENE_MIL[1] - SRV_MIL_KAY]) cube([SRV[2], SRV[1], SRV[0]]);
+module cene_servo_yeri() translate([CENE_SERVO_X, CENE_MIL[0], CENE_MIL[1]]) servo(CENE_ACI);
 
 // Çene: ağzı dolduran yüzey parçası + servo koluna giden kol
+CENE_UC = [-31, AGIZ_Z];     // çene kolunun ağız parçasına birleştiği yer [y, z]
+CENE_ACI = 90 + atan2(CENE_UC[1] - CENE_MIL[1], CENE_UC[0] - CENE_MIL[0]) - 180;   // kolun yönü (0: +z)
 module cene() {
   yuzey_parca() agiz_prizma(-BOSLUK);
-  intersection() { govde(0.4); hull() {
-    translate([AGIZ_X, -27, AGIZ_Z]) rotate([90, 0, 0]) cylinder(d=6, h=8);
-    translate([CENE_SERVO_X - 4, CENE_MIL[0], CENE_MIL[1]]) rotate([0, 90, 0]) cylinder(d=8, h=3);
-  } }
   difference() {
-    translate([CENE_SERVO_X - 4, CENE_MIL[0], CENE_MIL[1]]) rotate([0, 90, 0]) cylinder(d=18, h=3);
-    for (r = KOL_DELIK) if (r > 0) translate([CENE_SERVO_X - 5, CENE_MIL[0], CENE_MIL[1] - r]) rotate([0, 90, 0]) cylinder(d=1.8, h=5);
+    intersection() {
+      govde(0.4);
+      translate([CENE_X - 3, 0, 0]) union() {
+        hull() for (p = [CENE_MIL, CENE_UC]) translate([0, p[0], p[1]]) rotate([0, 90, 0]) cylinder(d=9, h=3);
+        translate([0, CENE_MIL[0], CENE_MIL[1]]) rotate([0, 90, 0]) cylinder(d=14, h=3);
+      }
+    }
+    translate([CENE_X - 4, CENE_MIL[0], CENE_MIL[1]]) {
+      rotate([0, 90, 0]) cylinder(d=6, h=5);                                   // mil vidası başı
+      rotate([CENE_ACI, 0, 0]) hull() for (r = [7, 14]) translate([0, 0, r]) rotate([0, 90, 0]) cylinder(d=1.8, h=5);   // kol vidası yarığı
+    }
   }
 }
 
@@ -175,7 +199,7 @@ module kaide() {
         kaide_dis(0.5);
         union() {
           // baş servosu yatağı: servonun uzun kenarı Y yönünde (yükseklik kaideye sığsın), mil ekseni X
-          translate([KULAK_SERVO_X + 4, -SRV_MIL_KAY - 5.2, BULUT_Z0 + MAFSAL_Z - SRV[1]/2 - 5]) cube([3, SRV[0] + 11, 40]);
+          translate([BAS_SERVO_X + SRV[2] - SRV_KULAK_YUKSEK, -SRV_MIL_KAY - 6, BULUT_Z0 + MAFSAL_Z - SRV[1]/2 - 2.8]) cube([3, SRV[0] + 12, 40]);
           // şerit oluğunun arkasındaki destek duvarı (oluk ince kabuğu delmesin)
           translate([0, 0, 2.6]) linear_extrude(height=SERIT_Z + 9.4) difference() { kaide_kesit2(SERIT_Z + 9.4, 10); kaide_kesit2(SERIT_Z + 9.4, -3.2); }
           // alt kapak vida kuleleri
@@ -187,20 +211,20 @@ module kaide() {
     // mafsal kulakları için yarık (eğilme payıyla)
     translate([KULAK_PIM_X - 4, -16, KB_YUKSEK - 20]) cube([KULAK_SERVO_X - KULAK_PIM_X + 12, 32, 40]);
     // baş servosu penceresi ve pim deliği
-    translate([KULAK_SERVO_X + 3, -SRV_MIL_KAY - BOSLUK/2, BULUT_Z0 + MAFSAL_Z - SRV[1]/2 - BOSLUK/2])
+    translate([BAS_SERVO_X, -SRV_MIL_KAY - BOSLUK/2, BULUT_Z0 + MAFSAL_Z - SRV[1]/2 - BOSLUK/2])
       cube([10, SRV[0] + BOSLUK, SRV[1] + BOSLUK]);
-    for (dy = [-1, 1]) translate([KULAK_SERVO_X + 3, SRV[0]/2 - SRV_MIL_KAY + dy*SRV_KULAK_ARALIK/2, BULUT_Z0 + MAFSAL_Z])
+    for (dy = [-1, 1]) translate([BAS_SERVO_X, SRV[0]/2 - SRV_MIL_KAY + dy*SRV_KULAK_ARALIK/2, BULUT_Z0 + MAFSAL_Z])
       rotate([0, 90, 0]) cylinder(d=2, h=10);
     translate([KULAK_PIM_X - 8, 0, BULUT_Z0 + MAFSAL_Z]) rotate([0, 90, 0]) cylinder(d=VIDA_GECIS, h=10);
-    // servo yatağının ön alt köşesi: hoparlöre yer açar
-    translate([KULAK_SERVO_X + 3.5, -20, 20]) cube([4, 11.1, 11.2]);
     // hoparlör ızgarası (ön), jak ve USB (arka)
-    for (i = [-4:4], j = [-1:1]) translate([i*7, -60, 31 + j*6]) rotate([90, 0, 0]) cylinder(d=4, h=40, center=true);
-    translate([70, 60, 16]) rotate([90, 0, 0]) cylinder(d=JAK_CAP + 0.6, h=40, center=true);
-    translate([-98, 60, 12]) cube([14, 60, 10], center=true);   // USB (COM) arkadan
+    // hoparlör yatık durur, yukarı-öne üfler: delikler kaidenin ön yamacında, hoparlörün tam üstünde
+    for (i = [-6:6], a = [38, 47, 56]) translate([i*7, -KB_R*KB_DERIN_OLCEK*cos(a), KB_YUKSEK*sin(a)]) rotate([90 - a, 0, 0]) cylinder(d=4, h=16, center=true);
+    translate([JAK_X, 60, JAK_Z]) rotate([90, 0, 0]) cylinder(d=JAK_CAP, h=40, center=true);
+    translate([JAK_X, 46, JAK_Z]) rotate([90, 0, 0]) cylinder(d=JAK[0] + 0.8, h=40);   // jak gövdesinin yuvası
+    translate([-98, 60, 9]) cube([26, 60, 10], center=true);   // iki USB-C de arkadan
     for (x = [-122, 122], y = [-12, 12]) translate([x, y, 0]) cylinder(d=VIDA_KILAVUZ, h=14);
     // dört renk şerit oluğu
-    translate([0, 0, SERIT_Z]) linear_extrude(height=9.4) difference() { kaide_kesit2(SERIT_Z + 9.4, 10); kaide_kesit2(SERIT_Z + 9.4, -1.4); }
+    translate([0, 0, SERIT_Z]) linear_extrude(height=9.4) difference() { kaide_kesit2(SERIT_Z + 9.4, 10); kaide_kesit2(SERIT_Z + 9.4, -1.4); translate([-200, 0.2]) square([400, 200]); }
   }
 }
 module kaide_kesit2(z, d) {
@@ -209,10 +233,11 @@ module kaide_kesit2(z, d) {
 }
 module serit() for (i = [0:3]) serit_parca(i);
 
-module y_bb()  translate([-BB[0]/2, -8.8, 2.4]) cube(BB);
-module y_hop() translate([-HOP[0]/2, -41.3, 2.4]) cube(HOP);
+module y_bb()  translate([-BB[0]/2, -2.6, 2.4]) cube(BB);
+module y_hop() translate([-HOP[0]/2, -48.6, 2.4]) cube(HOP);
 module y_esp() translate([-112, -ESP[0]/2, 2.4]) cube([ESP[1], ESP[0], ESP[2]]);   // USB ucu arkaya bakar
-module yerlesim() { y_bb(); y_hop(); y_esp(); }
+module y_jak() translate([JAK_X, 53, JAK_Z]) rotate([90, 0, 0]) { cylinder(d=10.5, h=11); translate([0, 0, 10]) cylinder(d=JAK[0], h=JAK[1] - 10); }
+module yerlesim() { y_bb(); y_hop(); y_esp(); y_jak(); }
 
 module kaide_alt() {   // alt kapak: kaidenin içine oturur, 4 vidayla
   difference() {
@@ -235,7 +260,7 @@ module montaj(kesit=false) {
     kes() color("#232842") render() cene();
     kes() color("#232842") render() goz();
     kes() color("#f4b6c2") render() yanak();
-    cene_servo();
+    %cene_servo_yeri();
   }
 }
 // Şerit parçası: oluğa girer, dış yüzü kaidenin yüzeyiyle aynı hizada
