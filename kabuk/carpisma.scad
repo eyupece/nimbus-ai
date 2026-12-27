@@ -35,3 +35,7 @@ if (test == "servo_bb") intersection() { bas_servo(); translate([0, 0, 14]) y_bb
 if (test == "kapak_kat") intersection() { kat_kapak(); alt_kat(); }
 if (test == "pb_kat") intersection() { translate([-PB[0]/2, -PB[1]/2, -KAT_H + KAT_TABAN]) cube(PB); union() { alt_kat(); kat_kapak(); } }
 if (test == "kat_kaide") intersection() { union() { alt_kat(); kat_kapak(); } union() { kaide(); kaide_alt(); } }
+module kilitler() for (x = [-KILIT_X, KILIT_X]) translate([x, 0, -KAT_H + KILIT_CUP]) rotate([0, 0, aci]) kilit();   // aci 0: kilitli, 90: açık
+if (test == "kilit_kat") intersection() { kilitler(); alt_kat(); }
+if (test == "kilit_kapak") intersection() { kilitler(); kaide_alt(); }
+if (test == "kilit_diger") intersection() { kilitler(); union() { kaide(); yerlesim(); } }

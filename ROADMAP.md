@@ -229,7 +229,7 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 - [~] **Kabuk prototipi v1 (23.12):** masa üstü ~22 cm bulut, açılıp kapanan çene, beyaz kaide + dört renkli şerit; bütün parçalar çizildi, çarpışma hesapla kontrol edildi: [`kabuk/KABUK.md`](kabuk/KABUK.md). Parça ölçüleri satıcı sayfalarından alındı. Sırada: deneme baskısı (çene + servo yatağı)
 - [x] Kabuk son hali ✓ 27.12: dokunma ve mikrofon yuvası, parçaların yeri, vida tapaları, isteğe bağlı powerbank katı
 - [ ] Ekranlı gözler: 2× GC9A01 1,28" yuvarlak ekran (~290–540 TL/adet); göz kırpma, uyuyunca kapanan kapaklar. Kabuk hazır (aynı 3 vida)
-- [ ] Powerbank: az akımda kendini kapatıyor mu denenecek; ölçüsü `nimbus_v1.scad` `PB`'ye yazılacak
+- [ ] Powerbank: az akımda kendini kapatıyor mu denenecek; Eyüp'ünki 14 × 7 cm, kat 15 × 8 × 2,4 cm'ye kadar alıyor
 - [ ] USB'siz çalışma: ESP32'yi 5V rayından besle (kartın 5V pini; USB asla aynı anda takılmaz, önce karttaki koruma kontrol edilecek)
 - [ ] Tema belli olunca persona + kabuk tasarımı
 - [ ] Ağız mekanizması, 3D baskı ya da hazır obje

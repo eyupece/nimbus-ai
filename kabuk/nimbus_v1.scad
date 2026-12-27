@@ -11,14 +11,14 @@
 //   kaide_alt              : kaidenin alt kapağı: breadboard, ESP32, amfi bunun üstünde
 //   serit (x4)             : kaidedeki oluğa yapışan dört renk (mavi, kırmızı, sarı, yeşil)
 //   tapa (x4)              : arkadaki vida deliklerini kapatır (beyaz)
-//   alt_kat, kat_kapak     : isteğe bağlı powerbank katı ve arka kapağı (beyaz)
+//   alt_kat, kat_kapak, kilit x2 : isteğe bağlı powerbank katı ve arka kapağı (beyaz)
 //
 // Önizleme:  openscad -D 'parca="montaj"' nimbus_v1.scad
 // STL:       openscad -D 'parca="bulut_on"' -o bulut_on.stl nimbus_v1.scad
 
 include <nimbus_kabuk_v0b.scad>
 secenek = "yok";
-parca = "montaj";        // montaj | kesit | bulut_on | bulut_arka | bulut_taban | cene | goz | yanak | kaide | kaide_alt | serit | tapa | alt_kat | kat_kapak | deneme
+parca = "montaj";        // montaj | kesit | bulut_on | bulut_arka | bulut_taban | cene | goz | yanak | kaide | kaide_alt | serit | tapa | alt_kat | kat_kapak | kilit | deneme
 $fn = 48;
 
 // ---------- Genel ----------
@@ -44,7 +44,7 @@ JAK = [14.8, 38.4];         // klemensli jak: en geniş yeri, boyu ✅
 MIK = 14;                   // INMP441 yuvarlak modül çapı ✅ (kalınlık 2,2)
 DOK_B = 24;                 // TTP223B kare modül 24 x 24 ✅ (pinleri aşağı bükülür)
 DOK_K = [15, 11];           // küçük kırmızı TTP223 ✅ (tercih edilen: pinleri içeri bakacak şekilde lehimlenir)
-PB = [150, 74, 18];         // powerbank 🔲 (alt kat; kendi powerbank'inin ölçüsü yazılacak)
+PB = [150, 80, 24];         // powerbank bölmesinin iç ölçüsü (en büyük). Eyüp'ünki 140 x 70 ✅, kalınlık 🔲; cırt bant boşluğu alır
 JAK_CAP = 12;               // jakın yuvarlak ucu (yaklaşık 10-11) bu delikten geçer, gövdesi geçmez
 
 // Servo (kontrol ve önizleme): başlangıç noktası gövde üstünde mil ekseni; mil -x'e, gövde +z'ye uzanır.
@@ -353,6 +353,8 @@ module kaide_alt() {   // alt kapak: kaidenin içine oturur, 4 vidayla; parçala
     translate([JAK_X, 60, JAK_Z]) rotate([90, 0, 0]) cylinder(d=JAK[0] + 0.4, h=46);
     for (s = [-1, 1]) translate([JAK_X + s*9.3 - 0.9, 25, -1]) cube([1.8, 5, 40]);   // jakın kablo bağı
     for (p = [[-70, -22], [-70, -40], [68, -5], [-101, -12]]) kelepce(p[0], p[1]);
+    for (x = [-KILIT_X, KILIT_X]) kilit_yuvasi(x);   // powerbank katının çeyrek tur kilidi
+    for (x = [-62, 62]) translate([x, -47, -1]) cylinder(d=5, h=1 + 1.6);   // powerbank katını hizalayan tırnaklar
     // vidalar: başları gömülü
     for (x = [-122, 122], y = [-12, 12]) translate([x, y, -1]) { cylinder(d=VIDA_GECIS, h=10); cylinder(d=6.6, h=1 + 1.6); }
     // yapışkanlı lastik ayak yerleri
@@ -361,10 +363,34 @@ module kaide_alt() {   // alt kapak: kaidenin içine oturur, 4 vidayla; parçala
 }
 
 // Alt kat (isteğe bağlı): elde dolaştırırken kaidenin altına takılır, powerbank arkadan çekmece gibi girer.
-// Arkası tırnaklı kapakla kapanır (kat_kapak): powerbank görünmez, sadece kısa kablo çıkıp güç girişine takılır.
-KAT_TABAN = 2.4; KAT_H = KAT_TABAN + PB[2] + 2.6;
+// Aletsiz: alttan iki kilit elle çeyrek tur çevrilir. Arkası tırnaklı kapakla kapanır (kat_kapak), powerbank görünmez.
+KAT_TABAN = 2.4; KAT_H = KAT_TABAN + PB[2] + 1.2;
 KAT_X = PB[0]/2 + 3;       // arka ağzın yarı genişliği (yanlarda kapak dillerine yer)
 KILIT_Y = 41;              // kapak dilindeki tırnağın yeri
+// Çeyrek tur kilit: çubuklu mil. Çubuk y yönündeyken kapağın yarığından geçer, x yönüne dönünce kilitler.
+KILIT_X = 122; KM = 8; KC = [12.6, 5, 3];   // mil çapı; çubuk boyu, eni, yüksekliği
+KILIT_CUP = 9.5;                            // alttaki tutma çukurunun derinliği
+module kilit_kesit(b=0) { circle(d=KM + 2*b); square([KC[0] + 2*b, KC[1] + 2*b], center=true); }
+module kilit_yuvasi(x) translate([x, 0, 0]) {
+  translate([0, 0, -1]) linear_extrude(height=20) rotate(90) kilit_kesit(0.4);
+  // yarığın başında eğim: çubuk altındaki çıkıntı kapağın üstüne kolay tırmansın
+  for (a = [0:5:30], y = [0, 180]) translate([0, 0, ALT_K - 0.8*(1 - a/35)])
+    rotate([0, 0, 90 - a + y]) translate([0, -KC[1]/2 - 0.3, 0]) cube([KC[0]/2 + 0.6, KC[1] + 0.6, 5]);
+  // kilitli konumda çıkıntının "tık" diye oturduğu oluklar
+  for (s = [-1, 1]) translate([s*4.9, 0, ALT_K + 0.2]) rotate([90, 0, 0]) cylinder(r=0.95, h=KC[1] + 1, center=true, $fn=32);
+}
+module kilit() {   // 5 mm kalınlıkta düz parça: yatık, desteksiz basılır; katmanlar mil boyunca, çubuk kopmaz
+  L = KAT_H - KILIT_CUP + ALT_K + 0.05;   // başın üstünden çubuğun altına
+  difference() {
+    union() {
+      cylinder(d=KM, h=L + KC[2]);
+      translate([-KC[0]/2, -KC[1]/2, L]) cube(KC);
+      for (s = [-1, 1]) translate([s*4.9, 0, L + 0.35]) rotate([90, 0, 0]) cylinder(r=0.8, h=KC[1], center=true, $fn=32);   // çıkıntı: 0,45 mm
+      hull() for (x = [-6, 6]) translate([x, 0, 0]) { translate([0, 0, -7.5]) cylinder(d=5, h=7.5); }                       // tutma kanadı
+    }
+    for (y = [-1, 1]) translate([-50, y > 0 ? KC[1]/2 + 0.001 : -KC[1]/2 - 20.001, -20]) cube([100, 20, L + 40]);
+  }
+}
 module alt_kat() translate([0, 0, -KAT_H]) difference() {
   union() {
     linear_extrude(height=KAT_TABAN) kaide_kesit2(0, 0);
@@ -372,21 +398,29 @@ module alt_kat() translate([0, 0, -KAT_H]) difference() {
     intersection() {
       linear_extrude(height=KAT_H) kaide_kesit2(0, -1);
       union() {
-        for (x = [-122, 122], y = [-12, 12]) translate([x, y, 0]) cylinder(d=11, h=KAT_H);
+        for (x = [-KILIT_X, KILIT_X]) translate([x, 0, 0]) { cylinder(d=19, h=KAT_H); cylinder(d=33, h=KILIT_CUP + 2.4); }
         for (s = [-1, 1]) {
           translate([s*(KAT_X + 1.2) - 1.2, -PB[1]/2 - 2, 0]) cube([2.4, 110, KAT_H - 0.4]);                          // yan duvarlar (kapak tırnağı bunlara geçer)
-          translate([s*(PB[0]/2 + 2) - 1, -PB[1]/2 - 2, 0]) cube([2, PB[1] - 6, 8]);                                 // powerbank kılavuzu
+          translate([s*(PB[0]/2 + 2) - 1, -PB[1]/2 - 2, 0]) cube([2, PB[1] - 8, 8]);                                 // powerbank kılavuzu
         }
         for (x = [-50, 30]) translate([x, -PB[1]/2 - 3, 0]) cube([20, 2, KAT_H - 0.4]);                               // ön dayama
+        for (x = [-62, 62]) translate([x - 5, -60, 0]) cube([10, 16.5, KAT_H - 0.4]);                                 // hizalama ayakları
       }
     }
+    for (x = [-62, 62]) translate([x, -47, 1]) cylinder(d=4.4, h=KAT_H - 1 + 1.3);
   }
   translate([-KAT_X, 20, KAT_TABAN]) cube([2*KAT_X, 100, KAT_H]);                                                    // arka ağız
-  for (s = [-1, 1]) translate([s*(KAT_X + 0.9), KILIT_Y, KAT_TABAN + 2.4]) cylinder(d=2.6, h=KAT_H - KAT_TABAN - 4.8, $fn=32);   // tırnak yuvası
-  for (x = [-122, 122], y = [-12, 12]) translate([x, y, -1]) { cylinder(d=VIDA_GECIS, h=100); cylinder(d=7, h=KAT_H - 6 + 1); }   // M3 x 16
+  for (s = [-1, 1]) {
+    translate([s*(KAT_X + 0.9), KILIT_Y, KAT_TABAN + 2.4]) cylinder(d=2.6, h=KAT_H - KAT_TABAN - 4.8, $fn=32);         // tırnak yuvası
+    translate([s*(KAT_X + 0.6) - 4, -28, KAT_TABAN]) cube([8, 56, KAT_H]);                                           // yan pencere: powerbank'in fişi buradan uzanır
+  }
+  for (x = [-KILIT_X, KILIT_X]) translate([x, 0, 0]) {
+    translate([0, 0, -1]) linear_extrude(height=KILIT_CUP + 1) intersection() { circle(d=30); translate([-x, 0]) kaide_kesit2(0, -2.2); }   // tutma çukuru (dış duvarı delmez)
+    linear_extrude(height=100) kilit_kesit(0.35);                                                                    // milin geçtiği yer (çubuk x yönünde takılır)
+  }
   for (x = [-40, 40], y = [-30, 30]) translate([x - 13, y, -1]) cube([26, 3, 10]);                                   // cırt bant yarıkları
   translate([0, 66, -1]) cylinder(d=26, h=10);                                                                      // kapağı çekmek için parmak yeri
-  for (x = [-90, 90], y = [-36, 36]) translate([x, y, -1]) cylinder(d=10.6, h=1 + 0.8);
+  for (x = [-84, 84], y = [-36, 36]) translate([x, y, -1]) cylinder(d=10.6, h=1 + 0.8);
 }
 module kat_kapak() translate([0, 0, -KAT_H]) {
   z0 = KAT_TABAN + 0.25; h = KAT_H - KAT_TABAN - 0.65;
@@ -450,4 +484,5 @@ else if (parca == "serit") serit();
 else if (parca == "deneme") deneme();
 else if (parca == "alt_kat") alt_kat();
 else if (parca == "kat_kapak") kat_kapak();
+else if (parca == "kilit") kilit();
 else if (parca == "tapa") tapa();
