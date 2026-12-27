@@ -114,6 +114,8 @@ _LED halka (Faz 3): 5V → 1N5819 diyot → halka 5V; GND → −; DIN → 330 �
    Seri ekranda `mikrofon seviyesi` yazar: ✅ konuşunca sayı yükselmeli.
 3. Ctrl+C, sonra `./n --esp32`. LED turuncudan **maviye** dönerse bağlandı. Dokun ya da Enter'a bas: Nimbus uyanır.
 
+Mikrofon (INMP441) henüz takılı değilse: `./n --esp32 --pc-mikrofon`. Nimbus seni bilgisayarın mikrofonundan duyar, ESP32'den konuşur.
+
 Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ve Ortak ağlar** ikisini de işaretle
 (telefon hotspot'u çoğu zaman "Ortak" sayılır; sadece "Özel" seçilirse ESP32 bağlanamaz).
 

@@ -39,11 +39,15 @@ def main() -> None:
                    help="ESP32 bedeniyle çalış: mikrofon/hoparlör/servo ESP32'de (.env: NIMBUS_ESP32=1)")
     p.add_argument("--esp32-sanal", action="store_true",
                    help="Donanım olmadan ESP32 yolunu dene: bu bilgisayarın mikrofonu/hoparlörü ağ üzerinden")
+    p.add_argument("--pc-mikrofon", action="store_true",
+                   help="ESP32 modunda bu bilgisayarın mikrofonunu kullan (ESP32'nin mikrofonu yokken); ses yine ESP32'den")
     p.add_argument("--tam-dubleks", action="store_true",
                    help="ESP32'de de Nimbus konuşurken mikrofonu açık tut (yankı yoksa)")
     p.add_argument("--hafiza", action="store_true", help="Nimbus'un hatırladığı kişileri listele")
     p.add_argument("--unut", metavar="AD", help="Bir kişiyi hafızadan tamamen sil")
     a = p.parse_args()
+    if a.pc_mikrofon and a.esp32_sanal:
+        p.error("--pc-mikrofon ile --esp32-sanal birlikte kullanılmaz (sanal modda mikrofon zaten bu bilgisayarın)")
 
     ayarlar = Ayarlar.yukle()
     if a.mikrofon:
@@ -92,7 +96,7 @@ def main() -> None:
         from .kamera import Kamera
         kamera = Kamera(kamera_indeksi)
     oturum = Oturum(ayarlar, persona, govde, yarim_dubleks=yarim_dubleks, dil_ipucu=a.dil_ipucu, kamera=kamera,
-                    sunum=a.sunum, esp32=esp32)
+                    sunum=a.sunum, esp32=esp32, pc_mikrofon=a.pc_mikrofon)
     if esp32:
         esp32.dokunma = oturum.dokunuldu
         print("🤖 ESP32 modu: Nimbus konuşurken mikrofon kapalı; sözünü kesmek için dokun ya da 'k' yaz.")

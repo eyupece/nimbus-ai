@@ -277,3 +277,40 @@ def test_esp32_olaylari_bosluksuz_json():
 
     assert olay(tip="durum", ad="uyku") == '{"tip":"durum","ad":"uyku"}'
     assert olay(tip="sustur") == '{"tip":"sustur"}'
+
+
+def test_pc_mikrofonu_esp32_hoparloruyle_calisir(ortam, monkeypatch):
+    """--pc-mikrofon: kulak bilgisayarda, ses ve servo ESP32'de (INMP441 henüz takılı değilken)."""
+    import nimbus.oturum as O
+
+    acilan = []
+
+    class PcMikrofon:
+        ad = "bilgisayar"
+
+        def __init__(self, pya, secim):
+            acilan.append(secim)
+
+        async def oku(self):
+            await asyncio.sleep(0.02)
+            return b"\0\0" * 320
+
+        def kapat(self):
+            acilan.append("kapandi")
+
+    monkeypatch.setattr(O, "Mikrofon", PcMikrofon)
+    o, _, kayit, _ = ortam([])
+    kopru = Esp32Kopru("gizli", port=0, duyuru=False)
+    o.esp32, o.pc_mikrofon, o.a.mikrofon = kopru, True, "Realtek"
+    o.govde = CokluGovde(kayit, kopru)
+
+    async def senaryo():
+        gorev = asyncio.create_task(o.calistir())
+        await asyncio.sleep(0.3)
+        o.komutlar.put_nowait("q")
+        await asyncio.wait_for(gorev, 10)
+
+    asyncio.run(senaryo())
+    assert o.mikrofon.ad == "bilgisayar" and acilan[0] == "Realtek"
+    assert o.hoparlor.cikis_gecikmesi == pytest.approx(kopru.akis().get_output_latency())  # ses ESP32 yolundan
+    o.kapat()

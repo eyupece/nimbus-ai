@@ -119,7 +119,7 @@ def duyulan_kisim(metin: str, oran: float, uc: str = "…") -> str:
 class Oturum:
     def __init__(self, ayarlar: Ayarlar, persona: Persona, govde: Govde,
                  yarim_dubleks: bool = False, dil_ipucu: bool = False, kamera=None, sunum: bool = False,
-                 esp32=None):
+                 esp32=None, pc_mikrofon: bool = False):
         self.a = ayarlar
         self.persona = persona
         self.govde = govde
@@ -130,6 +130,7 @@ class Oturum:
         self.kamera = kamera  # Kamera ya da SabitGorsel; None = görme yok
         self.sunum = sunum  # slayt kontrolü
         self.esp32 = esp32  # Esp32Kopru: mikrofon ve hoparlör ESP32'de
+        self.pc_mikrofon = pc_mikrofon  # ESP32 modunda kulak bu bilgisayarın mikrofonu (INMP441 yokken)
         self.tur_susturuldu = False  # sözü kesildi: bu turun kalan sesini çalma
         self.ekran = getattr(govde, "ekran_var", False)  # bilgi kartı gösterebilir mi
         self.aktif_kisi: str | None = None  # bu konuşmada kendini tanıtan kişi
@@ -694,7 +695,7 @@ class Oturum:
     async def calistir(self) -> None:
         self.istemci, arka_uc = istemci_olustur(self.a)
         if self.esp32:
-            self.mikrofon = self.esp32.mikrofon()
+            self.mikrofon = Mikrofon(self.pya, self.a.mikrofon) if self.pc_mikrofon else self.esp32.mikrofon()
             self.hoparlor = Hoparlor(self.pya, self.govde, kaydir_ms=self.a.agiz_kaydir_ms, akis=self.esp32.akis())
         else:
             self.mikrofon = Mikrofon(self.pya, self.a.mikrofon)

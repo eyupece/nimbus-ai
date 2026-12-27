@@ -125,6 +125,7 @@ kablolama: [`donanim/BAGLANTI.md`](donanim/BAGLANTI.md), kart/sürüm/pin kimli�
 ```bash
 ./n esp32-yukle            # .env'deki Wi-Fi bilgileriyle ESP32'ye yazılımı yükle
 ./n --esp32                # Nimbus'u ESP32 bedeniyle başlat (ekrandaki bulut yüz de çalışır)
+./n --esp32 --pc-mikrofon  # ses ve servo ESP32'de, kulak bu bilgisayarın mikrofonu (INMP441 takılmadan önce)
 ./n --esp32-sanal          # donanım olmadan dene: bu bilgisayarın mikrofonu/hoparlörü ağ üzerinden
 ```
 
