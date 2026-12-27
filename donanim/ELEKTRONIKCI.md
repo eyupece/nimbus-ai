@@ -5,8 +5,7 @@
 
 ## Yanında götür
 
-1 INMP441 mikrofon, 1 MAX98357A amfi, hoparlör kutusu, TTP223 ve TTP223B dokunmatik, pin header şeritleri,
-multimetre. (Yedek mikrofon ve amfiyi de lehimletmek istersen olur; şart değil.)
+**Sadece INMP441 mikrofon poşeti** (modül + iki adet 3'lü pin). Yedek mikrofonu da götürmek iyi olur. Diğerleri evde bitti (27.12).
 
 ## Yapılacak lehimler
 
@@ -14,9 +13,9 @@ Pin başlıklarının **kısa ucu modüle** lehimlenir, **uzun ucu aşağı** ba
 
 | Parça | Ne yapılacak | Dikkat |
 |---|---|---|
-| **INMP441** (1 adet) | 6'lı pin başlığı | Mikrofon deliğinin olduğu yüz **dışa/yukarı** baksın, pinler diğer yüze. Pedler küçük: pinler arasında **köprü olmasın** |
+| **INMP441** | İki adet 3'lü pin. Uzun uçlar ve plastik **gümüş çipin olduğu yüzde**; lehim yazılı (mikrofon ikonlu) yüzde | Yazılı yüzün **ortasındaki delik ses deliği**: lehim, pasta, temizleme sıvısı girmesin. Pinler arasında **köprü olmasın** |
 | **MAX98357A** | ~~Pin başlığı~~ **Gerek yok:** gelen kartta dik açılı (yana bakan) sarı 7'li şerit fabrikada lehimli (22.12, elle ittirince oynamıyor) | Yeşil hoparlör bloğu da oynamıyorsa ona da dokunma |
-| **Hoparlör** | Beyaz 4'lü soketten **bir kırmızı-siyah yapışık çifti** kes, iki telin ucunu 5 mm soy, kalayla | Yapışık kırmızı-siyah çift = bir hoparlör (kırmızı +, siyah −). Diğer çift soketiyle yedek kalsın |
+| **Hoparlör** (✅ evde yapıldı, 27.12) | Beyaz 4'lü soketten **bir kırmızı-siyah yapışık çifti** kes, iki telin ucunu 5 mm soy, kalayla | Yapışık kırmızı-siyah çift = bir hoparlör (kırmızı +, siyah −). Diğer çift soketiyle yedek kalsın |
 | **Dokunmatik** | TTP223B pinli geldiyse bir şey yapma, onu kullan. Pinsiz TTP223'e 3'lü başlık | A/B pedlerine **lehim yapma** |
 
 Toplam ~15–20 dakikalık iş.

@@ -184,6 +184,8 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
       Canlı ✓ 28.11: karşılama, hafıza (Eyüp'ü tanıdı), jestler ESP32'ye gitti, gecikme 1.0–1.7 sn (ortanca ~1.1, öncekiyle aynı)
 - [x] Derleme Eyüp'ün bilgisayarında ✓ (RAM %17, flash %14; derleyici kurulu)
 - [ ] Parçalar gelince: kurulum, kalibrasyon (ağız açıları, ses, mikrofon kazancı), gecikme ölçümü
+- [ ] Kalabalık için ses yükseltme (27.12: %70'te sakin odada yeterli). Sırayla: `NIMBUS_ESP32_SES=100` → amfinin GAIN pini GND'ye
+      (9 → 12 dB) → ikinci hoparlör paralel (8 Ω + 8 Ω = 4 Ω) → sahnede ayaklı mikrofon
 - [x] Son sepet ikinci ajan turuyla kontrol edildi (06.12): eşleştirici + kurulum provacısı → sipariş doğru, parça değişikliği yok.
       Belgeler halkasız kuruluma göre yeniden yazıldı: adım adım kurulum (önce çıplak kartla yükleme, COM/CH343 sürücü,
       multimetreyle 5V ve kutup kontrolü, ray etiketleme ve GND köprüsü, servo için 3'lü header, TTP223B), lehim listesine
