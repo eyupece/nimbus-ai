@@ -32,3 +32,6 @@ if (test == "kapak_kaide") intersection() { kaide_alt(); kaide(); }
 if (test == "yer_kapak") intersection() { yerlesim(); kaide_alt(); }
 if (test == "dokunma") intersection() { translate([DOK_X - 12, -12, DOK_Z1 - 1.8]) cube([24, 24, 1.8]); union() { bulut_yarim(true); bulut_yarim(false); } }
 if (test == "servo_bb") intersection() { bas_servo(); translate([0, 0, 14]) y_bb(); }
+if (test == "kapak_kat") intersection() { kat_kapak(); alt_kat(); }
+if (test == "pb_kat") intersection() { translate([-PB[0]/2, -PB[1]/2, -KAT_H + KAT_TABAN]) cube(PB); union() { alt_kat(); kat_kapak(); } }
+if (test == "kat_kaide") intersection() { union() { alt_kat(); kat_kapak(); } union() { kaide(); kaide_alt(); } }

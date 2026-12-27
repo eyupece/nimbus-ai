@@ -21,7 +21,7 @@
 | `kaide_alt` | farketmez | 77 | Alt kapak; parçaların yerleri dudaklı, 4 M3 × 12 |
 | `serit` ×4 | mavi, kırmızı, sarı, yeşil | 10 | Öndeki oluğa yapışır |
 | `tapa` ×4 | beyaz | 1 | Arkadaki vida deliklerini kapatır |
-| `alt_kat` | farketmez | 118 | **İsteğe bağlı:** elde dolaştırırken kaidenin altına takılan powerbank katı (ölçü bekliyor) |
+| `alt_kat` + `kat_kapak` | beyaz | ~125 + 10 | **İsteğe bağlı ek parça:** elde dolaştırırken kaidenin altına takılan powerbank katı. Arkası tırnaklı kapakla kapanır, powerbank görünmez ([görüntü](onizleme-powerbank-kati.png)). Powerbank ölçüsü bekliyor |
 
 Ağırlıklar PrusaSlicer'dan (0,2 mm, 3 duvar, %15, organik destek). Tüm dosyalar kapalı ve hatasız dilimlendi (27.12).
 
