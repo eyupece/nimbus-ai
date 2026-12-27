@@ -5,6 +5,7 @@
 
 secenek = "B";
 $fn = 96;
+KUBBE_FN = 240;             // ön/arka yüz kubbesinin inceliği; baskı STL'inde 720 (yüz pürüzsüz görünsün)
 
 S = 220 / 625;              // SVG'de bulut 625 birim genişlik -> 220 mm
 B = 46;                     // her bulut kabarcığının yarı kalınlığı (mm)
@@ -25,8 +26,8 @@ module kabarcik(d, t=0) translate([px(d[0]), 0, pz(d[1])]) scale([d[2]*S - t, B 
 module govde(t=0) {
   intersection() {
     union() { for (d = DAIRELER) kabarcik(d, t); hull() for (d = ALT) kabarcik(d, t); }
-    translate([0, RK - YUZ, ZK]) sphere(r=RK - t, $fn=240);     // ön yüz kubbesi
-    translate([0, -(RK - YUZ), ZK]) sphere(r=RK - t, $fn=240);  // arka yüz kubbesi
+    translate([0, RK - YUZ, ZK]) sphere(r=RK - t, $fn=KUBBE_FN);     // ön yüz kubbesi
+    translate([0, -(RK - YUZ), ZK]) sphere(r=RK - t, $fn=KUBBE_FN);  // arka yüz kubbesi
   }
 }
 

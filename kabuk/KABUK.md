@@ -26,6 +26,8 @@
   iç içe girmiyor; breadboard, ESP32, hoparlör, jak ve iki servo (kulak, dişli kulesi ve koluyla) sığıyor. Aşağıdaki ölçülere göre.
 - **Baş servosu yükü:** bulut ~200 g, ağırlık merkezi mafsalın 7 cm üstünde ve neredeyse tam ortasında →
   20° eğikte **~0,5 kg·cm**. MG90S ~1,8 kg·cm (🔲 datasheet), yaklaşık 3 kat pay.
+- **Dokunmatik:** bulutun tepesinde, içeriden, plastiğin arkasından hisseder (duvar 1,8 mm; plastiğe boşluksuz yapışmalı, düz yuva çizilecek).
+- **Mikrofon:** plastiğin arkasından duyamaz; bulutun üst önündeki 3 mm deliğe, ses deliği denk gelecek şekilde içeriden yapışır.
 - **Henüz çizilmedi:** amfi, dokunmatik ve mikrofon için tutucular (şimdilik çift taraflı bantla), kablo kanalı, vida boyları.
 
 ## Kararlar (22.12.2026)
@@ -80,6 +82,7 @@ Amaç: büyük baskıdan önce görünüşü elde görmek. Kaynak: [`mini_nimbus
 3. Tam baskı.
 
 STL üretmek: `openscad -D 'parca="deneme"' -o deneme.stl nimbus_v1.scad` (parça adları dosyanın başında).
+Baskı için pürüzsüz yüzey: `-D '$fn=160' -D KUBBE_FN=720` ve OpenSCAD'in yeni sürümünde `--backend=manifold` (saniyeler sürer).
 
 ## Önceki taslaklar
 

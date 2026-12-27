@@ -227,6 +227,8 @@ UYKU ─(tetik)─► KARŞILAMA ─► SOHBET (serbest)
 
 ## Faz 3: Kabuk ve tema
 - [~] **Kabuk prototipi v1 (23.12):** masa üstü ~22 cm bulut, açılıp kapanan çene, beyaz kaide + dört renkli şerit; bütün parçalar çizildi, çarpışma hesapla kontrol edildi: [`kabuk/KABUK.md`](kabuk/KABUK.md). Parça ölçüleri satıcı sayfalarından alındı. Sırada: deneme baskısı (çene + servo yatağı)
+- [ ] Kabuk son hali: dokunmatik için düz yuva, mikrofon yuvası (3 mm deliğe hizalı), kablo kanalı
+- [ ] USB'siz çalışma: ESP32'yi 5V rayından besle (kartın 5V pini; USB asla aynı anda takılmaz, önce karttaki koruma kontrol edilecek)
 - [ ] Tema belli olunca persona + kabuk tasarımı
 - [ ] Ağız mekanizması, 3D baskı ya da hazır obje
 
