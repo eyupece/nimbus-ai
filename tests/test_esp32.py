@@ -85,7 +85,7 @@ def test_esp32_yokken_mikrofon_sessizlik_dondurur():
 
 
 def test_ses_gercek_zaman_hizinda_gider():
-    """0.5 sn ses önden en fazla ONDEN_SN kadar gider: gönderim ~0.35 sn sürmeli."""
+    """0.5 sn ses önden en fazla ONDEN_SN kadar gider: gerisi gerçek zamanlı hızda akar."""
     akis = Esp32Kopru("x").akis()
     dilim = b"\0\0" * 480  # 20 ms
     bas = time.monotonic()
