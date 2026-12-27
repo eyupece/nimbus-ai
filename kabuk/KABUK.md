@@ -10,25 +10,37 @@
 
 ## v1 parçaları (her biri tek renk)
 
-| Parça | Renk | Kabaca (g, içi tam dolu) | Ne işe yarar |
+| Parça | Renk | Baskı (g, destek dahil) | Ne işe yarar |
 |---|---|---|---|
-| `bulut_on`, `bulut_arka` | beyaz | 64 + 66 | Bulutun iki yarımı, arkadan 4 M3 vidayla birleşir |
-| `bulut_taban` | herhangi (görünmez) | 39 | Bulutun içindeki plaka: çene servosu ve baş mafsalının iki kulağı |
-| `cene` | lacivert | 2 | Ağız; çene servosunun koluna vidalanır, yaklaşık 25° aşağı açılır |
-| `goz` ×2, `yanak` ×2 | lacivert, pembe | 1 + 1 | Yüzdeki 1,2 mm yuvalara yapışır |
-| `kaide` | beyaz | 125 | Baş servosu tavanından asılı; ızgara önde, jak ve USB arkada |
-| `kaide_alt` | herhangi | 81 | Alt kapak: breadboard, hoparlör, ESP32 bunun üstünde |
-| `serit` ×4 | mavi, kırmızı, sarı, yeşil | 9 | Kaidedeki oluğa yapışır, yüzeyle aynı hizada |
+| `bulut_on`, `bulut_arka` | beyaz | 95 + 101 | Bulutun iki yarımı; dik basılır (yatığa göre yarı süre, yüz pürüzsüz). Arkadan 4 M3 × 20 |
+| `bulut_taban` | farketmez | 39 | Çene servosu ve baş mafsalının iki kulağı |
+| `cene` | lacivert | 3 | Ağız; çene servosunun koluna vidalanır, ~25° açılır |
+| `goz` | lacivert | 11 | İki göz tek plakada, içeriden 3 M3 × 6. **Değiştirilebilir:** ileride aynı vidalara iki yuvarlak ekran |
+| `yanak` ×2 | pembe | 1 | Çil delikleri; soldakinin arkasında mikrofon |
+| `kaide` | beyaz | 192 | Baş servosu tavanından asılı; hoparlör delikleri önde |
+| `kaide_alt` | farketmez | 77 | Alt kapak; parçaların yerleri dudaklı, 4 M3 × 12 |
+| `serit` ×4 | mavi, kırmızı, sarı, yeşil | 10 | Öndeki oluğa yapışır |
+| `tapa` ×4 | beyaz | 1 | Arkadaki vida deliklerini kapatır |
+| `alt_kat` | farketmez | 118 | **İsteğe bağlı:** elde dolaştırırken kaidenin altına takılan powerbank katı (ölçü bekliyor) |
 
-- **Dış ölçü:** kaide 268 × 118 × 50 mm, bulut 220 × 68 × 124 mm, toplam yükseklik ~18,5 cm.
-- **Yazıcı:** kaide 45° çapraz konunca 225 mm yer tutar; 22 × 22 cm tablaya sığmaz, **25 × 25 cm tabla** rahat yeter.
-- **Hesapla doğrulandı** ([`carpisma.scad`](carpisma.scad)): çene kapalı ve 25° açıkken, bulut ±20° eğikken hiçbir parça
-  iç içe girmiyor; breadboard, ESP32, hoparlör, jak ve iki servo (kulak, dişli kulesi ve koluyla) sığıyor. Aşağıdaki ölçülere göre.
-- **Baş servosu yükü:** bulut ~200 g, ağırlık merkezi mafsalın 7 cm üstünde ve neredeyse tam ortasında →
-  20° eğikte **~0,5 kg·cm**. MG90S ~1,8 kg·cm (🔲 datasheet), yaklaşık 3 kat pay.
-- **Dokunmatik:** bulutun tepesinde, içeriden, plastiğin arkasından hisseder (duvar 1,8 mm; plastiğe boşluksuz yapışmalı, düz yuva çizilecek).
-- **Mikrofon:** plastiğin arkasından duyamaz; bulutun üst önündeki 3 mm deliğe, ses deliği denk gelecek şekilde içeriden yapışır.
-- **Henüz çizilmedi:** amfi, dokunmatik ve mikrofon için tutucular (şimdilik çift taraflı bantla), kablo kanalı, vida boyları.
+Ağırlıklar PrusaSlicer'dan (0,2 mm, 3 duvar, %15, organik destek). Tüm dosyalar kapalı ve hatasız dilimlendi (27.12).
+
+- **Dış ölçü:** kaide 268 × 119 × 56 mm, bulut 220 × 68 × 124 mm, toplam ~19 cm. Kaide 45° çapraz, 25 × 25 cm tabla.
+- **Çarpışma kontrolü** ([`carpisma.scad`](carpisma.scad)): çene 0/25°, bulut ±20°: 36 kontrolün hepsi temiz.
+- **Baş servosu yükü:** ~0,5 kg·cm (MG90S ~1,8 🔲), yaklaşık 3 kat pay.
+
+## Yerleşim (27.12.2026)
+
+| Ne | Nerede | Neden |
+|---|---|---|
+| Dokunma | Bulutun tepesi, içeride gizli | Başını okşayınca uyanır. Küçük kırmızı TTP223 ortadaki çukura (pinler içeri bakacak lehimle) ya da kare TTP223B (pinleri aşağı bükülür) |
+| Mikrofon | (Karşıdan bakınca) sol yanağın arkası | Delik görünmez, çil gibi durur; öne bakar. Yazılı yüz öne |
+| Hoparlör | Kaidenin önü, yatık | Delikler tam üstünde |
+| Breadboard | Kaidenin arkası | Lehim yok. **Kondansatör yana yatırılmalı** (dik sığmaz) |
+| ESP32 | Sağda, pinler yukarı, USB arkaya | Yazılım yüklemek için kaide açılmaz |
+| Amfi | Sağ önde, ESP32 ile hoparlör arası | Köpük bantla |
+| Güç girişi | Sol arkada | Adaptör ya da powerbank (USB → 5,5 × 2,1 fiş kablosu) aynı yere |
+| Kablolar | Bulut tabanındaki oval delik → kaidedeki yarık | Eğilme payı bırakılır; mikrofon ve dokunma kabloları ~40 cm (dişi-dişi + erkek uzatma), kabuğa koymadan masada denenir |
 
 ## Kararlar (22.12.2026)
 
@@ -60,8 +72,7 @@ Servo kolunun vida yeri delik değil **yarık**: kolun hangi deliği denk gelirs
 
 ## Baskı notları
 
-- Malzeme PLA, katman 0,2 mm, duvar 3 çevre, doluluk %15. Yarımlar açık yüzü tablaya gelecek şekilde yatırılır; iç
-  taraf için destek gerekir.
+- Malzeme PLA, katman 0,2 mm, duvar 3 çevre, doluluk %15, organik destek (40°). Bulut yarımları **dik**, 5 mm brim.
 - Çok renkli baskı gerekmez: her parça tek renk filamentle basılır.
 - Baskıyı yapana STL'ler + parça tablosu gönderilir; ilk soru: **tabla en az 25 × 25 cm mi?**
 

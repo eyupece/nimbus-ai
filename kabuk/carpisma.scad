@@ -22,3 +22,13 @@ if (test == "cene_servo_cene") intersection() { cene_servo_acik(); cene_acik(); 
 if (test == "cene_taban") intersection() { cene_acik(); bulut_taban(); }
 if (test == "cene_kabuk") intersection() { cene_acik(); bulut_yarim(true); }
 if (test == "taban_kabuk") intersection() { bulut_taban(); bulut_kabuk(); }
+if (test == "goz_kabuk") intersection() { goz(); bulut_yarim(true); }
+if (test == "goz_cene") intersection() { goz(); union() { cene_acik(); cene_servo_acik(); } }
+module mik_modul() translate([MIK_X, MIK_YUZ, MIK_Z]) rotate([-90, 0, 0]) { cylinder(d=MIK, h=2.2); for (y = [-4.8, 4.8]) translate([-3.9, y - 1.3, 2]) cube([7.8, 2.6, 20]); }
+if (test == "mik_kabuk") intersection() { mik_modul(); union() { bulut_yarim(true); bulut_yarim(false); } }
+if (test == "mik_diger") intersection() { mik_modul(); union() { bulut_taban(); goz(); cene_acik(); cene_servo_acik(); } }
+if (test == "vida_ic") intersection() { union() { vida_kulesi(true); vida_kulesi(false); } union() { goz(); cene_acik(); cene_servo_acik(); mik_modul(); } }
+if (test == "kapak_kaide") intersection() { kaide_alt(); kaide(); }
+if (test == "yer_kapak") intersection() { yerlesim(); kaide_alt(); }
+if (test == "dokunma") intersection() { translate([DOK_X - 12, -12, DOK_Z1 - 1.8]) cube([24, 24, 1.8]); union() { bulut_yarim(true); bulut_yarim(false); } }
+if (test == "servo_bb") intersection() { bas_servo(); translate([0, 0, 14]) y_bb(); }

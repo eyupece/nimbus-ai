@@ -23,9 +23,15 @@ function pz(y) = (440 - y) * S;
 // t > 0: içe doğru t mm küçülmüş gövde (kabuğun iç yüzü için)
 module kabarcik(d, t=0) translate([px(d[0]), 0, pz(d[1])]) scale([d[2]*S - t, B - t, d[2]*S - t]) sphere(r=1);
 
+// alttaki uzun yastık: iki uç kabarcık + arası (hull ile aynı şekil, ince ayarda daha sağlam)
+module alt_yastik(t=0) {
+  for (d = ALT) kabarcik(d, t);
+  translate([px(ALT[0][0]), 0, pz(ALT[0][1])]) scale([1, B - t, ALT[0][2]*S - t]) rotate([0, 90, 0]) cylinder(r=1, h=px(ALT[1][0]) - px(ALT[0][0]));
+}
+
 module govde(t=0) {
   intersection() {
-    union() { for (d = DAIRELER) kabarcik(d, t); hull() for (d = ALT) kabarcik(d, t); }
+    union() { for (d = DAIRELER) kabarcik(d, t); alt_yastik(t); }
     translate([0, RK - YUZ, ZK]) sphere(r=RK - t, $fn=KUBBE_FN);     // ön yüz kubbesi
     translate([0, -(RK - YUZ), ZK]) sphere(r=RK - t, $fn=KUBBE_FN);  // arka yüz kubbesi
   }
