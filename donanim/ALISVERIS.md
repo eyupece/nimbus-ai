@@ -46,6 +46,9 @@ yedek MAX98357A (yurt içinde sadece burada stokta), 2× yedek MG90S (Faz 3'te k
 yedek pin header, LED halka için 1N5819 diyot + 4× 330 Ω direnç. Sitedeki "2.500 TL üzeri ücretsiz kargo" sınırı
 pratikte ~2.700 TL'de devreye girdi.
 
+**Alınacak (powerbank için, 27.12):** USB-A → 5,5 × 2,1 mm DC fiş kablosu, **düz 5V** (ör. [Robolink](https://www.robolinkmarket.com/55x21mm-dc-jack-usb-guc-kablosu), 96 TL, 5V 2A, 1 m).
+⚠️ Aynı görünen **"voltaj yükseltici" (5V → 9V / 12V)** kabloyu alma: amfiyi ve servoları yakar. İlk takmadan önce fiş ucu multimetreyle ölçülür: 4,9–5,5 V, içi +.
+
 **LED halka** Bigbang3d'de tükenmiş: [Robotistan WS2812 12'li halka](https://www.robotistan.com/neopixel-12li-halka) (90 TL, stokta)
 ayrı sipariş, ya da sonraya bırakılır. **Karar (28.11): sonraya** (tek başına kargo ücretli; Faz 3 siparişiyle alınacak,
 yanına 330 Ω direnç + 1N5819 diyot). O zamana kadar kartın üstündeki RGB LED aynı durum renklerini gösterir.
