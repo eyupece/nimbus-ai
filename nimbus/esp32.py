@@ -120,6 +120,7 @@ class Esp32Kopru:
         self.dokunma = dokunma  # fn(uzun: bool); olay döngüsünde çağrılır
         self.baglanti: ServerConnection | None = None
         self.bilgi: dict = {}
+        self.rapor: dict = {}
         self._dongu: asyncio.AbstractEventLoop | None = None
         self._giden: asyncio.Queue | None = None
         self._mikrofon: asyncio.Queue | None = None
@@ -165,6 +166,8 @@ class Esp32Kopru:
                 if olay.get("tip") == "merhaba":
                     self.bilgi = olay
                     print(f"🔌 ESP32 bağlandı ({ip}, yazılım {olay.get('surum', '?')})", flush=True)
+                elif olay.get("tip") == "rapor":
+                    self.rapor = olay  # ses kesintisi sayaçları (yazılım 0.1.2+)
                 elif olay.get("tip") == "dokunma" and self.dokunma:
                     self.dokunma(bool(olay.get("uzun")))
         except Exception:

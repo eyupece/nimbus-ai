@@ -20,7 +20,7 @@
 
 #include "ayarlar.h"
 
-#define SURUM "0.1.1"
+#define SURUM "0.1.2"
 
 // ---------- Pinler (donanim/BAGLANTI.md ile aynı) ----------
 #define MIK_SCK 4
@@ -88,6 +88,9 @@ static volatile bool susturIstegi = false;
 static volatile float agizDeger = 0;  // 0..1, hoparlör görevinde güncellenir
 static volatile uint32_t sonSes = 0;  // son ses çalınma anı (ms)
 static volatile float mikSeviye = 0;
+// Ses kesintisi sayaçları (./n esp32-ses --olc): kesinti ağdan mı kablodan mı ayırt edilsin
+static volatile uint32_t bosalma = 0;     // çalarken tampon boş kaldı: ses ağdan zamanında gelmedi
+static volatile uint32_t tamponDolu = 0;  // gelen ses sığmadı
 
 static bool sunucuBilinen = false;
 static IPAddress sunucuIp;
@@ -207,6 +210,11 @@ static void hoparlorGorevi(void*) {
     size_t n = 0;
     uint8_t* p = (uint8_t*)xRingbufferReceiveUpTo(hopTampon, &n, pdMS_TO_TICKS(20), HOP_PARCA * 2);
     if (p == NULL) {
+      static uint32_t sayilan = 0;
+      if (sonSes && sonSes != sayilan && millis() - sonSes > 45) {  // DMA'daki ses de bitmek üzere: her kesinti bir kez sayılır
+        sayilan = sonSes;
+        bosalma++;
+      }
       if (agizDeger > 0.01f) agziGuncelle(0);
       continue;
     }
@@ -307,7 +315,10 @@ static void wsOlay(WStype_t tip, uint8_t* veri, size_t boy) {
       kopmaAni = millis();
       break;
     case WStype_BIN:
-      if (xRingbufferSend(hopTampon, veri, boy, pdMS_TO_TICKS(50)) != pdTRUE) Serial.println("hoparlör tamponu dolu");
+      if (xRingbufferSend(hopTampon, veri, boy, pdMS_TO_TICKS(50)) != pdTRUE) {
+        tamponDolu++;
+        Serial.println("hoparlör tamponu dolu");
+      }
       break;
     case WStype_TEXT: {
       char metin[160];
@@ -540,6 +551,16 @@ void loop() {
     memcpy(gonder, p, n);
     vRingbufferReturnItem(mikTampon, p);
     ws.sendBIN(gonder, n);
+  }
+
+  // Ses çalarken saniyede bir durum raporu
+  static uint32_t sonOlcum = 0;
+  if (bagli && millis() - sonOlcum > 1000 && millis() - sonSes < 1500) {
+    sonOlcum = millis();
+    char rapor[96];
+    snprintf(rapor, sizeof(rapor), "{\"tip\":\"rapor\",\"bosalma\":%lu,\"dolu\":%lu,\"rssi\":%d}",
+             (unsigned long)bosalma, (unsigned long)tamponDolu, (int)WiFi.RSSI());
+    ws.sendTXT(rapor);
   }
 
   dokunmaKontrol();

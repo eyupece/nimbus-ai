@@ -43,3 +43,39 @@ def test_ses_durmadan_doner():
 
     tur, gelen = asyncio.run(senaryo())
     assert tur >= 6 and len(gelen) > 5 * len(veri) and set(array.array("h", gelen[: len(gelen) // 2 * 2])) == {5}
+
+
+def _mikte(sn, genlik=3000, gurultu=20, bosluk=(), cizirti=0):
+    """Hoparlör tonunun mikrofonda duyulan hali."""
+    import math
+    import random
+    r = random.Random(3)
+    return array.array("h", (int((0 if any(a <= i / 16000 < b for a, b in bosluk) else genlik)
+                                 * math.sin(2 * math.pi * 500 * i / 16000 + 1) + r.gauss(0, gurultu + cizirti))
+                             for i in range(int(sn * 16000)))).tobytes()
+
+
+def test_olcum_temiz_kablo_ve_agi_ayirir():
+    sessiz = _mikte(1, genlik=0)
+    assert "✅" in H.olcum_yorumu(H.olcum(sessiz, _mikte(3), 0, -50))
+    kopuk = _mikte(3, bosluk=[(1.0, 1.3), (2.0, 2.2)])
+    assert "🔌" in H.olcum_yorumu(H.olcum(sessiz, kopuk, 0, -50))
+    ag = H.olcum_yorumu(H.olcum(sessiz, kopuk, 3, -80))
+    assert "📶" in ag and "🔌" not in ag
+    assert "⚡" in H.olcum_yorumu(H.olcum(sessiz, _mikte(3, cizirti=900), 0, -50))
+    assert "yaklaştır" in H.olcum_yorumu(H.olcum(sessiz, sessiz, 0, -50))
+
+
+def test_rapor_olayi_saklanir():
+    async def senaryo():
+        kopru = H.Esp32Kopru("gizli", port=0, duyuru=False)
+        await kopru.baslat()
+        try:
+            async with connect(f"ws://127.0.0.1:{kopru.port}/esp32?anahtar=gizli") as ws:
+                await ws.send('{"tip":"rapor","bosalma":4,"dolu":0,"rssi":-61}')
+                await asyncio.sleep(0.2)
+                return kopru.rapor
+        finally:
+            await kopru.kapat()
+
+    assert asyncio.run(senaryo())["bosalma"] == 4
