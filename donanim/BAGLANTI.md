@@ -144,6 +144,7 @@ Windows ilk seferde "Python ağa erişmek istiyor" diye sorar: **Özel ve Ortak 
 | Ses yok | Amfi VIN üst + rayda mı, DIN 7'de mi? `NIMBUS_ESP32_SES=90`; hâlâ kısıksa amfinin GAIN pinini − raya bağla (+3 dB) |
 | Nimbus duymuyor | Seri ekranda mikrofon seviyesi konuşunca yükseliyor mu? Değilse SCK/WS/SD kabloları; çok düşükse `NIMBUS_ESP32_MIK_KAYDIR=11` |
 | Ses arada bir kesiliyor / çıtırdıyor | Sırayla dene: telefonu (hotspot) ve dizüstünü ESP32'ye yaklaştır → amfi klemensindeki telleri sık → ağız servosunun fişini çıkarıp dinle (düzelirse 5V zayıf). Dizüstü tarafındaki pay: `nimbus/esp32.py` `ONDEN_SN` |
+| Mikrofon sesi parazit mi gerçek mi, emin değilsen | `./n esp32-mik`: 5 sn sus, 5 sn konuş; kaydeder ve yorumlar (`data/mik-test.wav`) |
 | Mikrofon seviyesi hep ~0 (kablolar doğru) | INMP441 diğer kanaldan veriyor: `NIMBUS_ESP32_MIK_SAG=1` |
 | Servo titriyor / ESP32 yeniden başlıyor | Kondansatör takılı mı, iki GND rayı birleşik mi, servolar üst (5V) raydan mı besleniyor? Yük altında rayda ≥4.75 V ölçülmeli |
 | Ağız ters yöne açılıyor | `NIMBUS_ESP32_AGIZ_KAPALI` ve `NIMBUS_ESP32_AGIZ_ACIK` (örn. 90 ve 120) |
