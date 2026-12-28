@@ -81,6 +81,6 @@ L+R ortalaması; gelen kartın arkasında da `Vin 2.5–5.5V, Default 9dB Gain, 
 2. ✅ (09.12) Pin başlıkları lehimli geldi; ESP32 için elektronikçide pin lehimi gerekmiyor.
 3. ✅ (09.12) Seri ekranda `Kart: ESP32-S3 rev 0, flash 16 MB, PSRAM 8 MB` (22.12, yuvarlama düzeltmesinden sonra). Wi-Fi bağlandı.
 
-**Kurulum durumu (27.12.2026):** Adım 1 ✅ · Adım 2 (5V 5.3 V, 3V3 3.29 V) ✅ · Adım 5 iki servo ✅ · Adım 6 TTP223B (kısa/uzun dokunma) ✅. Adım 8 (dizüstüne bağlanma, telefon hotspot'u üzerinden; güvenlik duvarı düzeltildi) ✅. · Adım 4 amfi + tek hoparlör ✅ (27.12: açılış sesi ve Nimbus'un selamı net; ses %70'te sakin odada yeterli, kalabalıkta az gelebilir). Kalan: mikrofon (elektronikçi).
+**Kurulum durumu (27.12.2026):** Adım 1 ✅ · Adım 2 (5V 5.3 V, 3V3 3.29 V) ✅ · Adım 5 iki servo ✅ · Adım 6 TTP223B (kısa/uzun dokunma) ✅. Adım 8 (dizüstüne bağlanma, telefon hotspot'u üzerinden; güvenlik duvarı düzeltildi) ✅. · Adım 4 amfi + tek hoparlör ✅ (27.12: açılış sesi ve Nimbus'un selamı net; ses %70'te sakin odada yeterli, kalabalıkta az gelebilir). · Adım 3 mikrofon ✅ (28.12: lehim tamam, ses gerçek; 120 Hz altı uğultu yazılımda süzülüyor, kazanç `MIK_KAYDIR 13`).
 4. ✅ (09.12) Kart LED'i GPIO48'de yanıyor; "RGB" pedi lehimi gerekmiyor.
 5. Bu tablodaki 🔲'leri ✅ yap ve commit'le.

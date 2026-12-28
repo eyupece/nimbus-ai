@@ -20,7 +20,7 @@
 
 #include "ayarlar.h"
 
-#define SURUM "0.1.0"
+#define SURUM "0.1.1"
 
 // ---------- Pinler (donanim/BAGLANTI.md ile aynı) ----------
 #define MIK_SCK 4
@@ -58,7 +58,7 @@
 #define BAS_UYKU (BAS_ORTA + 20)
 #endif
 #ifndef MIK_KAYDIR
-#define MIK_KAYDIR 12  // INMP441 32-bit örneğini 16-bit'e indirirken kazanç (küçük = daha yüksek ses)
+#define MIK_KAYDIR 13  // INMP441 32-bit örneğini 16-bit'e indirirken kazanç (küçük = daha yüksek ses). 12'de yakın konuşma kırpılıyordu (28.12)
 #endif
 #ifndef LED_PARLAKLIK
 #define LED_PARLAKLIK 80  // 0-255
@@ -227,7 +227,21 @@ static void hoparlorGorevi(void*) {
   }
 }
 
+// INMP441 çok yavaş dalgalanıyor (0-50 Hz; ilk kayıtta sessizlikte bile ±12000). Bu uğultu hem sesi kırpıyor hem de
+// "konuşuyor mu" ayarını şaşırtıyordu. İki kademeli yüksek geçiren süzgeç: 120 Hz altını keser, konuşma kalır.
+#define SUZGEC_KATSAYI 0.95497f  // 1 / (1 + 2*pi*120/16000)
+struct Suzgec {
+  float onceki = 0, cikis = 0;
+  float gecir(float x) {
+    cikis = SUZGEC_KATSAYI * (cikis + x - onceki);
+    onceki = x;
+    return cikis;
+  }
+};
+
 static void mikrofonGorevi(void*) {
+  static Suzgec suzgec1, suzgec2;
+  const float olcek = 1.0f / (float)(1UL << (MIK_KAYDIR - 8));  // ham >> 8: INMP441'in 24 biti
   static int32_t ham[MIK_PARCA];
   static int16_t ornek[MIK_PARCA];
   for (;;) {
@@ -236,8 +250,8 @@ static void mikrofonGorevi(void*) {
     size_t n = okunan / 4;
     double toplam = 0;
     for (size_t i = 0; i < n; i++) {
-      int32_t s = ham[i] >> MIK_KAYDIR;
-      s = constrain(s, -32768, 32767);
+      float f = suzgec2.gecir(suzgec1.gecir((float)(ham[i] >> 8))) * olcek;  // önce süz, sonra 16-bit'e indir
+      int32_t s = (int32_t)constrain(f, -32768.0f, 32767.0f);
       ornek[i] = (int16_t)s;
       toplam += (double)s * s;
     }

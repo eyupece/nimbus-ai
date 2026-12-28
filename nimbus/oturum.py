@@ -318,7 +318,9 @@ class Oturum:
             veri = await self.mikrofon.oku()
             if not self.live or self.durum == Durum.UYKU:
                 continue
-            if self.yarim_dubleks and time.monotonic() < self.hoparlor.konusuyor_bitis + 0.3:
+            # ESP32'de ses ağdan gidip geliyor: son kelime mikrofona daha geç düşer (0,3'te kendini duyuyordu)
+            kuyruk = 0.6 if self.esp32 else 0.3
+            if self.yarim_dubleks and time.monotonic() < self.hoparlor.konusuyor_bitis + kuyruk:
                 continue
             self.anlik_tepki(self.konusma_algilayici.konusuyor_mu(rms(veri)))
             try:
