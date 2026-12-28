@@ -2,6 +2,8 @@
 
 import array
 import asyncio
+import math
+import random
 
 from websockets.asyncio.client import connect
 
@@ -45,25 +47,36 @@ def test_ses_durmadan_doner():
     assert tur >= 6 and len(gelen) > 5 * len(veri) and set(array.array("h", gelen[: len(gelen) // 2 * 2])) == {5}
 
 
-def _mikte(sn, genlik=3000, gurultu=20, bosluk=(), cizirti=0):
-    """Hoparlör tonunun mikrofonda duyulan hali."""
-    import math
-    import random
+def _mikte(bosluk=(), cizirti=None, genlik=1.0):
+    """Ölçüm programının mikrofonda duyulan hali (16 kHz). cizirti: bölüm adı -> gürültü."""
     r = random.Random(3)
-    return array.array("h", (int((0 if any(a <= i / 16000 < b for a, b in bosluk) else genlik)
-                                 * math.sin(2 * math.pi * 500 * i / 16000 + 1) + r.gauss(0, gurultu + cizirti))
-                             for i in range(int(sn * 16000)))).tobytes()
+    x = [r.gauss(0, 20) for _ in range(16000 // 2)]  # ses 0,5 sn sonra başlar
+    sureler = [("ton", 8, 8000), ("yuksek", 4, 16000), ("agiz", 7.8, 8000)]
+    for ad, sn, g in sureler:
+        for i in range(int(sn * 16000)):
+            t = i / 16000
+            acik = 0 if ad == "ton" and any(a <= t < b for a, b in bosluk) else 1
+            if ad == "agiz" and int(t / 0.3 + 1e-9) % 2:
+                acik = 1 / 16
+            x.append(genlik * acik * g * math.sin(2 * math.pi * 500 * t + 1) + r.gauss(0, 20 + (cizirti or {}).get(ad, 0)))
+    veri = array.array("h", (max(-32768, min(32767, int(v))) for v in x)).tobytes()
+    return veri[:16000], veri, [(ad, sn) for ad, sn, _ in sureler]
 
 
 def test_olcum_temiz_kablo_ve_agi_ayirir():
-    sessiz = _mikte(1, genlik=0)
-    assert "✅" in H.olcum_yorumu(H.olcum(sessiz, _mikte(3), 0, -50))
-    kopuk = _mikte(3, bosluk=[(1.0, 1.3), (2.0, 2.2)])
-    assert "🔌" in H.olcum_yorumu(H.olcum(sessiz, kopuk, 0, -50))
-    ag = H.olcum_yorumu(H.olcum(sessiz, kopuk, 3, -80))
-    assert "📶" in ag and "🔌" not in ag
-    assert "⚡" in H.olcum_yorumu(H.olcum(sessiz, _mikte(3, cizirti=900), 0, -50))
-    assert "yaklaştır" in H.olcum_yorumu(H.olcum(sessiz, sessiz, 0, -50))
+    def yorum(bosalma=0, **k):
+        return H.olcum_yorumu(H.olcum(*_mikte(**k), bosalma=bosalma, donma_ms=600, rssi=-37))
+
+    assert "✅" in yorum()
+    kopuk = [(3.0, 3.3)]
+    assert "🔌" in yorum(bosluk=kopuk)
+    # 28.12 kaydı: ses ağ yüzünden koptu; araç yanlışlıkla kabloyu da suçlamıştı
+    ag = yorum(bosluk=kopuk, bosalma=1)
+    assert "📶" in ag and "🔌" not in ag and "⚡" not in ag
+    assert "Düz tonda" in yorum(cizirti={"ton": 1500, "agiz": 1500})
+    assert "servo" in yorum(cizirti={"agiz": 1500})
+    assert "Yüksek seste" in yorum(cizirti={"yuksek": 3000})
+    assert "yaklaştır" in yorum(genlik=0.0)
 
 
 def test_rapor_olayi_saklanir():
