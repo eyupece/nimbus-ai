@@ -64,8 +64,8 @@ def _mikte(bosluk=(), cizirti=None, genlik=1.0):
 
 
 def test_olcum_temiz_kablo_ve_agi_ayirir():
-    def yorum(bosalma=0, **k):
-        return H.olcum_yorumu(H.olcum(*_mikte(**k), bosalma=bosalma, donma_ms=600, rssi=-37))
+    def yorum(bosalma=0, donma_ms=60, **k):
+        return H.olcum_yorumu(H.olcum(*_mikte(**k), bosalma=bosalma, donma_ms=donma_ms, rssi=-37))
 
     assert "✅" in yorum()
     kopuk = [(3.0, 3.3)]
@@ -73,6 +73,7 @@ def test_olcum_temiz_kablo_ve_agi_ayirir():
     # 28.12 kaydı: ses ağ yüzünden koptu; araç yanlışlıkla kabloyu da suçlamıştı
     ag = yorum(bosluk=kopuk, bosalma=1)
     assert "📶" in ag and "🔌" not in ag and "⚡" not in ag
+    assert "📶" in yorum(bosluk=kopuk, donma_ms=324) and "🔌" not in yorum(bosluk=kopuk, donma_ms=324)
     assert "Düz tonda" in yorum(cizirti={"ton": 1500, "agiz": 1500})
     assert "servo" in yorum(cizirti={"agiz": 1500})
     assert "Yüksek seste" in yorum(cizirti={"yuksek": 3000})

@@ -122,8 +122,8 @@ def olcum_yorumu(o: dict) -> str:
         return "⚠️  Mikrofon tonu yeterince duymuyor: hoparlörü mikrofona yaklaştır (30 cm), ortam sessiz olsun."
     satir = []
     kesinti = ton_["kesinti_ms"] + yuksek["kesinti_ms"]
-    if o["bosalma"]:
-        satir.append(f"📶 Wi-Fi: ses {o['bosalma']} kez zamanında gelmedi (en uzun donma {o['donma_ms']} ms, "
+    if o["bosalma"] or (kesinti > 40 and o["donma_ms"] > 250):
+        satir.append(f"📶 Wi-Fi: ses zamanında gelmedi, {kesinti} ms koptu (en uzun donma {o['donma_ms']} ms, "
                      f"sinyal {o['rssi']} dBm). Kesilme ağdan.")
     elif kesinti > 40:
         satir.append(f"🔌 Ses {kesinti} ms koptu ama ağ düzgündü: amfi kabloları ya da vidalı uç.")
@@ -174,12 +174,16 @@ async def olc() -> dict:
             for i in range(0, len(veri), DILIM):
                 akis.write(veri[i:i + DILIM])
 
-        ilk = kopru.rapor.get("bosalma", 0)
+        kopru.rapor = {}
         kopru.durum("sohbet")
         print(f"🔊 {toplam:.0f} sn: düz ton, yüksek ton, ağız oynatan ton, konuşma", flush=True)
         # Bitişteki boşalma sayılmasın diye sayaç son ses çalarken okunur
         dinleme = asyncio.create_task(dinle(toplam + 1))
-        await asyncio.to_thread(hepsini_cal)
+        calma = asyncio.create_task(asyncio.to_thread(hepsini_cal))
+        while not kopru.rapor and not calma.done():
+            await asyncio.sleep(0.02)
+        ilk = kopru.rapor.get("bosalma", 0)  # sayaç kart açıldığından beri toplar: ilk rapor başlangıç sayılır
+        await calma
         bosalma, rssi = kopru.rapor.get("bosalma", 0) - ilk, kopru.rapor.get("rssi")
         calan, donma = await dinleme
         kopru.durum("uyku")
