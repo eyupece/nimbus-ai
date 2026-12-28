@@ -367,6 +367,12 @@ class Oturum:
                     self.son_etkinlik = time.monotonic()
                     self.sen_tampon = birlestir(self.sen_tampon, icerik.input_transcription.text)
 
+                # Google'da gerçekten arama yaptıysa göster: "baktım" dediğinde doğru mu belli olsun
+                sorgular = getattr(getattr(icerik, "grounding_metadata", None), "web_search_queries", None)
+                if sorgular:
+                    print(f"{MOR}🔎 aradı: {', '.join(sorgular)}{SIFIRLA}", flush=True)
+                    self._kaydet("arama", ", ".join(sorgular))
+
                 # Bir olayda birden fazla parça olabilir, hepsini işle
                 if icerik.model_turn:
                     for parca in icerik.model_turn.parts or []:

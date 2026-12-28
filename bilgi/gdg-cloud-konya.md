@@ -1,7 +1,7 @@
 # GDG Cloud Konya — Nimbus'un bildikleri
 
 > Bu dosya Nimbus'un sistem talimatına eklenir. Nimbus sadece buradaki bilgilere ve aramaya dayanır,
-> bilmediğini uydurmaz. Yeni etkinlik oldukça buraya ekle. Kaynak: gdg.community.dev/gdg-cloud-konya (28.11.2026)
+> bilmediğini uydurmaz. Yeni etkinlik oldukça buraya ekle. Kaynak: gdg.community.dev/gdg-cloud-konya (28.12.2026)
 
 ## Topluluk
 - GDG Cloud Konya, Konya'daki bağımsız bir Google Developer Groups topluluğu; odak: bulut, yapay zekâ ve geliştirici topluluğu.

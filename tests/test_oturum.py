@@ -296,3 +296,11 @@ def test_klip_kaydi(tmp_path):
     assert istemci.configler[0].speech_config.voice_config.prebuilt_voice_config.voice_name == persona.ses
     persona.cevrimdisi = "Özel cümle."
     assert klip_cumlesi(persona) == "Özel cümle."
+
+
+def test_gercek_arama_ekranda_gorunur(ortam, capsys):
+    arama = icerik(grounding_metadata=types.GroundingMetadata(web_search_queries=["konya hava durumu"]))
+    o, _, _, _ = ortam([[[arama, *tanitim("Hava güzel.")]]])
+    asyncio.run(operator(o, ["", "s", "q"]))
+    assert "🔎 aradı: konya hava durumu" in capsys.readouterr().out
+    assert all(kim != "arama" for kim, _ in o.konusma_metni)
