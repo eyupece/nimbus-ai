@@ -27,7 +27,9 @@ from .ses import CIKIS_HIZI, GIRIS_HIZI
 
 PORT = 8766
 DUYURU_PORTU = 8767
-ONDEN_SN = 0.30  # ESP32 tamponunda önden tutulan ses: Wi-Fi titremesine karşı (0,15 iken telefon hotspotunda nadiren kesiliyordu)
+# ESP32 tamponunda önden tutulan ses. Telefon hotspotu arada ~0,6 sn donuyor (28.12 ölçümü, 0,30 iken ses kesiliyordu).
+# İlk sesi geciktirmez; ESP32'nin tamponu 1,3 sn, bundan küçük kalmalı.
+ONDEN_SN = 0.90
 DMA_SN = 0.04  # ESP32'nin I2S tamponu
 SESSIZLIK = b"\0\0" * (GIRIS_HIZI // 10)  # ESP32 yokken 100 ms sessizlik
 

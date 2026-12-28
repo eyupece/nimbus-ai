@@ -85,14 +85,14 @@ def test_esp32_yokken_mikrofon_sessizlik_dondurur():
 
 
 def test_ses_gercek_zaman_hizinda_gider():
-    """0.5 sn ses önden en fazla ONDEN_SN kadar gider: gerisi gerçek zamanlı hızda akar."""
+    """1,3 sn ses önden en fazla ONDEN_SN kadar gider: gerisi gerçek zamanlı hızda akar."""
     akis = Esp32Kopru("x").akis()
     dilim = b"\0\0" * 480  # 20 ms
     bas = time.monotonic()
-    for _ in range(25):
+    for _ in range(65):
         akis.write(dilim)
     gecen = time.monotonic() - bas
-    assert 0.5 - ONDEN_SN - 0.08 < gecen < 0.5
+    assert 1.3 - ONDEN_SN - 0.08 < gecen < 1.3 - ONDEN_SN + 0.3
 
 
 def test_hoparlor_susunca_esp32_tamponu_da_temizlenir():
