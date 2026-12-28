@@ -8,6 +8,7 @@
 #   ./n esp32-yukle [...]    -> ESP32'ye yazılımı yükle (bkz. donanim/BAGLANTI.md)
 #   ./n esp32-izle           -> ESP32 seri ekranı
 #   ./n esp32-mik            -> ESP32 mikrofonu temiz mi? 10 sn kaydeder ve inceler
+#   ./n esp32-ses [--ton]    -> hoparlör testi: kayıtlı ses durmadan çalar (Ctrl+C ile durur)
 #   ./n klip                 -> internet giderse çalınacak klibi kaydet (etkinlikten önce bir kez)
 #   ./n temizle              -> etkinlik sonrası ziyaretçi verisini sil (hafıza, kayıtlar)
 cd "$(dirname "$0")" || exit 1
@@ -24,6 +25,7 @@ case "$1" in
   esp32-yukle) shift; exec "$PY" -m nimbus.esp32_yukle "$@" ;;
   esp32-izle)  shift; exec "$PY" -m nimbus.esp32_yukle --sadece-izle "$@" ;;
   esp32-mik)   shift; exec "$PY" -m nimbus.esp32_mik "$@" ;;
+  esp32-ses)   shift; exec "$PY" -m nimbus.esp32_hoparlor "$@" ;;
   klip)    shift; exec "$PY" -m nimbus.klip "$@" ;;
   temizle) shift; exec "$PY" -m nimbus.temizlik "$@" ;;
   *)       exec "$PY" -m nimbus "$@" ;;
